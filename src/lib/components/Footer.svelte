@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { site } from '#lib/config/site.ts';
 	import Container from './Container.svelte';
+	import ConsentSettingsLink from './consent/ConsentSettingsLink.svelte';
 
 	const year = new Date().getFullYear();
 </script>
@@ -14,6 +15,7 @@
 					{#each site.footerLinks as link (link.href)}
 						<li><a href={link.href} class="hover:text-primary-700">{link.label}</a></li>
 					{/each}
+					<li><ConsentSettingsLink class="hover:text-primary-700" /></li>
 				</ul>
 			</nav>
 		</div>

@@ -32,7 +32,12 @@ export const actions: Actions = {
 		}
 
 		const { name, email, message } = result.data;
-		await sendContactMessage({ name, email, message });
+		try {
+			await sendContactMessage({ name, email, message });
+		} catch (error) {
+			console.error('Kontaktanfrage konnte nicht gesendet werden:', error);
+			return fail(500, { sendError: true, values });
+		}
 
 		return { success: true };
 	}

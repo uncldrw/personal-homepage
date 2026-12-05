@@ -1,8 +1,9 @@
 import tailwindcss from '@tailwindcss/vite';
-import adapter from '@sveltejs/adapter-auto';
+import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import contentCollections from '@content-collections/vite';
 import { defineConfig } from 'vite';
+import { detectServices } from './vite/detect-services.ts';
 
 export default defineConfig({
 	plugins: [
@@ -13,9 +14,10 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			// adapter-auto erkennt Vercel, Netlify, Cloudflare Pages u. a. automatisch.
-			adapter: adapter()
+			adapter: adapter({ regions: ['fra1'] }),
+			prerender: { handleUnseenRoutes: 'ignore' }
 		}),
-		contentCollections()
+		contentCollections(),
+		detectServices()
 	]
 });

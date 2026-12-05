@@ -150,21 +150,32 @@ Rein dekorative Icons mit `aria-hidden="true"` markieren; steht ein Icon allein 
 
 Das Formular unter `/kontakt` wird serverseitig mit Zod validiert (`src/routes/kontakt/+page.server.ts`) und funktioniert auch ohne JavaScript. Ein verstecktes Honeypot-Feld hält einfache Bots ab.
 
-Der Versand passiert in `src/lib/server/contact.ts`. Aktuell wird die Nachricht nur in der Server-Konsole ausgegeben. Zum Anbinden eines Mail-Providers (z. B. Resend oder Postmark):
+Der Versand passiert in `src/lib/server/contact.ts` über [Resend](https://resend.com). Die Mail geht an `CONTACT_TO_EMAIL`, mit der Adresse der anfragenden Person als Reply-To. Schlägt der Versand fehl, sieht die Person einen Hinweis mit der direkten E-Mail-Adresse.
 
-1. SDK oder `fetch`-Aufruf des Anbieters in `sendContactMessage()` einbauen.
-2. API-Schlüssel in einer `.env`-Datei ablegen und über `$env/static/private` importieren.
-3. Die Umgebungsvariable auch beim Hosting-Anbieter setzen.
+Benötigte Umgebungsvariablen (definiert in `src/env.ts`, Vorlage in `.env.example`):
+
+| Variable             | Inhalt                                                                            |
+| -------------------- | --------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`     | API-Key aus dem Resend-Dashboard                                                  |
+| `CONTACT_FROM_EMAIL` | Absender, z. B. `Kontaktformular <kontakt@deine-domain.de>` (verifizierte Domain) |
+| `CONTACT_TO_EMAIL`   | Wohin die Anfragen gehen                                                          |
+
+Lokal kommen die Werte in eine `.env`-Datei. Fehlt eine Variable, wird die Anfrage nur in der Server-Konsole ausgegeben.
 
 ## 7. Deployment
 
-Das Projekt nutzt `@sveltejs/adapter-auto`, das Vercel, Netlify, Cloudflare Pages und weitere Plattformen automatisch erkennt. Alle Seiten außer `/kontakt` werden beim Build als statisches HTML erzeugt. **Das Kontaktformular braucht serverseitige Ausführung** – ein rein statisches Hosting reicht daher nicht. Für eine feste Plattform kann der passende Adapter in `vite.config.ts` eingetragen werden.
+Das Projekt läuft auf **Vercel** (`@sveltejs/adapter-vercel`, Serverfunktion in Frankfurt `fra1`). Alle Seiten außer `/kontakt` werden beim Build als statisches HTML erzeugt, das Kontaktformular läuft als Serverless Function.
+
+1. Repository in Vercel importieren (Framework wird erkannt, keine weiteren Build-Einstellungen nötig).
+2. Unter _Settings → Environment Variables_ die drei Variablen aus Abschnitt 6 setzen.
+3. Eigene Domain unter _Settings → Domains_ verbinden.
 
 ## 8. Vor dem Livegang
 
 - [ ] Impressum (`content/pages/impressum.md`) vollständig ausfüllen und rechtlich prüfen
 - [ ] Datenschutzerklärung (`content/pages/datenschutz.md`) ausfüllen und rechtlich prüfen
-- [ ] Mail-Provider in `src/lib/server/contact.ts` anbinden
+- [ ] Domain bei Resend verifizieren (DNS-Einträge für SPF/DKIM) und API-Key anlegen
+- [ ] Umgebungsvariablen bei Vercel setzen und Kontaktformular einmal live testen
 - [ ] Seitenname, Beschreibung und E-Mail in `src/lib/config/site.ts` anpassen
 - [ ] Meta-Descriptions der Seiten prüfen
 - [ ] Eigenes Favicon in `src/lib/assets/favicon.svg` ablegen

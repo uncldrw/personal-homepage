@@ -3,6 +3,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import Header from '#lib/components/Header.svelte';
 	import Footer from '#lib/components/Footer.svelte';
+	import ConsentBanner from '#lib/components/consent/ConsentBanner.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -26,3 +27,5 @@
 	</main>
 	<Footer />
 </div>
+
+<ConsentBanner />

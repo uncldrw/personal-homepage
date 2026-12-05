@@ -9,6 +9,7 @@
 
 	const errors = $derived(form && 'errors' in form ? form.errors : undefined);
 	const values = $derived(form && 'values' in form ? form.values : undefined);
+	const sendError = $derived(form && 'sendError' in form ? form.sendError : false);
 
 	const field =
 		'mt-1 block w-full rounded-lg border border-ink-muted/40 bg-surface px-3 py-2 text-ink aria-invalid:border-accent-500';
@@ -38,6 +39,11 @@
 			{#if errors}
 				<p role="alert" class="rounded-lg bg-primary-50 p-4 font-medium text-primary-700">
 					Bitte prüfe die markierten Felder.
+				</p>
+			{:else if sendError}
+				<p role="alert" class="rounded-lg bg-primary-50 p-4 font-medium text-primary-700">
+					Deine Nachricht konnte gerade nicht gesendet werden. Bitte versuch es später noch einmal
+					oder schreib direkt an <a href="mailto:{site.email}" class="underline">{site.email}</a>.
 				</p>
 			{/if}
 

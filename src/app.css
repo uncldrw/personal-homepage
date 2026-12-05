@@ -10,6 +10,12 @@
 
 	--color-accent-500: #f59e0b;
 
+	--color-brand: oklch(70.5% 0.213 47.604);
+	--color-brand-hover: oklch(64.6% 0.222 41.116);
+	--color-on-brand: oklch(14.5% 0 0);
+	--color-overlay: oklch(14.5% 0 0);
+	--color-on-overlay: #ffffff;
+
 	--color-surface: #ffffff;
 	--color-surface-alt: #f5f7fa;
 	--color-ink: #0f172a;
