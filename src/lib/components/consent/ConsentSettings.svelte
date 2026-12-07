@@ -107,8 +107,9 @@
 	</p>
 
 	{#snippet footer()}
-		<Button variant="ghost" onclick={() => consent.rejectAll()}>Nur notwendige</Button>
+		<!-- Alle Optionen gleichwertig gestaltet (keine Dark Patterns). -->
+		<Button variant="secondary" onclick={() => consent.rejectAll()}>Alle deaktivieren</Button>
+		<Button variant="secondary" onclick={() => consent.acceptAll()}>Alle akzeptieren</Button>
 		<Button variant="secondary" onclick={() => consent.save(selection)}>Auswahl speichern</Button>
-		<Button onclick={() => consent.acceptAll()}>Alle akzeptieren</Button>
 	{/snippet}
 </Modal>

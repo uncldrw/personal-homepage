@@ -5,9 +5,13 @@ import type { ServiceCategory, ServiceDefinition } from './registry.ts';
 
 export const catalog = buildCatalog(site);
 
+const devServices = ['youtube', 'googleMaps', 'openStreetMap'];
+
 function resolveActive(): ServiceDefinition[] {
 	const ids = new Set([...site.services.always, ...site.services.enabled, ...detected]);
 	if (site.fonts.adobe) ids.add('adobeFonts');
+	// Im Dev-Modus die Standard-Dienste einblenden, damit Banner und Einstellungen testbar sind.
+	if (import.meta.env.DEV) for (const id of devServices) ids.add(id);
 	for (const id of site.services.disabled) ids.delete(id);
 
 	const unknown = [...ids].filter((id) => !(id in catalog.all));

@@ -30,8 +30,9 @@
 {/snippet}
 
 {#snippet actions()}
-	<Button onclick={() => consent.acceptAll()}>Alle akzeptieren</Button>
-	<Button variant="secondary" onclick={() => consent.rejectAll()}>Nur notwendige</Button>
+	<!-- Ablehnen und Akzeptieren bewusst gleichwertig gestaltet (keine Dark Patterns). -->
+	<Button variant="secondary" onclick={() => consent.rejectAll()}>Alle deaktivieren</Button>
+	<Button variant="secondary" onclick={() => consent.acceptAll()}>Alle akzeptieren</Button>
 	<Button variant="ghost" onclick={() => consent.openSettings()}>Einstellungen</Button>
 {/snippet}
 
@@ -45,7 +46,7 @@
 {:else if visible}
 	<section
 		aria-labelledby="consent-title"
-		class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-2xl bg-surface p-6 text-ink shadow-2xl ring-1 ring-primary-100"
+		class="fixed bottom-4 left-4 z-50 w-[calc(100%-2rem)] max-w-md rounded-2xl bg-surface p-6 text-ink shadow-2xl ring-1 ring-primary-100"
 	>
 		<h2 id="consent-title" class="text-lg font-semibold">Datenschutz-Einstellungen</h2>
 		<div class="mt-2">{@render text()}</div>
