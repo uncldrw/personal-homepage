@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { Check, X } from '@lucide/svelte';
 	import { afterNavigate } from '$app/navigation';
 	import Button from '#lib/components/Button.svelte';
 	import Modal from '#lib/components/overlay/Modal.svelte';
