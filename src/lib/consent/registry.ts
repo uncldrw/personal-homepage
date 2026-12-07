@@ -12,6 +12,14 @@ export type ServiceDefinition = {
 	cookies?: string;
 	thirdCountry?: string;
 	components?: string[];
+	embeds?: string[];
+	assets?: ServiceAssets;
+};
+
+export type ServiceAssets = {
+	stylesheets?: string[];
+	scripts?: string[];
+	preconnect?: string[];
 };
 
 export const categoryLabels: Record<ServiceCategory, { label: string; description: string }> = {
@@ -23,7 +31,7 @@ export const categoryLabels: Record<ServiceCategory, { label: string; descriptio
 	functional: {
 		label: 'Externe Medien',
 		description:
-			'Inhalte von Drittanbietern wie Videos oder Karten. Beim Laden werden Daten an den Anbieter übertragen.'
+			'Inhalte von Drittanbietern wie Videos, Karten oder Schriften. Beim Laden werden Daten an den Anbieter übertragen.'
 	},
 	statistics: {
 		label: 'Statistik',
@@ -35,10 +43,10 @@ export const categoryLabels: Record<ServiceCategory, { label: string; descriptio
 	}
 };
 
-const consentBasis =
+export const consentBasis =
 	'Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Sie können die Einwilligung jederzeit über die Cookie-Einstellungen mit Wirkung für die Zukunft widerrufen.';
 
-const usDpf =
+export const usDpf =
 	'Eine Übermittlung personenbezogener Daten in die USA ist möglich. Der Anbieter ist nach dem EU-US Data Privacy Framework zertifiziert.';
 
 export const services = {
@@ -110,7 +118,8 @@ export const services = {
 			'YouTube kann nach dem Start des Videos Cookies und ähnliche Technologien (z. B. Local Storage) auf Ihrem Endgerät speichern.',
 		legalBasis: consentBasis,
 		thirdCountry: usDpf,
-		components: ['YouTube']
+		components: ['YouTube'],
+		embeds: ['youtube-nocookie.com/embed', 'youtube.com/embed', 'youtu.be/']
 	},
 	googleMaps: {
 		id: 'googleMaps',
@@ -128,7 +137,8 @@ export const services = {
 		cookies: 'Google kann beim Laden der Karte Cookies auf Ihrem Endgerät speichern.',
 		legalBasis: consentBasis,
 		thirdCountry: usDpf,
-		components: ['GoogleMap']
+		components: ['GoogleMap'],
+		embeds: ['google.com/maps', 'maps.google.com/', 'google.de/maps']
 	},
 	openStreetMap: {
 		id: 'openStreetMap',
@@ -147,18 +157,9 @@ export const services = {
 		legalBasis: consentBasis,
 		thirdCountry:
 			'Die Daten werden im Vereinigten Königreich verarbeitet. Für das Vereinigte Königreich besteht ein Angemessenheitsbeschluss der EU-Kommission.',
-		components: ['OsmMap']
+		components: ['OsmMap'],
+		embeds: ['openstreetmap.org/export/embed']
 	}
 } satisfies Record<string, ServiceDefinition>;
 
 export type ServiceId = keyof typeof services;
-
-export const componentServices: Record<string, string> = Object.fromEntries(
-	Object.values(services as Record<string, ServiceDefinition>).flatMap((s) =>
-		(s.components ?? []).map((c) => [c, s.id])
-	)
-);
-
-export function isServiceId(id: string): id is ServiceId {
-	return id in services;
-}

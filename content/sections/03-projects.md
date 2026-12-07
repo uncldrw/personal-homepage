@@ -1,11 +1,12 @@
 ---
 id: projects
 order: 3
-title: Projekte
+title: Referenzen
 subtitle: Eine Auswahl meiner bisherigen Arbeiten.
 tone: alt
+block: projects
+limit: 3
+cta:
+  label: Alle Referenzen ansehen
+  href: /referenzen
 ---
-
-- **Vereinswebsite Musterstadt** – Relaunch mit neuem Terminkalender und einfacher Pflege durch das Vorstandsteam.
-- **Online-Shop für Keramik** – Kleiner Shop mit Fokus auf Ladezeit und mobile Bedienung.
-- **Portfolio für eine Fotografin** – Bildergalerien, die auch auf langsamen Verbindungen schnell erscheinen.

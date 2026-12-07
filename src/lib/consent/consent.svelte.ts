@@ -1,12 +1,15 @@
 import { browser } from '$app/env';
 import { site } from '#lib/config/site.ts';
-import { consentServices, consentVersion } from './active.ts';
+import { consentServices, consentVersion, getService } from './active.ts';
+import type { ServiceCategory } from './registry.ts';
 
 type StoredConsent = {
 	version: string;
 	timestamp: string;
 	services: Record<string, boolean>;
 };
+
+export type ConsentChange = { services: Record<string, boolean> };
 
 function read(): StoredConsent | null {
 	try {
@@ -24,6 +27,7 @@ class ConsentManager {
 	decided = $state(false);
 	ready = $state(false);
 	settingsOpen = $state(false);
+	bannerOpen = $state(false);
 	sessionAllowed = $state<Record<string, boolean>>({});
 
 	readonly needed = consentServices.length > 0;
@@ -35,19 +39,43 @@ class ConsentManager {
 			this.decisions = stored.services;
 			this.decided = true;
 		}
+		// Im Dev-Modus erscheint das Banner bei jedem Seitenaufruf, damit es sich testen lässt.
+		// Gespeicherte Entscheidungen gelten trotzdem weiter.
+		this.bannerOpen = import.meta.env.DEV || (this.needed && !this.decided);
 		this.ready = true;
+		this.#emit();
 	}
 
 	has(id: string): boolean {
+		if (getService(id)?.requiresConsent === false) return true;
 		return Boolean(this.decisions[id] || this.sessionAllowed[id]);
+	}
+
+	hasCategory(category: ServiceCategory): boolean {
+		const inCategory = consentServices.filter((s) => s.category === category);
+		return inCategory.length === 0 || inCategory.every((s) => this.has(s.id));
+	}
+
+	canRemember(id: string): boolean {
+		return consentServices.some((s) => s.id === id);
 	}
 
 	allowOnce(id: string) {
 		this.sessionAllowed[id] = true;
+		this.#emit();
 	}
 
 	allow(id: string) {
 		this.save({ ...this.decisions, [id]: true });
+	}
+
+	allowCategory(category: ServiceCategory) {
+		this.save({
+			...this.decisions,
+			...Object.fromEntries(
+				consentServices.filter((s) => s.category === category).map((s) => [s.id, true])
+			)
+		});
 	}
 
 	acceptAll() {
@@ -65,8 +93,10 @@ class ConsentManager {
 		this.decisions = filtered;
 		this.decided = true;
 		this.settingsOpen = false;
-		const revoked = Object.keys(this.sessionAllowed).filter((id) => !filtered[id]);
-		for (const id of revoked) delete this.sessionAllowed[id];
+		this.bannerOpen = false;
+		for (const id of Object.keys(this.sessionAllowed)) {
+			if (!filtered[id] && this.canRemember(id)) delete this.sessionAllowed[id];
+		}
 		if (!browser) return;
 		const stored: StoredConsent = {
 			version: consentVersion,
@@ -74,10 +104,23 @@ class ConsentManager {
 			services: filtered
 		};
 		localStorage.setItem(site.consent.storageKey, JSON.stringify(stored));
+		this.#emit();
 	}
 
 	openSettings() {
 		this.settingsOpen = true;
+	}
+
+	closeSettings() {
+		this.settingsOpen = false;
+	}
+
+	#emit() {
+		if (!browser) return;
+		const services = Object.fromEntries(consentServices.map((s) => [s.id, this.has(s.id)]));
+		window.dispatchEvent(
+			new CustomEvent<ConsentChange>('consent:change', { detail: { services } })
+		);
 	}
 }
 

@@ -10,7 +10,7 @@ export const site = defineSite({
 	nav: [
 		{ label: 'Start', href: '/' },
 		{ label: 'Über mich', href: '/#about' },
-		{ label: 'Projekte', href: '/#projects' },
+		{ label: 'Referenzen', href: '/referenzen' },
 		{ label: 'Kontakt', href: '/kontakt' }
 	],
 	footerLinks: [
@@ -27,11 +27,22 @@ export const site = defineSite({
 		draft: true
 	},
 	services: {
-		always: ['vercel', 'adobeFonts', 'resend'],
+		always: ['vercel', 'resend'],
 		enabled: [],
 		disabled: []
 	},
-	consent: {},
+	consent: {
+		banner: 'bar'
+	},
+	fonts: {
+		adobe: { kitId: 'kdy6rrp', requiresConsent: true }
+	},
+	projects: {
+		title: 'Referenzen',
+		description: 'Projekte von Max Mustermann – Websites, Shops und Web-Anwendungen.',
+		intro:
+			'Eine Auswahl an Websites und Anwendungen, die ich für Vereine, Selbstständige und kleine Unternehmen umgesetzt habe.'
+	},
 	features: {
 		contactForm: true
 	}

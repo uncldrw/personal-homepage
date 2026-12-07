@@ -1,6 +1,8 @@
 <script lang="ts">
 	import Button from '#lib/components/Button.svelte';
 	import Section from '#lib/components/Section.svelte';
+	import ProjectGrid from '#lib/components/projects/ProjectGrid.svelte';
+	import { consentEmbeds } from '#lib/components/embeds/consentEmbeds.ts';
 	import { site } from '#lib/config/site.ts';
 	import type { PageProps } from './$types';
 
@@ -21,6 +23,7 @@
 		headingLevel={i === 0 ? 1 : 2}
 	>
 		<div
+			{@attach consentEmbeds()}
 			class="prose max-w-3xl prose-headings:font-display {section.tone === 'primary'
 				? 'prose-invert'
 				: ''}"
@@ -29,6 +32,11 @@
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html section.html}
 		</div>
+		{#if section.projects.length > 0}
+			<div class="mt-10">
+				<ProjectGrid projects={section.projects} />
+			</div>
+		{/if}
 		{#if section.cta}
 			<div class="mt-8">
 				<Button

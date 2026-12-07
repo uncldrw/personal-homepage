@@ -1,13 +1,19 @@
 <script lang="ts">
 	import { site } from '#lib/config/site.ts';
-	import { activeServices, consentServices } from '#lib/consent/active.ts';
+	import { activeCategories, consentServices } from '#lib/consent/active.ts';
+	import type { ServiceDefinition } from '#lib/consent/registry.ts';
 	import ConsentSettingsLink from '#lib/components/consent/ConsentSettingsLink.svelte';
 	import Address from './Address.svelte';
 	import DraftNotice from './DraftNotice.svelte';
 
 	const { owner, legal, features } = site;
-	const hosting = activeServices.filter((s) => s.category === 'essential');
-	const external = activeServices.filter((s) => s.category !== 'essential');
+	const essential = activeCategories.find((g) => g.category === 'essential');
+	const optional = activeCategories.filter((g) => g.category !== 'essential');
+	const headings: Record<string, string> = {
+		functional: 'Eingebundene Inhalte und Dienste Dritter',
+		statistics: 'Statistik und Reichweitenmessung',
+		marketing: 'Marketing'
+	};
 </script>
 
 <DraftNotice />
@@ -24,7 +30,7 @@
 	TLS-Verschlüsselung geschützt, erkennbar an „https://“ in der Adresszeile Ihres Browsers.
 </p>
 
-{#snippet service(s: (typeof activeServices)[number])}
+{#snippet service(s: ServiceDefinition)}
 	<h3>{s.name}</h3>
 	<p>{s.purpose}</p>
 	<p><strong>Verarbeitete Daten:</strong> {s.data}</p>
@@ -40,9 +46,9 @@
 	</p>
 {/snippet}
 
-{#if hosting.length}
+{#if essential}
 	<h2>Hosting und technisch notwendige Dienste</h2>
-	{#each hosting as s (s.id)}
+	{#each essential.services as s (s.id)}
 		{@render service(s)}
 	{/each}
 {/if}
@@ -50,21 +56,22 @@
 {#if consentServices.length}
 	<h2>Einwilligungsverwaltung</h2>
 	<p>
-		Externe Inhalte laden wir erst nach Ihrer Einwilligung. Ihre Auswahl speichern wir im Local
-		Storage Ihres Browsers, damit wir Sie nicht bei jedem Besuch erneut fragen müssen. Dabei werden
-		keine Daten an uns oder Dritte übertragen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG in
-		Verbindung mit Art. 6 Abs. 1 lit. c DSGVO (Nachweis der Einwilligung). Sie können Ihre Auswahl
-		jederzeit ändern oder widerrufen:
+		Dienste, die eine Einwilligung erfordern, laden wir erst, wenn Sie zugestimmt haben. Das
+		betrifft derzeit: {consentServices.map((s) => s.name).join(', ')}. Ihre Auswahl speichern wir
+		zusammen mit Datum und Uhrzeit im Local Storage Ihres Browsers, damit wir Sie nicht bei jedem
+		Besuch erneut fragen müssen. Dabei werden keine Daten an uns oder Dritte übertragen.
+		Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG in Verbindung mit Art. 6 Abs. 1 lit. c DSGVO
+		(Nachweis der Einwilligung). Sie können Ihre Auswahl jederzeit ändern oder widerrufen:
 		<ConsentSettingsLink class="underline" />
 	</p>
 {/if}
 
-{#if external.length}
-	<h2>Eingebundene Inhalte und Dienste Dritter</h2>
-	{#each external as s (s.id)}
+{#each optional as group (group.category)}
+	<h2>{headings[group.category] ?? group.label}</h2>
+	{#each group.services as s (s.id)}
 		{@render service(s)}
 	{/each}
-{/if}
+{/each}
 
 {#if features.contactForm}
 	<h2>Kontaktformular und E-Mail</h2>

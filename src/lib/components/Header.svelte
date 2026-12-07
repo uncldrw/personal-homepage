@@ -8,7 +8,9 @@
 	let dialog: HTMLDialogElement;
 
 	// Anker-Links (/#about) gelten nie als aktive Seite.
-	const isActive = (href: string) => !href.includes('#') && page.url.pathname === href;
+	const isActive = (href: string) =>
+		!href.includes('#') &&
+		(page.url.pathname === href || (href !== '/' && page.url.pathname.startsWith(`${href}/`)));
 
 	const buttonClass =
 		'flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-lg font-medium text-on-brand uppercase transition-colors hover:bg-brand-hover';

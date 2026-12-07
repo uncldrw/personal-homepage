@@ -4,6 +4,7 @@
 	import Header from '#lib/components/Header.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import ConsentBanner from '#lib/components/consent/ConsentBanner.svelte';
+	import ServiceAssets from '#lib/components/consent/ServiceAssets.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -28,4 +29,5 @@
 	<Footer />
 </div>
 
+<ServiceAssets />
 <ConsentBanner />
