@@ -30,7 +30,7 @@ function walk(dir: string, extensions: string[], out: string[] = []): string[] {
 
 export function detectServices(options: Options = {}): Plugin {
 	const dirs = options.dirs ?? ['src', 'content'];
-	const ignore = options.ignore ?? ['src/lib/components/embeds', 'src/routes/testseite'];
+	const ignore = options.ignore ?? ['src/lib/components/embeds', 'src/routes/_components'];
 	const extensions = options.extensions ?? ['.svelte', '.md'];
 	const catalog = buildCatalog(site);
 	let root = options.root ?? process.cwd();
