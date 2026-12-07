@@ -22,3 +22,7 @@ Der Shop setzt auf wenige, große Produktbilder, einen schlanken Bestellprozess 
 Ein kurzes Video zur Entstehung der Stücke ist direkt eingebunden. Es wird erst nach Einwilligung geladen:
 
 <iframe src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" title="Einblick in die Werkstatt" allowfullscreen></iframe>
+
+## Ergebnis
+
+Schon im ersten Monat kamen mehr Bestellungen über den Shop als auf zwei Märkten zusammen – ganz ohne Plattformgebühren.

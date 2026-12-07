@@ -6,11 +6,13 @@ Alle Inhalte sind Markdown-Dateien unter `content/`. Für neue Seiten, Sektionen
 - [2. Unterseiten (`content/pages`)](#2-unterseiten-contentpages)
 - [3. Startseiten-Sektionen (`content/sections`)](#3-startseiten-sektionen-contentsections)
 - [4. Referenzen (`content/projects`)](#4-referenzen-contentprojects)
-- [5. Markdown-Möglichkeiten](#5-markdown-möglichkeiten)
-- [6. Bilder](#6-bilder)
-- [7. Videos, Karten und andere iFrames](#7-videos-karten-und-andere-iframes)
-- [8. Fehlermeldungen verstehen](#8-fehlermeldungen-verstehen)
-- [9. Texte außerhalb von `content/`](#9-texte-außerhalb-von-content)
+- [5. Preispakete (`content/plans`)](#5-preispakete-contentplans)
+- [6. Häufige Fragen (`content/faqs`)](#6-häufige-fragen-contentfaqs)
+- [7. Markdown-Möglichkeiten](#7-markdown-möglichkeiten)
+- [8. Bilder](#8-bilder)
+- [9. Videos, Karten und andere iFrames](#9-videos-karten-und-andere-iframes)
+- [10. Fehlermeldungen verstehen](#10-fehlermeldungen-verstehen)
+- [11. Texte außerhalb von `content/`](#11-texte-außerhalb-von-content)
 
 ---
 
@@ -21,6 +23,8 @@ Alle Inhalte sind Markdown-Dateien unter `content/`. Für neue Seiten, Sektionen
 | `content/pages/`    | Eigene Unterseite `/<dateiname>`         | `pages`                            |
 | `content/sections/` | Sektion auf der Startseite               | `sections`                         |
 | `content/projects/` | Referenz unter `/referenzen/<dateiname>` | `projects`                         |
+| `content/plans/`    | Preispaket auf `/leistungen`             | `plans`                            |
+| `content/faqs/`     | Frage im FAQ-Akkordeon auf `/leistungen` | `faqs`                             |
 
 **Dateinamen:** Kleinbuchstaben, Bindestriche, keine Umlaute (`ueber-mich.md`). Bei `pages` und `projects` ist der Dateiname die URL.
 
@@ -28,7 +32,7 @@ Alle Inhalte sind Markdown-Dateien unter `content/`. Für neue Seiten, Sektionen
 
 ## 2. Unterseiten (`content/pages`)
 
-Der Ordner ist aktuell leer (nur `.gitkeep`). Impressum und Datenschutz kommen **nicht** von hier, sie werden aus `site.ts` erzeugt.
+Aktuell liegt hier `ueber-mich.md` (→ `/ueber-mich`). Impressum und Datenschutz kommen **nicht** von hier, sie werden aus `site.ts` erzeugt.
 
 ```md
 ---
@@ -48,7 +52,7 @@ Text in **Markdown**.
 | `title`       | string | ja      | `h1` und `<title>`                 |
 | `description` | string | ja      | Meta-Description für Suchmaschinen |
 
-**Reservierte Dateinamen** (eigene Routen haben Vorrang): `impressum`, `datenschutz`, `kontakt`, `referenzen`.
+**Reservierte Dateinamen** (eigene Routen haben Vorrang): `impressum`, `datenschutz`, `kontakt`, `referenzen`, `leistungen`.
 
 ---
 
@@ -80,20 +84,22 @@ cta:
 | `title`    | string                            | ja      | Überschrift. Die **erste** Sektion bekommt automatisch das `h1`.         |
 | `subtitle` | string                            | nein    | Unterzeile                                                               |
 | `tone`     | `default` \| `alt` \| `primary`   | nein    | Weiß · Hellgrau · Primärfarbe mit heller Schrift (Header-Logo wird hell) |
-| `block`    | `projects`                        | nein    | Fügt unter dem Text ein Raster der Referenzen ein                        |
-| `limit`    | positive Ganzzahl                 | nein    | Anzahl der Referenzen bei `block: projects`                              |
+| `block`    | `projects` \| `pricing` \| `faq`  | nein    | Fügt unter dem Text Referenzen, Preispakete oder das FAQ-Akkordeon ein   |
+| `limit`    | positive Ganzzahl                 | nein    | Anzahl der Referenzen bzw. Fragen bei `projects`/`faq`                   |
 | `cta`      | `{ label: string, href: string }` | nein    | Button unter dem Inhalt (auf `primary` automatisch `secondary`-Variante) |
 
-Der Text darf leer sein, wie bei `03-projects.md`, das nur das Projekt-Raster und den Button zeigt.
+Der Text darf leer sein, wie bei `04-projects.md`, das nur das Projekt-Raster und den Button zeigt.
 
 ### Aktuelle Sektionen
 
-| Datei            | `id`       | `tone`    | Besonderheit                            |
-| ---------------- | ---------- | --------- | --------------------------------------- |
-| `01-hero.md`     | `hero`     | `primary` | `h1`, CTA „Kontakt aufnehmen“           |
-| `02-about.md`    | `about`    | –         | Ziel des Header-Buttons „Mehr erfahren“ |
-| `03-projects.md` | `projects` | `alt`     | `block: projects`, `limit: 3`           |
-| `04-cta.md`      | `contact`  | –         | CTA „Nachricht schreiben“               |
+| Datei            | `id`         | `tone`    | Besonderheit                                    |
+| ---------------- | ------------ | --------- | ----------------------------------------------- |
+| `01-hero.md`     | `hero`       | `primary` | `h1`, CTA „Kontakt aufnehmen“                   |
+| `02-about.md`    | `about`      | –         | Ziel des Header-Buttons, CTA zu `/ueber-mich`   |
+| `03-services.md` | `leistungen` | `alt`     | Leistungsliste, CTA zu `/leistungen`            |
+| `04-projects.md` | `projects`   | –         | `block: projects`, `limit: 3`                   |
+| `05-faq.md`      | `faq`        | `alt`     | `block: faq`, `limit: 4`                        |
+| `06-cta.md`      | `contact`    | `primary` | CTA „Nachricht schreiben“                       |
 
 ---
 
@@ -142,7 +148,69 @@ draft: false
 
 ---
 
-## 5. Markdown-Möglichkeiten
+## 5. Preispakete (`content/plans`)
+
+Jede Datei ist ein Paket. Die Pakete erscheinen auf `/leistungen` (und in jeder Sektion mit `block: pricing`) mit einem Umschalter Monatlich/Jährlich. Der Text unter dem Frontmatter wird nicht angezeigt.
+
+```md
+---
+name: Plus
+description: Für Websites, die regelmäßig neue Inhalte bekommen.
+priceMonthly: 59
+priceYearly: 590
+order: 2
+highlighted: true
+badge: Beliebt
+features:
+  - Alles aus Basis
+  - 2 Stunden Änderungen pro Monat
+cta:
+  label: Plus anfragen
+  href: /kontakt
+---
+```
+
+| Feld           | Typ                               | Pflicht | Default | Beschreibung                                                    |
+| -------------- | --------------------------------- | ------- | ------- | --------------------------------------------------------------- |
+| `name`         | string                            | ja      | –       | Paketname (Überschrift der Karte)                               |
+| `description`  | string                            | ja      | –       | Kurzbeschreibung unter dem Namen                                |
+| `priceMonthly` | Zahl ≥ 0                          | ja      | –       | Preis pro Monat bei monatlicher Zahlung (Euro)                  |
+| `priceYearly`  | Zahl ≥ 0                          | ja      | –       | Preis pro Jahr bei jährlicher Zahlung (Euro)                    |
+| `features`     | string[]                          | nein    | `[]`    | Liste mit Häkchen                                               |
+| `highlighted`  | boolean                           | nein    | `false` | Hebt die Karte hervor (Ring, gefüllter Button)                  |
+| `badge`        | string                            | nein    | –       | Label über der Karte, z. B. „Beliebt“                           |
+| `cta`          | `{ label: string, href: string }` | nein    | –       | Button am Kartenende                                            |
+| `order`        | number                            | nein    | `100`   | Reihenfolge (aufsteigend)                                       |
+
+- **Jährlich:** Unter dem Preis steht automatisch der Monatsanteil („entspricht 24,17 € pro Monat“). Der Reiter zeigt die größte Ersparnis aller Pakete („bis −17 %“).
+
+---
+
+## 6. Häufige Fragen (`content/faqs`)
+
+Jede Datei ist eine Frage. Die Antwort ist der Markdown-Text. Alle Fragen erscheinen auf `/leistungen`, die ersten `limit` in Sektionen mit `block: faq`.
+
+```md
+---
+question: Kann ich mir vorher Beispiele ansehen?
+order: 6
+block: projects
+limit: 2
+---
+
+Gerne – hier zwei aktuelle Projekte.
+```
+
+| Feld       | Typ               | Pflicht | Default | Beschreibung                                                     |
+| ---------- | ----------------- | ------- | ------- | ---------------------------------------------------------------- |
+| `question` | string            | ja      | –       | Frage (Kopf des Akkordeon-Eintrags)                              |
+| `order`    | number            | nein    | `100`   | Reihenfolge (aufsteigend)                                        |
+| `block`    | `projects`        | nein    | –       | Zeigt unter der Antwort Referenz-Karten (wie auf der Startseite) |
+| `limit`    | positive Ganzzahl | nein    | –       | Anzahl der Referenzen bei `block: projects`                      |
+
+---
+
+## 7. Markdown-Möglichkeiten
 
 Standard-Markdown plus HTML (`allowDangerousHtml: true`):
 
@@ -155,7 +223,7 @@ Gestaltet wird alles über `prose` (siehe [Design-System §3.3](design-system.md
 
 ---
 
-## 6. Bilder
+## 8. Bilder
 
 Bilder liegen unter `static/` und werden mit absolutem Pfad eingebunden:
 
@@ -168,7 +236,7 @@ Empfehlungen: WebP/AVIF, Cover im Verhältnis **4 : 3** (Karte) bzw. **16 : 9** 
 
 ---
 
-## 7. Videos, Karten und andere iFrames
+## 9. Videos, Karten und andere iFrames
 
 Ein ganz normales `<iframe>` im Markdown reicht. Es wird automatisch erst nach Einwilligung geladen:
 
@@ -183,7 +251,7 @@ Ein ganz normales `<iframe>` im Markdown reicht. Es wird automatisch erst nach E
 
 ---
 
-## 8. Fehlermeldungen verstehen
+## 10. Fehlermeldungen verstehen
 
 Ein falsches oder fehlendes Feld bricht `npm run build` ab (Exit-Code 1). Im Dev-Modus steht dieselbe Meldung im Terminal. Sie nennt Datei und Feld, z. B.:
 
@@ -205,7 +273,7 @@ Häufige Ursachen:
 
 ---
 
-## 9. Texte außerhalb von `content/`
+## 11. Texte außerhalb von `content/`
 
 Einige Texte stehen nicht in Markdown:
 
@@ -215,5 +283,6 @@ Einige Texte stehen nicht in Markdown:
 | Titel/Intro der Referenzen-Übersicht         | `site.projects`                                               |
 | Impressum, Datenschutzerklärung              | Generiert aus `site.owner`, `site.legal`, Diensten            |
 | Kontaktseite (Einleitung, Labels, Meldungen) | `src/routes/kontakt/+page.svelte`, `+page.server.ts`          |
+| Leistungsseite (Intro, Leistungskarten)      | `src/routes/leistungen/+page.svelte`                          |
 | Cookie-Banner                                | `src/lib/components/consent/ConsentBanner.svelte`             |
 | Kategorie-Beschriftungen im Banner           | `registry.ts` → überschreibbar über `site.consent.categories` |
