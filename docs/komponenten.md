@@ -3,7 +3,7 @@
 Alle Komponenten liegen in `src/lib/components/` und werden über `#lib/components/...` importiert. Jeder Eintrag ist gleich aufgebaut: **Zweck · Props · Beispiel · Barrierefreiheit · Abhängigkeiten**. Die Props entsprechen 1:1 den `Props`-Typen im Code.
 
 - **Layout:** [Container](#container) · [Section](#section) · [PageTemplate](#pagetemplate) · [Header](#header) · [Footer](#footer) · [GradientBlur](#gradientblur)
-- **UI:** [Button](#button) · [Modal + overlay](#modal)
+- **UI:** [Button](#button) · [Modal + overlay](#modal) · [Accordion](#accordion) · [Tabs](#tabs)
 - **Referenzen:** [ProjectCard](#projectcard) · [ProjectGrid](#projectgrid) · [`#lib/projects`](#libprojects)
 - **Consent:** [ConsentBanner](#consentbanner) · [ConsentSettings](#consentsettings) · [ConsentSettingsLink](#consentsettingslink) · [ServiceAssets](#serviceassets) · [`consent`-Store](#consent-store)
 - **Embeds:** [EmbedGate](#embedgate) · [YouTube](#youtube) · [GoogleMap](#googlemap) · [OsmMap](#osmmap) · [IFrame](#iframe) · [consentEmbeds()](#consentembeds)
@@ -220,6 +220,96 @@ Solange `stack` nicht leer ist, ist `<html>` mit `overflow: hidden` gesperrt. Di
 
 ---
 
+### Accordion
+
+Auf- und zuklappbare Einträge. Der Inhalt ist ein beliebiges Snippet, also Text, Bilder oder ganze Komponenten. Import aus `#lib/components/accordion/index.ts`.
+
+**`Accordion`** (Gruppe, optional):
+
+| Prop       | Typ             | Default | Beschreibung                                                         |
+| ---------- | --------------- | ------- | -------------------------------------------------------------------- |
+| `multiple` | `boolean`       | `false` | `false` = nur ein Eintrag offen; öffnet einer, schließen die anderen |
+| `class`    | `string`        | `''`    | Klassen am Wrapper (Standard: Trennlinien zwischen Einträgen)        |
+| `children` | `Snippet`       | –       | Die `AccordionItem`s                                                 |
+| `...rest`  | `div`-Attribute | –       |                                                                      |
+
+**`AccordionItem`** (funktioniert auch ohne `Accordion`):
+
+| Prop           | Typ                     | Default | Beschreibung                                       |
+| -------------- | ----------------------- | ------- | -------------------------------------------------- |
+| `title`        | `string`                | –       | Text der Kopfzeile                                 |
+| `header`       | `Snippet<[{ open }]>`   | –       | Frei gestaltbare Kopfzeile statt `title`           |
+| `open`         | `boolean` (bindable)    | `false` | Offen-Zustand, per `bind:open` von außen steuerbar |
+| `disabled`     | `boolean`               | `false` | Kopf nicht bedienbar                               |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3`     | Überschriftenebene um den Kopf-Button              |
+| `class`        | `string`                | `''`    | Klassen am Eintrag                                 |
+| `contentClass` | `string`                | `''`    | Klassen am Inhaltsbereich (Standard `pb-6`)        |
+| `children`     | `Snippet`               | –       | Inhalt                                             |
+
+```svelte
+<script lang="ts">
+	import { Accordion, AccordionItem } from '#lib/components/accordion/index.ts';
+	import { Star } from '@lucide/svelte';
+</script>
+
+<Accordion>
+	<AccordionItem title="Was kostet ein Projekt?" open>Ein einfacher Text.</AccordionItem>
+	<AccordionItem title="Referenzen">
+		<ProjectGrid {projects} />
+	</AccordionItem>
+	<AccordionItem>
+		{#snippet header({ open })}
+			<span class="flex items-center gap-3">
+				<Star class="size-5" aria-hidden="true" /> Highlights
+			</span>
+		{/snippet}
+		<MeineKomponente />
+	</AccordionItem>
+</Accordion>
+```
+
+**Verhalten:** Die Höhe animiert über `grid-template-rows` (`0fr` ↔ `1fr`). Das funktioniert mit Inhalt beliebiger Höhe. Zugeklappter Inhalt bleibt im DOM und ist nur `inert`, Komponenten darin behalten also ihren Zustand. Starten im Einzelmodus mehrere Einträge mit `open`, bleibt nur der erste offen. Das wird schon beim Rendern entschieden, Server und Browser zeigen also dasselbe.
+
+**Barrierefreiheit:** Der Kopf ist ein `<button>` mit `aria-expanded`/`aria-controls` in einer Überschrift (`headingLevel`). Der Inhalt ist eine `region` mit `aria-labelledby`. Bei `prefers-reduced-motion` gibt es keine Animation.
+
+---
+
+### Tabs
+
+Reiter mit beliebig vielen Einträgen. Beschriftung und Inhalt können beliebiges Markup oder ganze Komponenten sein. Aufgebaut aus vier Bausteinen, Import aus `#lib/components/tabs/index.ts`. Wird auch im [ConsentBanner](#consentbanner) verwendet.
+
+| Baustein   | Props                                                                                                                  |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `Tabs`     | `value` (bindable; ohne Wert ist der erste Tab aktiv), `variant`: `'underline'` (Standard) · `'pill'`, `div`-Attribute |
+| `TabList`  | `div`-Attribute. Braucht `aria-label` oder `aria-labelledby`                                                           |
+| `Tab`      | `value` (Pflicht; nur Buchstaben, Ziffern, `-`, `_`), `disabled`, `button`-Attribute, Beschriftung als `children`      |
+| `TabPanel` | `value` (Pflicht), `keepMounted` (Standard `false`), `div`-Attribute, Inhalt als `children`                            |
+
+- **`underline`:** Reiter mit Unterstrich, z. B. für Bereiche in Dialogen.
+- **`pill`:** Segment-Schalter, z. B. für Monatlich/Jährlich bei Preisen.
+
+```svelte
+<script lang="ts">
+	import { Tabs, TabList, Tab, TabPanel } from '#lib/components/tabs/index.ts';
+	let billing = $state<'monthly' | 'yearly'>('monthly');
+</script>
+
+<Tabs variant="pill" bind:value={billing}>
+	<TabList aria-label="Abrechnungszeitraum">
+		<Tab value="monthly">Monatlich</Tab>
+		<Tab value="yearly">Jährlich</Tab>
+	</TabList>
+	<TabPanel value="monthly" class="mt-6"><PriceCard price={29} interval="Monat" /></TabPanel>
+	<TabPanel value="yearly" class="mt-6"><PriceCard price={290} interval="Jahr" /></TabPanel>
+</Tabs>
+```
+
+**Verhalten:** Standardmäßig wird nur das aktive Panel gerendert. Beim Wechsel wird es also neu gemountet und startet mit frischem Zustand. Mit `keepMounted` bleiben die Panels im DOM (nur `hidden`) und behalten ihren Zustand. `bind:this` auf `Tabs` liefert eine `focus()`-Methode, die den aktiven Reiter fokussiert.
+
+**Barrierefreiheit:** WAI-ARIA-Tabs mit automatischer Aktivierung. Die Pfeiltasten ←/→ wechseln den Reiter, Pos1/Ende springen zum ersten bzw. letzten. Nur der aktive Reiter liegt in der Tab-Reihenfolge (Roving `tabindex`). Panels sind per `tabindex="0"` erreichbar, auch wenn sie nur Text enthalten. Zustände werden über `aria-selected:` gestylt.
+
+---
+
 ## Referenzen
 
 ### ProjectCard
@@ -270,7 +360,7 @@ Konzept und Konfiguration: [Consent & Recht](consent-und-recht.md).
 Wird einmal im Layout eingebunden. Keine Props. Zeigt je nach `site.consent.banner` eine schwebende Karte unten rechts (`'bar'`) oder ein blockierendes `Modal` (`'modal'`).
 
 - Inhalt: kurzer Text, Link zur Datenschutzerklärung, **zwei gleich große Buttons** „Alles akzeptieren“ / „Ablehnen“. Ablehnen ist genauso direkt erreichbar wie Zustimmen.
-- `const showTabs = false` im Skript blendet die Tabs „Übersicht / Einstellungen“ aus. Mit `true` erscheinen sie wieder, dann mit [ConsentSettings](#consentsettings) im zweiten Tab und Pfeiltasten-Navigation (WAI-ARIA Tabs).
+- `const showTabs = false` im Skript blendet die Tabs „Übersicht / Einstellungen“ aus. Mit `true` erscheinen sie wieder, gebaut mit der [Tabs](#tabs)-Komponente und mit [ConsentSettings](#consentsettings) im zweiten Tab.
 - Escape schließt die Leiste, sobald schon eine Entscheidung existiert.
 - Wird über den Footer-Link geöffnet, springt der Fokus in das Banner.
 
