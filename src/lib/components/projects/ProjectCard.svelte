@@ -2,7 +2,7 @@
 	import { ArrowUpRight } from '@lucide/svelte';
 	import { projectHref, type Project } from '#lib/projects/index.ts';
 
-	type Props = { project: Project; headingLevel?: 2 | 3 };
+	type Props = { project: Project; headingLevel?: 2 | 3 | 4 };
 
 	let { project, headingLevel = 3 }: Props = $props();
 

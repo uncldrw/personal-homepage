@@ -2,7 +2,7 @@
 	import type { Project } from '#lib/projects/index.ts';
 	import ProjectCard from './ProjectCard.svelte';
 
-	type Props = { projects: Project[]; headingLevel?: 2 | 3 };
+	type Props = { projects: Project[]; headingLevel?: 2 | 3 | 4 };
 
 	let { projects, headingLevel = 3 }: Props = $props();
 </script>
