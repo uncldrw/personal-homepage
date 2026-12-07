@@ -6,9 +6,24 @@ import type { Actions } from './$types';
 export const prerender = false;
 
 const schema = z.object({
-	name: z.string().trim().min(1, 'Bitte gib deinen Namen an.'),
-	email: z.email('Bitte gib eine gültige E-Mail-Adresse an.'),
-	message: z.string().trim().min(10, 'Die Nachricht sollte mindestens 10 Zeichen lang sein.'),
+	// Der Name landet im Betreff, deshalb Zeilenumbrüche und Steuerzeichen entfernen.
+	name: z
+		.string()
+		.transform((value) => value.replace(/[\p{Cc}\u2028\u2029]+/gu, ' ').trim())
+		.pipe(
+			z
+				.string()
+				.min(1, 'Bitte gib deinen Namen an.')
+				.max(100, 'Der Name darf höchstens 100 Zeichen lang sein.')
+		),
+	email: z
+		.email('Bitte gib eine gültige E-Mail-Adresse an.')
+		.max(254, 'Die E-Mail-Adresse ist zu lang.'),
+	message: z
+		.string()
+		.trim()
+		.min(10, 'Die Nachricht sollte mindestens 10 Zeichen lang sein.')
+		.max(5000, 'Die Nachricht darf höchstens 5000 Zeichen lang sein.'),
 	privacy: z.literal('on', 'Bitte bestätige, dass du die Datenschutzerklärung gelesen hast.')
 });
 

@@ -53,6 +53,7 @@
 					id="name"
 					name="name"
 					autocomplete="name"
+					maxlength="100"
 					required
 					value={values?.name ?? ''}
 					aria-invalid={errors?.name ? 'true' : undefined}
@@ -69,6 +70,7 @@
 					name="email"
 					type="email"
 					autocomplete="email"
+					maxlength="254"
 					required
 					value={values?.email ?? ''}
 					aria-invalid={errors?.email ? 'true' : undefined}
@@ -84,6 +86,7 @@
 					id="message"
 					name="message"
 					rows="6"
+					maxlength="5000"
 					required
 					value={values?.message ?? ''}
 					aria-invalid={errors?.message ? 'true' : undefined}
