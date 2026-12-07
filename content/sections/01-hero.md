@@ -9,4 +9,4 @@ cta:
   href: /kontakt
 ---
 
-Ich helfe kleinen Unternehmen und Selbstständigen, mit einer klaren und schnellen Website online sichtbar zu werden.
+Ich helfe kleinen Unternehmen, Vereinen und Selbstständigen, mit einer klaren und schnellen Website online sichtbar zu werden – von der ersten Idee bis zum laufenden Betrieb.
