@@ -1,11 +1,11 @@
 <script lang="ts">
 	import Button from '#lib/components/Button.svelte';
-	import Modal from '#lib/components/overlay/Modal.svelte';
 	import { consent } from '#lib/consent/consent.svelte.ts';
 	import { activeCategories } from '#lib/consent/active.ts';
 	import type { ServiceCategory } from '#lib/consent/registry.ts';
 
-	let selection = $state<Record<string, boolean>>({});
+	// Wird beim Öffnen des Tabs mit der gespeicherten Auswahl vorbelegt.
+	let selection = $state<Record<string, boolean>>({ ...consent.decisions });
 
 	function consentIds(category: ServiceCategory): string[] {
 		return (
@@ -32,13 +32,8 @@
 	}
 </script>
 
-<Modal
-	bind:open={consent.settingsOpen}
-	title="Cookie-Einstellungen"
-	description="Wählen Sie, welche Dienste geladen werden dürfen. Ihre Auswahl können Sie jederzeit ändern."
-	size="md"
-	onopen={() => (selection = { ...consent.decisions })}
->
+<!-- Bei vielen Diensten scrollt nur die Liste, die Buttons bleiben sichtbar. -->
+<div class="-mx-1 max-h-[min(50vh,28rem)] overflow-y-auto px-1">
 	{#each activeCategories as group (group.category)}
 		{@const required = consentIds(group.category).length === 0}
 		<fieldset class="mt-4 rounded-xl bg-surface-alt p-4 first:mt-0">
@@ -105,11 +100,15 @@
 	<p class="mt-4 text-sm text-ink-muted">
 		Details finden Sie in unserer <a href="/datenschutz" class="underline">Datenschutzerklärung</a>.
 	</p>
+</div>
 
-	{#snippet footer()}
-		<!-- Alle Optionen gleichwertig gestaltet (keine Dark Patterns). -->
-		<Button variant="secondary" onclick={() => consent.rejectAll()}>Alle deaktivieren</Button>
-		<Button variant="secondary" onclick={() => consent.acceptAll()}>Alle akzeptieren</Button>
-		<Button variant="secondary" onclick={() => consent.save(selection)}>Auswahl speichern</Button>
-	{/snippet}
-</Modal>
+<!-- Raster statt Zeile, damit nichts überläuft; Speichern über volle Breite. -->
+<div class="mt-4 grid grid-cols-2 gap-2">
+	<Button variant="secondary" size="sm" onclick={() => consent.rejectAll()}>Ablehnen</Button>
+	<Button variant="secondary" size="sm" onclick={() => consent.acceptAll()}>
+		Alle akzeptieren
+	</Button>
+	<Button size="sm" class="col-span-2" onclick={() => consent.save(selection)}>
+		Auswahl speichern
+	</Button>
+</div>

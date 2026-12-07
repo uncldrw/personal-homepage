@@ -3,8 +3,40 @@
 	import { afterNavigate } from '$app/navigation';
 	import { site } from '#lib/config/site.ts';
 	import { Menu, ArrowUpRight, X } from '@lucide/svelte';
+	import GradientBlur from '#lib/components/GradientBlur.svelte';
 
 	let open = $state(false);
+	let scrollY = $state(0);
+	// Blur erst einblenden, sobald die Seite nicht mehr ganz oben ist.
+	const scrolled = $derived(scrollY > 0);
+
+	/*
+	 * Liegt unter dem Logo ein Element mit data-header-theme="dark" (z. B. eine farbige
+	 * Sektion), wird das Logo hell dargestellt – damit es überall lesbar bleibt.
+	 */
+	let headerEl: HTMLElement;
+	let onDark = $state(false);
+	// Farbübergang erst nach der ersten Messung aktivieren – sonst blendet das Logo beim
+	// Laden sichtbar von dunkel nach hell über.
+	let themeReady = $state(false);
+
+	function updateTheme() {
+		const y = headerEl.offsetHeight / 2;
+		onDark = [...document.querySelectorAll<HTMLElement>('[data-header-theme]')].some((el) => {
+			const r = el.getBoundingClientRect();
+			return r.top <= y && r.bottom > y && el.dataset.headerTheme === 'dark';
+		});
+	}
+
+	$effect(() => {
+		void scrollY;
+		void page.url.pathname;
+		updateTheme();
+	});
+
+	$effect(() => {
+		requestAnimationFrame(() => (themeReady = true));
+	});
 	let dialog: HTMLDialogElement;
 
 	// Anker-Links (/#about) gelten nie als aktive Seite.
@@ -23,13 +55,25 @@
 
 	afterNavigate(() => {
 		open = false;
+		updateTheme();
 	});
 </script>
 
-<header class="sticky top-0 z-10 bg-transparent">
+<svelte:window bind:scrollY onresize={updateTheme} />
+
+<header bind:this={headerEl} class="sticky top-0 z-10 -mb-header bg-transparent">
+	<!-- Blur reicht unter den Header hinaus und läuft dort weich aus. -->
+	<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28">
+		<GradientBlur side="top" layers={6} blur={4} fade="60%" active={scrolled} />
+	</div>
+
 	<div class="px-2">
-		<div class="flex h-18 items-center justify-between">
-			<span class="px-4 text-2xl font-bold">
+		<div class="flex h-header items-center justify-between">
+			<span
+				class="px-4 text-2xl font-bold {themeReady ? 'transition-colors duration-300' : ''} {onDark
+					? 'text-surface'
+					: 'text-ink'}"
+			>
 				<a href="/">vonjay.</a>
 			</span>
 

@@ -9,6 +9,8 @@ type StoredConsent = {
 	services: Record<string, boolean>;
 };
 
+export type ConsentTab = 'overview' | 'settings';
+
 export type ConsentChange = { services: Record<string, boolean> };
 
 function read(): StoredConsent | null {
@@ -26,8 +28,10 @@ class ConsentManager {
 	decisions = $state<Record<string, boolean>>({});
 	decided = $state(false);
 	ready = $state(false);
-	settingsOpen = $state(false);
 	bannerOpen = $state(false);
+	tab = $state<ConsentTab>('overview');
+	/** Wird bei jedem openSettings() erhöht, damit das Banner den Fokus setzen kann. */
+	focusRequest = $state(0);
 	sessionAllowed = $state<Record<string, boolean>>({});
 
 	readonly needed = consentServices.length > 0;
@@ -92,8 +96,8 @@ class ConsentManager {
 		);
 		this.decisions = filtered;
 		this.decided = true;
-		this.settingsOpen = false;
 		this.bannerOpen = false;
+		this.tab = 'overview';
 		for (const id of Object.keys(this.sessionAllowed)) {
 			if (!filtered[id] && this.canRemember(id)) delete this.sessionAllowed[id];
 		}
@@ -107,12 +111,18 @@ class ConsentManager {
 		this.#emit();
 	}
 
+	/** Öffnet das Banner (z. B. über den Footer-Link) – immer zuerst in der Übersicht. */
 	openSettings() {
-		this.settingsOpen = true;
+		this.tab = 'overview';
+		this.bannerOpen = true;
+		this.focusRequest++;
 	}
 
-	closeSettings() {
-		this.settingsOpen = false;
+	/** Schließt das Banner ohne Änderung – nur möglich, wenn bereits eine Auswahl existiert. */
+	close() {
+		if (this.needed && !this.decided) return;
+		this.bannerOpen = false;
+		this.tab = 'overview';
 	}
 
 	#emit() {

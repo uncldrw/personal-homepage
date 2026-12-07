@@ -23,26 +23,34 @@
 	const headingId = $derived(title ? `${id ?? 'section'}-title` : undefined);
 </script>
 
-<section {id} aria-labelledby={headingId} class="scroll-mt-20 py-16 sm:py-24 {tones[tone]}">
+<!-- Vertikales Padding sitzt innen, damit padding-top der Sektion für den Header-Offset frei bleibt. -->
+<section
+	{id}
+	aria-labelledby={headingId}
+	data-header-theme={tone === 'primary' ? 'dark' : undefined}
+	class="scroll-mt-20 {tones[tone]}"
+>
 	<Container>
-		{#if title}
-			<svelte:element
-				this={`h${headingLevel}`}
-				id={headingId}
-				class={headingLevel === 1
-					? 'text-4xl font-bold tracking-tight sm:text-5xl'
-					: 'text-3xl font-bold tracking-tight'}
-			>
-				{title}
-			</svelte:element>
-		{/if}
-		{#if subtitle}
-			<p class="mt-3 text-lg {tone === 'primary' ? 'text-primary-100' : 'text-ink-muted'}">
-				{subtitle}
-			</p>
-		{/if}
-		<div class={title || subtitle ? 'mt-8' : ''}>
-			{@render children()}
+		<div class="py-16 sm:py-24">
+			{#if title}
+				<svelte:element
+					this={`h${headingLevel}`}
+					id={headingId}
+					class={headingLevel === 1
+						? 'text-4xl font-bold tracking-tight sm:text-5xl'
+						: 'text-3xl font-bold tracking-tight'}
+				>
+					{title}
+				</svelte:element>
+			{/if}
+			{#if subtitle}
+				<p class="mt-3 text-lg {tone === 'primary' ? 'text-primary-100' : 'text-ink-muted'}">
+					{subtitle}
+				</p>
+			{/if}
+			<div class={title || subtitle ? 'mt-8' : ''}>
+				{@render children()}
+			</div>
 		</div>
 	</Container>
 </section>

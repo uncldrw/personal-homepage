@@ -27,11 +27,34 @@
 	--font-strelka: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
 	--font-fractul: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
 	--font-hairline: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+
+	/* Höhe des Headers – wird u. a. als Platz-Offset für das erste Element genutzt. */
+	--spacing-header: 4.5rem;
 }
 
 @layer base {
+	/*
+	 * Kein Gummiband-Effekt (Overscroll/Bounce) in Safari und macOS – weder auf der Seite
+	 * noch in scrollbaren Bereichen wie Modals oder den Cookie-Einstellungen.
+	 */
+	*,
+	html,
+	body {
+		overscroll-behavior: none;
+	}
+
 	body {
 		@apply bg-surface font-sans text-ink antialiased;
+	}
+
+	/*
+	 * Der Header liegt über dem Inhalt (siehe Header.svelte). Das erste Element jeder Seite
+	 * bekommt oben die Header-Höhe als Innenabstand, damit sein Hintergrund (z. B. eine
+	 * farbige Hero-Sektion) bis unter den Header reicht. Wurzel-Elemente direkt in <main>
+	 * sollten deshalb selbst kein padding-top setzen.
+	 */
+	main > :first-child {
+		padding-top: var(--spacing-header);
 	}
 
 	h1,
