@@ -21,6 +21,10 @@
 	--color-ink: #0f172a;
 	--color-ink-muted: #475569;
 
+	/* Einheitliche Scrollbalken auf der ganzen Seite (inkl. Menü, Modals, Listen). */
+	--color-scrollbar-thumb: #94a3b8;
+	--color-scrollbar-track: #f5f7fa;
+
 	--font-sans: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
 	--font-display: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
 	/* Adobe Fonts (Kit kdy6rrp): Strelka nur in 800, Neulis Neue Hairline nur in 100. */
@@ -45,6 +49,23 @@
 
 	body {
 		@apply bg-surface font-sans text-ink antialiased;
+	}
+
+	/*
+	 * Alle Scrollbalken im selben Farbschema. `scrollbar-color` wird vererbt, gilt also auch
+	 * für das Menü, Modals und scrollbare Listen. Ausnahmen gezielt am Element überschreiben.
+	 */
+	html {
+		scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+	}
+
+	/*
+	 * Offenes Menü: Die Seite wird gesperrt, das Menü selbst ist ein Scroll-Container mit
+	 * `overflow-y: scroll`. Sein Scrollbalken sitzt genau dort, wo vorher der der Seite war –
+	 * so springt nichts, ganz ohne JavaScript.
+	 */
+	html:has(#site-menu[open]) {
+		overflow: hidden;
 	}
 
 	/*

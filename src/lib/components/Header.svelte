@@ -50,7 +50,6 @@
 	$effect(() => {
 		if (open && !dialog.open) dialog.showModal();
 		if (!open && dialog.open) dialog.close();
-		document.documentElement.style.overflow = open ? 'hidden' : '';
 	});
 
 	afterNavigate(() => {
@@ -100,10 +99,10 @@
 	bind:this={dialog}
 	id="site-menu"
 	aria-label="Hauptmenü"
-	class="m-0 h-dvh max-h-none w-full max-w-none bg-overlay p-0 text-on-overlay backdrop:bg-transparent"
+	class="m-0 h-dvh max-h-none w-full max-w-none overflow-y-scroll bg-overlay p-0 text-on-overlay backdrop:bg-transparent"
 	onclose={() => (open = false)}
 >
-	<div class="flex h-full flex-col px-2">
+	<div class="flex min-h-full flex-col px-2">
 		<div class="flex h-18 shrink-0 items-center justify-between">
 			<span class="px-4 text-2xl font-bold">
 				<a href="/">vonjay.</a>
