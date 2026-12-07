@@ -208,7 +208,7 @@ PROMPT.md                   Historisch: ursprüngliche Projekt-Spezifikation (te
 Details und Lösungsvorschläge stehen in der [Roadmap](docs/roadmap.md#bekannte-probleme).
 
 - **Satoshi wird nicht geladen.** Die Tokens setzen `'Satoshi'`, es gibt aber keine `@font-face`-Regel. Besucher ohne lokal installierte Schrift sehen `system-ui`. Selbst hosten ist laut Lizenz erlaubt, **die Dateien dürfen aber nicht in ein öffentliches Repository** (dieses ist öffentlich).
-- **Adobe-Fonts-Kit ohne Verwendung.** `fonts.adobe` lädt nach Einwilligung das Kit `kdy6rrp`, dessen Familien kein Token mehr nutzt. Es ist der einzige einwilligungspflichtige Dienst – ohne ihn gäbe es in Produktion kein Banner.
+- **Adobe-Fonts-Kit ohne Verwendung.** `fonts.adobe` lädt nach Einwilligung das Kit `kdy6rrp`, dessen Familien kein Token mehr nutzt. Der Dienst steht trotzdem im Banner und in der Datenschutzerklärung.
 - **Zwei Akzentfarben** (`primary` Blau, `brand` Orange) ohne klare Rollentrennung; `brand` als Textfarbe auf Weiß hat nur 2,9 : 1 Kontrast.
 - **Kontaktformular ohne Env-Variablen** meldet Erfolg, obwohl nichts verschickt wird.
 - **Fehlt noch:** eigene Fehlerseite (`+error.svelte`), `sitemap.xml`, Open-Graph-Tags außerhalb der Projektseiten, Tests, CI.
