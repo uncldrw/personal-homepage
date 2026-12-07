@@ -92,14 +92,14 @@ Der Text darf leer sein, wie bei `04-projects.md`, das nur das Projekt-Raster un
 
 ### Aktuelle Sektionen
 
-| Datei            | `id`         | `tone`    | Besonderheit                                    |
-| ---------------- | ------------ | --------- | ----------------------------------------------- |
-| `01-hero.md`     | `hero`       | `primary` | `h1`, CTA „Kontakt aufnehmen“                   |
-| `02-about.md`    | `about`      | –         | Ziel des Header-Buttons, CTA zu `/ueber-mich`   |
-| `03-services.md` | `leistungen` | `alt`     | Leistungsliste, CTA zu `/leistungen`            |
-| `04-projects.md` | `projects`   | –         | `block: projects`, `limit: 3`                   |
-| `05-faq.md`      | `faq`        | `alt`     | `block: faq`, `limit: 4`                        |
-| `06-cta.md`      | `contact`    | `primary` | CTA „Nachricht schreiben“                       |
+| Datei            | `id`         | `tone`    | Besonderheit                                  |
+| ---------------- | ------------ | --------- | --------------------------------------------- |
+| `01-hero.md`     | `hero`       | `primary` | `h1`, CTA „Kontakt aufnehmen“                 |
+| `02-about.md`    | `about`      | –         | Ziel des Header-Buttons, CTA zu `/ueber-mich` |
+| `03-services.md` | `leistungen` | `alt`     | Leistungsliste, CTA zu `/leistungen`          |
+| `04-projects.md` | `projects`   | –         | `block: projects`, `limit: 3`                 |
+| `05-faq.md`      | `faq`        | `alt`     | `block: faq`, `limit: 4`                      |
+| `06-cta.md`      | `contact`    | `primary` | CTA „Nachricht schreiben“                     |
 
 ---
 
@@ -170,17 +170,17 @@ cta:
 ---
 ```
 
-| Feld           | Typ                               | Pflicht | Default | Beschreibung                                                    |
-| -------------- | --------------------------------- | ------- | ------- | --------------------------------------------------------------- |
-| `name`         | string                            | ja      | –       | Paketname (Überschrift der Karte)                               |
-| `description`  | string                            | ja      | –       | Kurzbeschreibung unter dem Namen                                |
-| `priceMonthly` | Zahl ≥ 0                          | ja      | –       | Preis pro Monat bei monatlicher Zahlung (Euro)                  |
-| `priceYearly`  | Zahl ≥ 0                          | ja      | –       | Preis pro Jahr bei jährlicher Zahlung (Euro)                    |
-| `features`     | string[]                          | nein    | `[]`    | Liste mit Häkchen                                               |
-| `highlighted`  | boolean                           | nein    | `false` | Hebt die Karte hervor (Ring, gefüllter Button)                  |
-| `badge`        | string                            | nein    | –       | Label über der Karte, z. B. „Beliebt“                           |
-| `cta`          | `{ label: string, href: string }` | nein    | –       | Button am Kartenende                                            |
-| `order`        | number                            | nein    | `100`   | Reihenfolge (aufsteigend)                                       |
+| Feld           | Typ                               | Pflicht | Default | Beschreibung                                   |
+| -------------- | --------------------------------- | ------- | ------- | ---------------------------------------------- |
+| `name`         | string                            | ja      | –       | Paketname (Überschrift der Karte)              |
+| `description`  | string                            | ja      | –       | Kurzbeschreibung unter dem Namen               |
+| `priceMonthly` | Zahl ≥ 0                          | ja      | –       | Preis pro Monat bei monatlicher Zahlung (Euro) |
+| `priceYearly`  | Zahl ≥ 0                          | ja      | –       | Preis pro Jahr bei jährlicher Zahlung (Euro)   |
+| `features`     | string[]                          | nein    | `[]`    | Liste mit Häkchen                              |
+| `highlighted`  | boolean                           | nein    | `false` | Hebt die Karte hervor (Ring, gefüllter Button) |
+| `badge`        | string                            | nein    | –       | Label über der Karte, z. B. „Beliebt“          |
+| `cta`          | `{ label: string, href: string }` | nein    | –       | Button am Kartenende                           |
+| `order`        | number                            | nein    | `100`   | Reihenfolge (aufsteigend)                      |
 
 - **Jährlich:** Unter dem Preis steht automatisch der Monatsanteil („entspricht 24,17 € pro Monat“). Der Reiter zeigt die größte Ersparnis aller Pakete („bis −17 %“).
 

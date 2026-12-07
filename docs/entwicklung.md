@@ -129,7 +129,7 @@ Empfohlene VS-Code-Extensions stehen in `.vscode/extensions.json` (Svelte, Prett
 
 | Symptom                                                                  | Ursache / Lösung                                                                                      |
 | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `Validation failed on content/…`                                         | Frontmatter passt nicht zum Schema → [Inhalte §8](inhalte.md#10-fehlermeldungen-verstehen)             |
+| `Validation failed on content/…`                                         | Frontmatter passt nicht zum Schema → [Inhalte §8](inhalte.md#10-fehlermeldungen-verstehen)            |
 | `Ungültige Site-Konfiguration: …`                                        | Feld in `site.ts` fehlt oder hat das falsche Format                                                   |
 | `Unbekannte Dienste in der Site-Konfiguration: x`                        | ID in `services.always/enabled` existiert nicht in Registry/`custom`                                  |
 | `services.overrides: Unbekannter Dienst "x"`                             | Override für eine ID ohne Dienst                                                                      |

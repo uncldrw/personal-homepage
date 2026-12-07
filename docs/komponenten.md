@@ -5,6 +5,7 @@ Alle Komponenten liegen in `src/lib/components/` und werden über `#lib/componen
 - **Layout:** [Container](#container) · [Section](#section) · [PageTemplate](#pagetemplate) · [Header](#header) · [Footer](#footer) · [GradientBlur](#gradientblur)
 - **UI:** [Button](#button) · [Modal + overlay](#modal) · [Accordion](#accordion) · [Tabs](#tabs)
 - **Referenzen:** [ProjectCard](#projectcard) · [ProjectGrid](#projectgrid) · [`#lib/projects`](#libprojects)
+- **Preise & FAQ:** [PriceCard](#pricecard) · [PricingTable](#pricingtable) · [`#lib/pricing`](#libpricing) · [Faq](#faq) · [`#lib/faq`](#libfaq)
 - **Consent:** [ConsentBanner](#consentbanner) · [ConsentSettings](#consentsettings) · [ConsentSettingsLink](#consentsettingslink) · [ServiceAssets](#serviceassets) · [`consent`-Store](#consent-store)
 - **Embeds:** [EmbedGate](#embedgate) · [YouTube](#youtube) · [GoogleMap](#googlemap) · [OsmMap](#osmmap) · [IFrame](#iframe) · [consentEmbeds()](#consentembeds)
 - **Recht:** [Address, DraftNotice, Imprint, PrivacyPolicy](#recht)
@@ -286,7 +287,7 @@ Reiter mit beliebig vielen Einträgen. Beschriftung und Inhalt können beliebige
 | `TabPanel` | `value` (Pflicht), `keepMounted` (Standard `false`), `div`-Attribute, Inhalt als `children`                            |
 
 - **`underline`:** Reiter mit Unterstrich, z. B. für Bereiche in Dialogen.
-- **`pill`:** Segment-Schalter, z. B. für Monatlich/Jährlich bei Preisen.
+- **`pill`:** Segment-Schalter, z. B. für Monatlich/Jährlich bei Preisen (fertig verbaut in [PricingTable](#pricingtable)).
 
 ```svelte
 <script lang="ts">
@@ -299,8 +300,12 @@ Reiter mit beliebig vielen Einträgen. Beschriftung und Inhalt können beliebige
 		<Tab value="monthly">Monatlich</Tab>
 		<Tab value="yearly">Jährlich</Tab>
 	</TabList>
-	<TabPanel value="monthly" class="mt-6"><PriceCard price={29} interval="Monat" /></TabPanel>
-	<TabPanel value="yearly" class="mt-6"><PriceCard price={290} interval="Jahr" /></TabPanel>
+	<TabPanel value="monthly" class="mt-6">
+		<PriceCard name="Basis" price={29} interval="month" />
+	</TabPanel>
+	<TabPanel value="yearly" class="mt-6">
+		<PriceCard name="Basis" price={290} interval="year" />
+	</TabPanel>
 </Tabs>
 ```
 
@@ -327,10 +332,10 @@ Karte mit Cover (oder Initialen-Platzhalter), Kunde · Jahr, Titel, Kurzbeschrei
 
 Responsives Raster aus `ProjectCard`s (1 / 2 / 3 Spalten ab `sm` / `lg`) als `<ul>`.
 
-| Prop           | Typ         | Default | Beschreibung               |
-| -------------- | ----------- | ------- | -------------------------- |
-| `projects`     | `Project[]` | –       | Anzuzeigende Projekte      |
-| `headingLevel` | `2 \| 3`    | `3`     | Wird an die Karten gegeben |
+| Prop           | Typ           | Default | Beschreibung               |
+| -------------- | ------------- | ------- | -------------------------- |
+| `projects`     | `Project[]`   | –       | Anzuzeigende Projekte      |
+| `headingLevel` | `2 \| 3 \| 4` | `3`     | Wird an die Karten gegeben |
 
 ```svelte
 <ProjectGrid projects={featuredProjects(3)} />
@@ -348,6 +353,90 @@ Responsives Raster aus `ProjectCard`s (1 / 2 / 3 Spalten ab `sm` / `lg`) als `<u
 | `findProject(slug)`    | `{ project, previous, next }` oder `undefined`                                                   |
 | `projectTags(list?)`   | Alle Tags, dedupliziert und alphabetisch                                                         |
 | `projectHref(project)` | `/referenzen/<slug>`                                                                             |
+
+---
+
+## Preise & FAQ
+
+### PriceCard
+
+Karte für ein Preispaket, reine Darstellung. Import aus `#lib/components/pricing/index.ts`.
+
+| Prop           | Typ                 | Default | Beschreibung                                    |
+| -------------- | ------------------- | ------- | ----------------------------------------------- |
+| `name`         | `string`            | –       | Paketname (Überschrift)                         |
+| `description`  | `string`            | –       | Kurzbeschreibung                                |
+| `price`        | `number`            | –       | Preis in Euro für den Zeitraum                  |
+| `interval`     | `'month' \| 'year'` | –       | Einheit hinter dem Preis („/ Monat“, „/ Jahr“)  |
+| `note`         | `string`            | –       | Zeile unter dem Preis                           |
+| `features`     | `string[]`          | `[]`    | Liste mit Häkchen                               |
+| `highlighted`  | `boolean`           | `false` | Ring in Primärfarbe, Schatten, gefüllter Button |
+| `badge`        | `string`            | –       | Label über der Karte                            |
+| `cta`          | `{ label, href }`   | –       | Button am Kartenende (volle Breite)             |
+| `headingLevel` | `2 \| 3 \| 4`       | `3`     | Ebene der Paket-Überschrift                     |
+| `class`        | `string`            | `''`    | Zusätzliche Klassen                             |
+| `children`     | `Snippet`           | –       | Zusätzlicher Inhalt unter der Feature-Liste     |
+
+```svelte
+<PriceCard
+	name="Plus"
+	price={59}
+	interval="month"
+	features={['2 Stunden Änderungen pro Monat']}
+	highlighted
+	badge="Beliebt"
+	cta={{ label: 'Anfragen', href: '/kontakt' }}
+/>
+```
+
+### PricingTable
+
+Alle Pakete mit einem Umschalter Monatlich/Jährlich ([Tabs](#tabs) im Stil `pill`). Der Umschalter gilt für alle Karten gleichzeitig. Die Karten verteilen sich automatisch auf so viele Spalten, wie Platz ist (mind. 16 rem breit).
+
+| Prop           | Typ                     | Default     | Beschreibung                             |
+| -------------- | ----------------------- | ----------- | ---------------------------------------- |
+| `plans`        | `Plan[]`                | –           | Pakete, meist `plans` aus `#lib/pricing` |
+| `billing`      | `'monthly' \| 'yearly'` | `'monthly'` | Aktiver Zeitraum (bindable)              |
+| `headingLevel` | `2 \| 3 \| 4`           | `3`         | Ebene der Paket-Überschriften            |
+
+```svelte
+<PricingTable plans={data.plans} />
+```
+
+Bei „Jährlich“ steht unter jedem Preis der Monatsanteil, am Reiter die größte Ersparnis („bis −17 %“). Inhalte: [Preispakete](inhalte.md#5-preispakete-contentplans).
+
+### `#lib/pricing`
+
+| Export                   | Beschreibung                                                      |
+| ------------------------ | ----------------------------------------------------------------- |
+| `Plan`                   | Typ eines Pakets (aus Content Collections)                        |
+| `BillingInterval`        | `'monthly' \| 'yearly'`                                           |
+| `plans`                  | Alle Pakete, sortiert nach `order`, dann Monatspreis              |
+| `formatPrice(n)`         | `29` → „29 €“, `24.1666` → „24,17 €“                              |
+| `yearlySaving(plan)`     | Ersparnis der Jahreszahlung gegenüber 12 × Monatspreis in Prozent |
+| `maxYearlySaving(list?)` | Größte Ersparnis aller Pakete                                     |
+
+### Faq
+
+Häufige Fragen als [Accordion](#accordion). Einträge mit `block: projects` zeigen unter der Antwort Referenz-Karten, also eine ganze Komponente im Akkordeon. Import aus `#lib/components/Faq.svelte`.
+
+| Prop           | Typ           | Default | Beschreibung                                                 |
+| -------------- | ------------- | ------- | ------------------------------------------------------------ |
+| `faqs`         | `Faq[]`       | –       | Einträge, meist `faqs()` aus `#lib/faq`                      |
+| `multiple`     | `boolean`     | `false` | Mehrere Antworten gleichzeitig offen                         |
+| `headingLevel` | `2 \| 3 \| 4` | `3`     | Ebene der Fragen; Referenz-Karten liegen eine Ebene darunter |
+| `class`        | `string`      | `''`    | Klassen am Akkordeon                                         |
+
+```svelte
+<Faq faqs={data.faqs} class="max-w-3xl" />
+```
+
+### `#lib/faq`
+
+| Export     | Beschreibung                                                                        |
+| ---------- | ----------------------------------------------------------------------------------- |
+| `Faq`      | Typ eines Eintrags inkl. aufgelöster `projects`                                     |
+| `faqs(n?)` | Alle Einträge sortiert nach `order`, `block: projects` aufgelöst, optional begrenzt |
 
 ---
 

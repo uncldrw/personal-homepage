@@ -16,10 +16,10 @@ Gute Websites entstehen im Gespräch. Deshalb beginne ich jedes Projekt mit der 
 
 ## Werdegang
 
-| Jahr      | Station                                            |
-| --------- | -------------------------------------------------- |
-| seit 2019 | Selbstständiger Webentwickler                      |
-| 2015–2019 | Frontend-Entwickler bei einer Digitalagentur       |
+| Jahr      | Station                                           |
+| --------- | ------------------------------------------------- |
+| seit 2019 | Selbstständiger Webentwickler                     |
+| 2015–2019 | Frontend-Entwickler bei einer Digitalagentur      |
 | 2012–2015 | Studium Medieninformatik an der Hochschule Muster |
 
 ## Werkzeuge
