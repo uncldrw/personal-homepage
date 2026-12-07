@@ -31,7 +31,7 @@ const sections = defineCollection({
 		title: z.string(),
 		subtitle: z.string().optional(),
 		tone: z.enum(['default', 'alt', 'primary']).optional(),
-		block: z.enum(['projects']).optional(),
+		block: z.enum(['projects', 'pricing', 'faq']).optional(),
 		limit: z.number().int().positive().optional(),
 		cta: z.object({ label: z.string(), href: z.string() }).optional(),
 		content: z.string()
@@ -68,6 +68,45 @@ const projects = defineCollection({
 	})
 });
 
+const plans = defineCollection({
+	name: 'plans',
+	directory: 'content/plans',
+	include: '*.md',
+	schema: z.object({
+		name: z.string(),
+		description: z.string(),
+		/** Preis pro Monat bei monatlicher Zahlung, in Euro. */
+		priceMonthly: z.number().nonnegative(),
+		/** Preis pro Jahr bei jährlicher Zahlung, in Euro. */
+		priceYearly: z.number().nonnegative(),
+		features: z.array(z.string()).default([]),
+		highlighted: z.boolean().default(false),
+		badge: z.string().optional(),
+		cta: z.object({ label: z.string(), href: z.string() }).optional(),
+		order: z.number().default(100),
+		content: z.string()
+	})
+});
+
+const faqs = defineCollection({
+	name: 'faqs',
+	directory: 'content/faqs',
+	include: '*.md',
+	schema: z.object({
+		question: z.string(),
+		order: z.number().default(100),
+		/** Zusätzlicher Baustein unter der Antwort, z. B. eine Auswahl an Referenzen. */
+		block: z.enum(['projects']).optional(),
+		limit: z.number().int().positive().optional(),
+		content: z.string()
+	}),
+	transform: async (document, context) => ({
+		...document,
+		html: await compileMarkdown(context, document, markdownOptions),
+		slug: document._meta.path
+	})
+});
+
 export default defineConfig({
-	content: [pages, sections, projects]
+	content: [pages, sections, projects, plans, faqs]
 });
