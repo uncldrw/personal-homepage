@@ -53,6 +53,10 @@ export const siteSchema = z.object({
 	url: z.url(),
 	locale: z.string().default('de-DE'),
 	email: z.email(),
+	/** Text-Logo im Header; ohne Angabe wird `name` verwendet. */
+	logo: z.string().min(1).optional(),
+	/** Hervorgehobener Link im Header neben dem Menü-Button. */
+	headerCta: link.optional(),
 	nav: z.array(link),
 	footerLinks: z.array(link),
 	owner: z.object({

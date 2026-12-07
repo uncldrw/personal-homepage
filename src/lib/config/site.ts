@@ -7,6 +7,8 @@ export const site = defineSite({
 	description: 'Persönliche Homepage von Max Mustermann – Webentwicklung, Projekte und Kontakt.',
 	url: 'https://example.com',
 	email: 'hallo@example.com',
+	logo: 'vonjay.',
+	headerCta: { label: 'Mehr erfahren', href: '/#about' },
 	nav: [
 		{ label: 'Start', href: '/' },
 		{ label: 'Über mich', href: '/#about' },

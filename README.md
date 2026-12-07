@@ -1,183 +1,223 @@
-# Persönliche Homepage
+# vonjay. – Homepage & White-Label-Template
 
-Schlanke Homepage mit **SvelteKit 3**, **Svelte 5 (Runes)**, **Tailwind CSS v4** und **Content Collections**. Inhalte sind Markdown-Dateien – für neue Seiten oder Sektionen muss kein Code angefasst werden.
+Schnelle, barrierearme und datenschutzfreundliche Website auf Basis von **SvelteKit 3**, **Svelte 5 (Runes)**, **Tailwind CSS v4** und **Content Collections**. Inhalte sind Markdown-Dateien, Einstellungen stehen in einer einzigen, typgeprüften Konfigurationsdatei. Cookie-Banner, Datenschutzerklärung und Impressum entstehen automatisch aus dem, was die Seite tatsächlich nutzt.
 
-## 1. Schnellstart
+`SvelteKit 3` · `Svelte 5` · `TypeScript` · `Tailwind CSS 4` · `Content Collections` · `Zod 4` · `GSAP` · `Lucide` · `Resend` · `Vercel`
+
+---
+
+## Inhalt
+
+1. [Ziel des Projekts](#1-ziel-des-projekts)
+2. [Features](#2-features)
+3. [Tech-Stack](#3-tech-stack)
+4. [Schnellstart](#4-schnellstart)
+5. [Projektstruktur](#5-projektstruktur)
+6. [Neue Kundenseite in 10 Schritten](#6-neue-kundenseite-in-10-schritten)
+7. [Dokumentation](#7-dokumentation)
+8. [Vor dem Livegang](#8-vor-dem-livegang)
+9. [Bekannte Probleme](#9-bekannte-probleme)
+10. [Credits](#10-credits)
+
+---
+
+## 1. Ziel des Projekts
+
+Das Repository hat **zwei Rollen**:
+
+1. **Die eigene Website „vonjay.“** – Portfolio, Referenzen und Kontaktmöglichkeit.
+2. **Ein White-Label-Template** für Kundenseiten von Vereinen, Selbstständigen und kleinen Unternehmen. Eine neue Kundenseite entsteht, indem man `site.ts`, die Farb-Tokens und die Markdown-Inhalte austauscht – der Rest (`src/lib`) ist gemeinsamer Template-Kern.
+
+### Leitprinzipien
+
+| Prinzip                        | Was das konkret heißt                                                                                                                          |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **So einfach wie möglich**     | Kleine Komponenten, keine Abstraktion auf Vorrat. Jede Datei soll in unter einer Minute verständlich sein.                                     |
+| **Schnell**                    | Alle Seiten außer `/kontakt` werden beim Build als statisches HTML erzeugt. Kein Client-Framework-Overhead für Inhalte.                         |
+| **Barrierearm**                | Semantisches HTML, genau ein `h1` pro Seite, Skip-Link, native `<dialog>`-Elemente, sichtbarer Fokus, `prefers-reduced-motion` wird respektiert. |
+| **Datenschutz ab Werk**        | Externe Inhalte (YouTube, Karten, Fremd-Schriften) werden erst nach Einwilligung geladen. Ohne einwilligungspflichtige Dienste gibt es kein Banner. |
+| **Inhalte ohne Code**          | Neue Seite, Sektion oder Referenz = neue `.md`-Datei. Falsches Frontmatter bricht den Build mit verständlicher Fehlermeldung ab.                |
+| **Eine Quelle der Wahrheit**   | Name, Navigation, Inhaber, Dienste und Rechtliches stehen ausschließlich in `src/lib/config/site.ts` und werden beim Build mit Zod geprüft.      |
+
+---
+
+## 2. Features
+
+**Inhalte**
+
+- Startseite aus beliebig vielen Markdown-Sektionen (Reihenfolge, Hintergrund, Call-to-Action, eingebettete Referenzen)
+- Freie Unterseiten aus Markdown (`/ueber-mich`, `/leistungen`, …)
+- Referenzen/Projekte mit Übersicht, Filter nach Leistung, Detailseite mit Vor/Zurück-Navigation
+
+**Datenschutz & Recht**
+
+- Dienste-Registry (Vercel, Resend, Adobe Fonts, YouTube, Google Maps, OpenStreetMap + eigene)
+- Automatische Erkennung genutzter Dienste beim Build (Komponenten, iFrames in Svelte und Markdown)
+- Cookie-Banner (schwebende Leiste oder Modal) mit gleichwertigem „Ablehnen“, Einstellungen pro Kategorie und Dienst
+- Consent-Platzhalter für jedes externe iFrame – auch für ganz normale `<iframe>`-Tags
+- Impressum und Datenschutzerklärung werden aus Konfiguration und aktiven Diensten erzeugt
+
+**UI**
+
+- Überlagernder Header mit progressivem Blur und automatischer Hell/Dunkel-Umschaltung des Logos
+- Vollbild-Menü als natives `<dialog>`
+- Modal/Drawer-System mit benannten Overlays, Scroll-Sperre und CSS-Animationen
+- GSAP-Helfer als Svelte-Attachments (`reveal`, `parallax`, `timeline`, `animate`)
+- Kontaktformular mit Server-Validierung, Honeypot und Versand über Resend – funktioniert ohne JavaScript
+
+**Entwickler-Erlebnis**
+
+- Strikte TypeScript-Typen bis in die Markdown-Inhalte
+- Prettier (inkl. Tailwind-Klassensortierung) und ESLint mit Type-Checking
+- Subpath-Imports `#lib/...` und `#content-collections`
+
+---
+
+## 3. Tech-Stack
+
+| Bereich         | Technologie                                          | Wofür                                                     |
+| --------------- | ---------------------------------------------------- | --------------------------------------------------------- |
+| Framework       | SvelteKit 3, Svelte 5 (Runes erzwungen)              | Routing, Prerendering, Form Actions                       |
+| Sprache         | TypeScript 6 (strict)                                | Typen für Komponenten, Config und Inhalte                 |
+| Styling         | Tailwind CSS 4 (`@theme` in `src/app.css`)           | Design-Tokens und Utility-Klassen                         |
+| Typografie      | `@tailwindcss/typography`                            | Gestaltung der Markdown-Inhalte (`prose`)                 |
+| Inhalte         | Content Collections + `@content-collections/markdown` | Markdown → typisierte Daten + HTML                        |
+| Validierung     | Zod 4                                                | Frontmatter, `site.ts`, Kontaktformular, Umgebungsvariablen |
+| Animation       | GSAP + ScrollTrigger                                 | Scroll- und Einblend-Animationen                          |
+| Icons           | `@lucide/svelte`                                     | Einzeln importierte SVG-Icons                             |
+| E-Mail          | Resend                                               | Versand des Kontaktformulars                              |
+| Hosting         | Vercel (`@sveltejs/adapter-vercel`, Region `fra1`)   | Statisches HTML + eine Serverless Function                |
+
+---
+
+## 4. Schnellstart
+
+Voraussetzung: **Node.js ≥ 22.17** (Vorgabe von SvelteKit 3; entwickelt mit Node 24) und npm. `.npmrc` setzt `engine-strict=true`, eine zu alte Node-Version bricht `npm install` also ab.
 
 ```bash
 npm install
-npm run dev       # Entwicklungsserver auf http://localhost:5173
-npm run build     # Produktions-Build (prerendert alle Seiten außer /kontakt)
-npm run preview   # Build lokal ansehen
+cp .env.example .env   # optional – ohne Werte wird das Kontaktformular nur geloggt
+npm run dev            # http://localhost:5173
 ```
 
-Weitere Skripte: `npm run check` (Typen), `npm run lint` (Prettier + ESLint), `npm run format`.
+| Skript                | Was es tut                                                         |
+| --------------------- | ------------------------------------------------------------------ |
+| `npm run dev`         | Entwicklungsserver mit Hot Reload                                  |
+| `npm run build`       | Produktions-Build; prerendert alle Seiten außer `/kontakt`         |
+| `npm run preview`     | Den Build lokal ansehen                                            |
+| `npm run check`       | Typprüfung mit `svelte-check`                                      |
+| `npm run check:watch` | Typprüfung im Watch-Modus                                          |
+| `npm run lint`        | Prettier-Prüfung + ESLint                                          |
+| `npm run format`      | Alles mit Prettier formatieren                                     |
 
-## 2. Projektstruktur
+> **Im Dev-Modus** erscheint das Cookie-Banner bei jedem Seitenaufruf, und YouTube, Google Maps und OpenStreetMap gelten als aktiv – damit sich Banner und Einstellungen testen lassen. Im Build ist das nicht so.
 
-```
-content/pages/        Markdown-Unterseiten, jede Datei wird zu /<dateiname>
-content/sections/     Sektionen der Startseite, sortiert nach `order`
-src/app.css           Tailwind, Farben und Schriften (@theme)
-src/app.html          HTML-Gerüst inkl. Adobe-Fonts-Einbindung
-src/lib/config/       site.ts: Seitenname, Navigation, Kontaktdaten
-src/lib/components/   Kleine, wiederverwendbare UI-Komponenten
-src/lib/server/       Serverseitiger Code (Mail-Versand des Kontaktformulars)
-src/routes/           Seiten: Startseite, [slug] für Markdown-Seiten, kontakt/
-content-collections.ts  Schemas (Zod) für die Markdown-Inhalte
-vite.config.ts        Vite- und SvelteKit-Konfiguration (inkl. Adapter)
-```
-
-> SvelteKit 3 liest keine `svelte.config.js` mehr. Die Konfiguration steht in `vite.config.ts` (`sveltekit({ ... })`). Interne Imports laufen über Subpath-Imports aus der `package.json`: `#lib/...` und `#content-collections`.
-
-## 3. Inhalte pflegen
-
-### Neue Unterseite anlegen
-
-Datei `content/pages/ueber-uns.md` anlegen – sie ist danach unter `/ueber-uns` erreichbar:
-
-```md
----
-title: Über uns
-description: Kurze Beschreibung für Suchmaschinen.
 ---
 
-## Zwischenüberschrift
+## 5. Projektstruktur
 
-Text in **Markdown**.
+```
+content/
+├── pages/                  Freie Unterseiten (Dateiname = URL), aktuell leer
+├── sections/               Sektionen der Startseite, sortiert nach `order`
+└── projects/               Referenzen (Dateiname = /referenzen/<slug>)
+docs/                       Ausführliche Dokumentation (siehe Abschnitt 7)
+src/
+├── app.css                 Tailwind, Design-Tokens (@theme), Basis-Styles
+├── app.html                HTML-Gerüst (lang="de")
+├── env.ts                  Schema der Umgebungsvariablen
+├── lib/
+│   ├── assets/             Favicon
+│   ├── config/             site.ts (Konfiguration) + schema.ts (Zod-Schema)
+│   ├── consent/            Dienste-Registry, Katalog, aktive Dienste, Consent-Store
+│   ├── components/
+│   │   ├── *.svelte        Layout & UI: Button, Container, Section, PageTemplate,
+│   │   │                   Header, Footer, GradientBlur
+│   │   ├── consent/        Banner, Einstellungen, Footer-Link, Asset-Loader
+│   │   ├── embeds/         YouTube, GoogleMap, OsmMap, IFrame, EmbedGate
+│   │   ├── legal/          Impressum, Datenschutzerklärung, Adresse, Entwurfshinweis
+│   │   ├── overlay/        Modal + Overlay-Manager
+│   │   └── projects/       ProjectCard, ProjectGrid
+│   ├── motion/             GSAP-Attachments
+│   ├── projects/           Sortierung, Featured, Tags, Vor/Zurück
+│   └── server/             contact.ts (Mail-Versand, nur serverseitig)
+└── routes/
+    ├── +layout.svelte      Skip-Link · Header · <main> · Footer · Consent
+    ├── +page.svelte/.ts    Startseite aus content/sections
+    ├── [slug]/             Markdown-Unterseiten aus content/pages
+    ├── referenzen/         Übersicht + [slug]-Detailseiten
+    ├── impressum/          Aus site.ts generiert
+    ├── datenschutz/        Aus site.ts + aktiven Diensten generiert
+    └── kontakt/            Formular + Form Action (einzige dynamische Route)
+static/                     Dateien 1:1 ausgeliefert (robots.txt, Bilder unter /projects/…)
+vite/                       Build-Plugins: Diensterkennung, iFrame-Umschreibung, rehype
+content-collections.ts      Collections und Frontmatter-Schemas
+vite.config.ts              Vite + SvelteKit-Konfiguration (ersetzt svelte.config.js)
+PROMPT.md                   Historisch: ursprüngliche Projekt-Spezifikation (teilweise überholt)
 ```
 
-### Neue Startseiten-Sektion anlegen
-
-Datei `content/sections/05-referenzen.md` anlegen:
-
-```md
 ---
-id: referenzen
-order: 5
-title: Referenzen
-subtitle: Was Kundinnen und Kunden sagen
-tone: alt
-cta:
-  label: Jetzt anfragen
-  href: /kontakt
+
+## 6. Neue Kundenseite in 10 Schritten
+
+1. **Repository kopieren** (Template-Kopie oder Fork) und `npm install`.
+2. **`src/lib/config/site.ts` ausfüllen**: `name`, `logo`, `description`, `url`, `email`, `nav`, `footerLinks`, `headerCta`, `owner` (Impressumsangaben). → [Konfiguration](docs/konfiguration.md)
+3. **Farben anpassen** im `@theme`-Block von `src/app.css` (`primary-*`, `brand`, `surface`, `ink`, …). → [Design-System](docs/design-system.md#9-rebranding-in-5-minuten)
+4. **Schrift wählen**: `--font-sans` / `--font-display` setzen und die Schrift selbst hosten oder über einen registrierten Dienst laden.
+5. **Favicon** in `src/lib/assets/favicon.svg` ersetzen.
+6. **Inhalte schreiben**: `content/sections/*.md`, `content/projects/*.md`, ggf. `content/pages/*.md`. → [Inhalte](docs/inhalte.md)
+7. **Dienste prüfen**: `services.always`, eigene Dienste unter `services.custom`, `fonts.adobe` nur wenn genutzt. → [Consent & Recht](docs/consent-und-recht.md)
+8. **Rechtliches**: `legal.*` ergänzen, Texte prüfen lassen, dann `legal.draft: false`.
+9. **Umgebungsvariablen** für Resend in Vercel setzen (`RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`).
+10. **`npm run check && npm run lint && npm run build`**, dann bei Vercel importieren und Domain verbinden.
+
 ---
 
-> „Schnell, zuverlässig und unkompliziert.“
-```
+## 7. Dokumentation
 
-Die erste Sektion (kleinste `order`) bekommt automatisch die Hauptüberschrift `h1`.
+| Dokument                                              | Inhalt                                                                                   |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [Architektur](docs/architektur.md)                    | Schichten, Build-Pipeline, Routen, Datenflüsse (Markdown, Consent, Kontakt, Header)      |
+| [Komponenten](docs/komponenten.md)                    | Jede Komponente mit Props, Beispiel, Barrierefreiheit; APIs von Overlay, Consent, Motion |
+| [Design-System](docs/design-system.md)                | Farben inkl. Kontrastwerten, Typografie, Layout, Form, Bewegung, Zustände, Rebranding    |
+| [Inhalte pflegen](docs/inhalte.md)                    | Seiten, Sektionen, Referenzen, Frontmatter-Referenz, Bilder, Videos und Karten           |
+| [Konfiguration](docs/konfiguration.md)                | Jedes Feld von `site.ts`, Umgebungsvariablen, Vite-Plugins, Deployment                   |
+| [Consent & Recht](docs/consent-und-recht.md)          | Dienste-Registry, Erkennung, Banner, Speicherung, Events, generierte Rechtstexte         |
+| [Entwicklung](docs/entwicklung.md)                    | Konventionen, How-tos, Qualitätssicherung, Fehlerbehebung                                |
+| [Roadmap](docs/roadmap.md)                            | Historie, nächste Phasen, bekannte Probleme im Detail                                    |
 
-### Frontmatter-Felder
-
-**`content/pages`**
-
-| Feld          | Typ    | Pflicht | Beschreibung                       |
-| ------------- | ------ | ------- | ---------------------------------- |
-| `title`       | string | ja      | Seitentitel (`h1` und `<title>`)   |
-| `description` | string | ja      | Meta-Description für Suchmaschinen |
-
-Die URL ergibt sich aus dem Dateinamen (`impressum.md` → `/impressum`).
-
-**`content/sections`**
-
-| Feld       | Typ                                   | Pflicht | Beschreibung                                 |
-| ---------- | ------------------------------------- | ------- | -------------------------------------------- |
-| `id`       | string                                | ja      | Anker der Sektion, z. B. `about` → `/#about` |
-| `order`    | number                                | ja      | Reihenfolge auf der Startseite               |
-| `title`    | string                                | ja      | Überschrift der Sektion                      |
-| `subtitle` | string                                | nein    | Unterzeile unter der Überschrift             |
-| `tone`     | `'default'` \| `'alt'` \| `'primary'` | nein    | Hintergrund: weiß, hellgrau oder Primärfarbe |
-| `cta`      | `{ label: string, href: string }`     | nein    | Button unter dem Text                        |
-
-Ein falsches oder fehlendes Feld bricht `npm run dev`/`npm run build` mit einer Zod-Fehlermeldung ab, die Datei und Feld nennt.
-
-### Navigation & Kontaktdaten
-
-Seitenname, Beschreibung, E-Mail-Adresse, Hauptnavigation und Footer-Links stehen zentral in `src/lib/config/site.ts`.
-
-## 4. Komponenten
-
-Alle Komponenten liegen in `src/lib/components/` und werden über `#lib/components/...` importiert.
-
-- **`Container`** – begrenzt die Breite (`max-w-5xl`) und setzt seitlichen Abstand.
-  ```svelte
-  <Container>Inhalt</Container>
-  ```
-- **`Button`** – rendert `<a>`, wenn `href` gesetzt ist, sonst `<button>`. Varianten: `primary`, `secondary`, `ghost`.
-  ```svelte
-  <Button href="/kontakt" variant="secondary">Kontakt</Button>
-  ```
-- **`Section`** – Sektion mit optionalem Titel, Untertitel und Hintergrund (`tone`).
-  ```svelte
-  <Section id="about" title="Über mich" tone="alt">…</Section>
-  ```
-- **`PageTemplate`** – Vorlage für Unterseiten: setzt `<title>`, Meta-Description, `h1` und Typografie.
-  ```svelte
-  <PageTemplate title="Kontakt" description="So erreichst du mich.">…</PageTemplate>
-  ```
-- **`Header`** – Seitenname und Navigation aus `site.ts`, mobil mit Menü-Button.
-  ```svelte
-  <Header />
-  ```
-- **`Footer`** – Copyright und rechtliche Links aus `site.ts`.
-  ```svelte
-  <Footer />
-  ```
-
-### Icons
-
-Icons kommen aus [`@lucide/svelte`](https://lucide.dev/icons/) (Übersicht aller Icons auf der Website). Jedes Icon ist eine eigene Svelte-Komponente; nur importierte Icons landen im Bundle. Größe und Farbe per Tailwind-Klassen – Icons erben `currentColor`.
-
-```svelte
-<script lang="ts">
-	import { ArrowRight, Mail } from '@lucide/svelte';
-</script>
-
-<Button href="/kontakt">Kontakt <ArrowRight class="size-4" aria-hidden="true" /></Button>
-<Mail class="size-5 text-primary-600" strokeWidth={1.5} aria-hidden="true" />
-```
-
-Rein dekorative Icons mit `aria-hidden="true"` markieren; steht ein Icon allein (z. B. Icon-Button), braucht das Element ein `aria-label` oder einen `sr-only`-Text.
-
-## 5. Farben & Schriften anpassen
-
-- **Farben und Schriftfamilien** stehen im `@theme`-Block in `src/app.css`. Im Code werden nur diese Tokens genutzt (`bg-primary-600`, `text-ink`, `bg-surface-alt` …) – eine Änderung dort ändert das ganze Branding. Darunter werden auch die Farben der Markdown-Typografie (`prose`) aus den Tokens abgeleitet.
-- **Schriften** kommen aus dem Adobe-Fonts-Kit `kdy6rrp`, eingebunden in `src/app.html`. Fließtext nutzt `early-sans-variable` (`font-sans`), Überschriften `neulis-sans` (`font-display`).
-- **Wichtig:** Im Adobe-Fonts-Webprojekt die Einstellung `font-display` auf **swap** stellen, damit Text sofort sichtbar ist, während die Schriften laden.
-
-## 6. Kontaktformular
-
-Das Formular unter `/kontakt` wird serverseitig mit Zod validiert (`src/routes/kontakt/+page.server.ts`) und funktioniert auch ohne JavaScript. Ein verstecktes Honeypot-Feld hält einfache Bots ab.
-
-Der Versand passiert in `src/lib/server/contact.ts` über [Resend](https://resend.com). Die Mail geht an `CONTACT_TO_EMAIL`, mit der Adresse der anfragenden Person als Reply-To. Schlägt der Versand fehl, sieht die Person einen Hinweis mit der direkten E-Mail-Adresse.
-
-Benötigte Umgebungsvariablen (definiert in `src/env.ts`, Vorlage in `.env.example`):
-
-| Variable             | Inhalt                                                                            |
-| -------------------- | --------------------------------------------------------------------------------- |
-| `RESEND_API_KEY`     | API-Key aus dem Resend-Dashboard                                                  |
-| `CONTACT_FROM_EMAIL` | Absender, z. B. `Kontaktformular <kontakt@deine-domain.de>` (verifizierte Domain) |
-| `CONTACT_TO_EMAIL`   | Wohin die Anfragen gehen                                                          |
-
-Lokal kommen die Werte in eine `.env`-Datei. Fehlt eine Variable, wird die Anfrage nur in der Server-Konsole ausgegeben.
-
-## 7. Deployment
-
-Das Projekt läuft auf **Vercel** (`@sveltejs/adapter-vercel`, Serverfunktion in Frankfurt `fra1`). Alle Seiten außer `/kontakt` werden beim Build als statisches HTML erzeugt, das Kontaktformular läuft als Serverless Function.
-
-1. Repository in Vercel importieren (Framework wird erkannt, keine weiteren Build-Einstellungen nötig).
-2. Unter _Settings → Environment Variables_ die drei Variablen aus Abschnitt 6 setzen.
-3. Eigene Domain unter _Settings → Domains_ verbinden.
+---
 
 ## 8. Vor dem Livegang
 
-- [ ] Impressum (`content/pages/impressum.md`) vollständig ausfüllen und rechtlich prüfen
-- [ ] Datenschutzerklärung (`content/pages/datenschutz.md`) ausfüllen und rechtlich prüfen
-- [ ] Domain bei Resend verifizieren (DNS-Einträge für SPF/DKIM) und API-Key anlegen
-- [ ] Umgebungsvariablen bei Vercel setzen und Kontaktformular einmal live testen
-- [ ] Seitenname, Beschreibung und E-Mail in `src/lib/config/site.ts` anpassen
-- [ ] Meta-Descriptions der Seiten prüfen
-- [ ] Eigenes Favicon in `src/lib/assets/favicon.svg` ablegen
-- [ ] Live-Domain im Adobe-Fonts-Webprojekt freigeben
-- [ ] `font-display: swap` im Adobe-Fonts-Webprojekt aktivieren
+- [ ] `site.ts`: echte Werte für `name`, `url`, `email`, `owner`, `description` (aktuell Platzhalter „Max Mustermann“, `example.com`)
+- [ ] Impressum und Datenschutzerklärung unter `/impressum` und `/datenschutz` prüfen (lassen), dann `legal.draft: false`
+- [ ] `legal.supervisoryAuthority` und `legal.lastUpdated` setzen
+- [ ] Schrift klären – Satoshi wird derzeit nicht geladen (siehe [Bekannte Probleme](#9-bekannte-probleme))
+- [ ] Domain bei Resend verifizieren (SPF/DKIM) und die drei Umgebungsvariablen in Vercel setzen
+- [ ] Kontaktformular live testen – **ohne Umgebungsvariablen meldet es Erfolg, verschickt aber nichts**
+- [ ] Cover-Bilder für Referenzen unter `static/projects/` ablegen und `cover`/`coverAlt` setzen
+- [ ] Meta-Descriptions aller Seiten und Sektionen prüfen
+- [ ] Bei Adobe Fonts: Live-Domain im Webprojekt freigeben und `font-display: swap` aktivieren – oder `fonts.adobe` entfernen
+- [ ] Startseite auf dem Smartphone prüfen (Header-Breite, Menü, Banner)
+
+---
+
+## 9. Bekannte Probleme
+
+Details und Lösungsvorschläge stehen in der [Roadmap](docs/roadmap.md#bekannte-probleme).
+
+- **Satoshi wird nicht geladen.** Die Tokens setzen `'Satoshi'`, es gibt aber keine `@font-face`-Regel. Besucher ohne lokal installierte Schrift sehen `system-ui`. Selbst hosten ist laut Lizenz erlaubt, **die Dateien dürfen aber nicht in ein öffentliches Repository** (dieses ist öffentlich).
+- **Adobe-Fonts-Kit ohne Verwendung.** `fonts.adobe` lädt nach Einwilligung das Kit `kdy6rrp`, dessen Familien kein Token mehr nutzt. Es ist der einzige einwilligungspflichtige Dienst – ohne ihn gäbe es in Produktion kein Banner.
+- **Zwei Akzentfarben** (`primary` Blau, `brand` Orange) ohne klare Rollentrennung; `brand` als Textfarbe auf Weiß hat nur 2,9 : 1 Kontrast.
+- **Kontaktformular ohne Env-Variablen** meldet Erfolg, obwohl nichts verschickt wird.
+- **Fehlt noch:** eigene Fehlerseite (`+error.svelte`), `sitemap.xml`, Open-Graph-Tags außerhalb der Projektseiten, Tests, CI.
+
+---
+
+## 10. Credits
+
+- Progressiver Blur nach [exord.de – Blur-Gradients mit CSS](https://exord.de/blog/blur-gradients-mit-css)
+- Icons: [Lucide](https://lucide.dev)
+- Schrift: [Satoshi](https://www.fontshare.com/fonts/satoshi) von Indian Type Foundry (ITF Free Font License)
+- Die Rechtstext-Vorlagen ersetzen keine Rechtsberatung.

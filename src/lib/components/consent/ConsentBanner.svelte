@@ -89,12 +89,8 @@
 	</div>
 	<!-- Gleich große Buttons nebeneinander; Ablehnen ist genauso direkt erreichbar. -->
 	<div bind:this={actions} class="mt-5 grid grid-cols-2 gap-2">
-		<Button size="sm" onclick={() => consent.acceptAll()}>
-			<Check class="size-4" aria-hidden="true" />Alles akzeptieren
-		</Button>
-		<Button variant="secondary" size="sm" onclick={() => consent.rejectAll()}>
-			<X class="size-4" aria-hidden="true" />Ablehnen
-		</Button>
+		<Button size="sm" onclick={() => consent.acceptAll()}>Alles akzeptieren</Button>
+		<Button variant="secondary" size="sm" onclick={() => consent.rejectAll()}>Ablehnen</Button>
 	</div>
 {/snippet}
 

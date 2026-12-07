@@ -5,6 +5,8 @@
 	import { Menu, ArrowUpRight, X } from '@lucide/svelte';
 	import GradientBlur from '#lib/components/GradientBlur.svelte';
 
+	const logo = site.logo ?? site.name;
+
 	let open = $state(false);
 	let scrollY = $state(0);
 	// Blur erst einblenden, sobald die Seite nicht mehr ganz oben ist.
@@ -73,13 +75,15 @@
 					? 'text-surface'
 					: 'text-ink'}"
 			>
-				<a href="/">vonjay.</a>
+				<a href="/">{logo}</a>
 			</span>
 
 			<div class="flex gap-2">
-				<a href="/#about" class={buttonClass}>
-					Mehr erfahren <ArrowUpRight class="size-5" aria-hidden="true" />
-				</a>
+				{#if site.headerCta}
+					<a href={site.headerCta.href} class={buttonClass}>
+						{site.headerCta.label} <ArrowUpRight class="size-5" aria-hidden="true" />
+					</a>
+				{/if}
 				<button
 					type="button"
 					class={buttonClass}
@@ -105,7 +109,7 @@
 	<div class="flex min-h-full flex-col px-2">
 		<div class="flex h-18 shrink-0 items-center justify-between">
 			<span class="px-4 text-2xl font-bold">
-				<a href="/">vonjay.</a>
+				<a href="/">{logo}</a>
 			</span>
 			<button type="button" class={buttonClass} onclick={() => (open = false)}>
 				Schließen <X class="size-5" aria-hidden="true" />
