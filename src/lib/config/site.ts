@@ -11,7 +11,8 @@ export const site = defineSite({
 	headerCta: { label: 'Mehr erfahren', href: '/#about' },
 	nav: [
 		{ label: 'Start', href: '/' },
-		{ label: 'Über mich', href: '/#about' },
+		{ label: 'Über mich', href: '/ueber-mich' },
+		{ label: 'Leistungen', href: '/leistungen' },
 		{ label: 'Referenzen', href: '/referenzen' },
 		{ label: 'Kontakt', href: '/kontakt' }
 	],

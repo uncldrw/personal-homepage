@@ -2,6 +2,8 @@
 	import Button from '#lib/components/Button.svelte';
 	import Section from '#lib/components/Section.svelte';
 	import ProjectGrid from '#lib/components/projects/ProjectGrid.svelte';
+	import PricingTable from '#lib/components/pricing/PricingTable.svelte';
+	import Faq from '#lib/components/Faq.svelte';
 	import { consentEmbeds } from '#lib/components/embeds/consentEmbeds.ts';
 	import { site } from '#lib/config/site.ts';
 	import type { PageProps } from './$types';
@@ -36,6 +38,14 @@
 			<div class="mt-10">
 				<ProjectGrid projects={section.projects} />
 			</div>
+		{/if}
+		{#if section.plans.length > 0}
+			<div class="mt-10">
+				<PricingTable plans={section.plans} />
+			</div>
+		{/if}
+		{#if section.faqs.length > 0}
+			<Faq faqs={section.faqs} class="mt-10 max-w-3xl" />
 		{/if}
 		{#if section.cta}
 			<div class="mt-8">
