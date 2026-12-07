@@ -21,12 +21,12 @@
 	--color-ink: #0f172a;
 	--color-ink-muted: #475569;
 
-	--font-sans: 'early-sans-variable', ui-sans-serif, system-ui, sans-serif;
-	--font-display: 'neulis-sans', ui-sans-serif, system-ui, sans-serif;
+	--font-sans: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
 	/* Adobe Fonts (Kit kdy6rrp): Strelka nur in 800, Neulis Neue Hairline nur in 100. */
-	--font-strelka: 'strelka', ui-sans-serif, system-ui, sans-serif;
-	--font-fractul: 'fractul-variable', ui-sans-serif, system-ui, sans-serif;
-	--font-hairline: 'neulis-neue-hairline', ui-sans-serif, system-ui, sans-serif;
+	--font-strelka: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+	--font-fractul: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+	--font-hairline: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
