@@ -96,7 +96,7 @@ Voraussetzung: **Node.js ≥ 22.17** (Vorgabe von SvelteKit 3; entwickelt mit No
 
 ```bash
 npm install
-cp .env.example .env   # optional – ohne Werte wird das Kontaktformular nur geloggt
+cp .env.example .env   # optional – ohne Werte versendet das Kontaktformular nichts (in Produktion Fehlermeldung)
 npm run dev            # http://localhost:5173
 ```
 
