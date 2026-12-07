@@ -81,7 +81,8 @@
 			<div class="flex gap-2">
 				{#if site.headerCta}
 					<a href={site.headerCta.href} class={buttonClass}>
-						{site.headerCta.label} <ArrowUpRight class="size-5" aria-hidden="true" />
+						{site.headerCta.label}
+						<ArrowUpRight class="size-5" aria-hidden="true" />
 					</a>
 				{/if}
 				<button

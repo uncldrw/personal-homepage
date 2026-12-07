@@ -16,11 +16,11 @@ Alle Inhalte sind Markdown-Dateien unter `content/`. Für neue Seiten, Sektionen
 
 ## 1. Überblick
 
-| Ordner              | Wird zu                                          | Schema in `content-collections.ts` |
-| ------------------- | ------------------------------------------------ | ---------------------------------- |
-| `content/pages/`    | Eigene Unterseite `/<dateiname>`                 | `pages`                            |
-| `content/sections/` | Sektion auf der Startseite                       | `sections`                         |
-| `content/projects/` | Referenz unter `/referenzen/<dateiname>`         | `projects`                         |
+| Ordner              | Wird zu                                  | Schema in `content-collections.ts` |
+| ------------------- | ---------------------------------------- | ---------------------------------- |
+| `content/pages/`    | Eigene Unterseite `/<dateiname>`         | `pages`                            |
+| `content/sections/` | Sektion auf der Startseite               | `sections`                         |
+| `content/projects/` | Referenz unter `/referenzen/<dateiname>` | `projects`                         |
 
 **Dateinamen:** Kleinbuchstaben, Bindestriche, keine Umlaute (`ueber-mich.md`). Bei `pages` und `projects` ist der Dateiname die URL.
 
@@ -73,27 +73,27 @@ cta:
 - Barrierefreiheit und Performance
 ```
 
-| Feld       | Typ                                   | Pflicht | Beschreibung                                                                |
-| ---------- | ------------------------------------- | ------- | --------------------------------------------------------------------------- |
-| `id`       | string                                | ja      | Anker, z. B. `about` → `/#about`. Muss eindeutig sein.                      |
-| `order`    | number                                | ja      | Reihenfolge (aufsteigend)                                                   |
-| `title`    | string                                | ja      | Überschrift. Die **erste** Sektion bekommt automatisch das `h1`.            |
-| `subtitle` | string                                | nein    | Unterzeile                                                                  |
-| `tone`     | `default` \| `alt` \| `primary`       | nein    | Weiß · Hellgrau · Primärfarbe mit heller Schrift (Header-Logo wird hell)    |
-| `block`    | `projects`                            | nein    | Fügt unter dem Text ein Raster der Referenzen ein                           |
-| `limit`    | positive Ganzzahl                     | nein    | Anzahl der Referenzen bei `block: projects`                                 |
-| `cta`      | `{ label: string, href: string }`     | nein    | Button unter dem Inhalt (auf `primary` automatisch `secondary`-Variante)    |
+| Feld       | Typ                               | Pflicht | Beschreibung                                                             |
+| ---------- | --------------------------------- | ------- | ------------------------------------------------------------------------ |
+| `id`       | string                            | ja      | Anker, z. B. `about` → `/#about`. Muss eindeutig sein.                   |
+| `order`    | number                            | ja      | Reihenfolge (aufsteigend)                                                |
+| `title`    | string                            | ja      | Überschrift. Die **erste** Sektion bekommt automatisch das `h1`.         |
+| `subtitle` | string                            | nein    | Unterzeile                                                               |
+| `tone`     | `default` \| `alt` \| `primary`   | nein    | Weiß · Hellgrau · Primärfarbe mit heller Schrift (Header-Logo wird hell) |
+| `block`    | `projects`                        | nein    | Fügt unter dem Text ein Raster der Referenzen ein                        |
+| `limit`    | positive Ganzzahl                 | nein    | Anzahl der Referenzen bei `block: projects`                              |
+| `cta`      | `{ label: string, href: string }` | nein    | Button unter dem Inhalt (auf `primary` automatisch `secondary`-Variante) |
 
 Der Text darf leer sein, wie bei `03-projects.md`, das nur das Projekt-Raster und den Button zeigt.
 
 ### Aktuelle Sektionen
 
-| Datei            | `id`       | `tone`    | Besonderheit                         |
-| ---------------- | ---------- | --------- | ------------------------------------ |
-| `01-hero.md`     | `hero`     | `primary` | `h1`, CTA „Kontakt aufnehmen“        |
+| Datei            | `id`       | `tone`    | Besonderheit                            |
+| ---------------- | ---------- | --------- | --------------------------------------- |
+| `01-hero.md`     | `hero`     | `primary` | `h1`, CTA „Kontakt aufnehmen“           |
 | `02-about.md`    | `about`    | –         | Ziel des Header-Buttons „Mehr erfahren“ |
-| `03-projects.md` | `projects` | `alt`     | `block: projects`, `limit: 3`        |
-| `04-cta.md`      | `contact`  | –         | CTA „Nachricht schreiben“            |
+| `03-projects.md` | `projects` | `alt`     | `block: projects`, `limit: 3`           |
+| `04-cta.md`      | `contact`  | –         | CTA „Nachricht schreiben“               |
 
 ---
 
@@ -120,20 +120,20 @@ draft: false
 …
 ```
 
-| Feld       | Typ               | Pflicht | Default | Beschreibung                                                                 |
-| ---------- | ----------------- | ------- | ------- | ---------------------------------------------------------------------------- |
-| `title`    | string            | ja      | –       | Titel (Karte, `h1`, `<title>`, `og:title`)                                   |
-| `summary`  | string            | ja      | –       | Kurzbeschreibung für Karte, Teaser, Meta- und OG-Description                 |
-| `client`   | string            | nein    | –       | Kunde (Karte und Faktenleiste)                                               |
-| `year`     | Ganzzahl          | nein    | –       | Jahr (Karte, Faktenleiste, Sortierung)                                       |
-| `role`     | string            | nein    | –       | Eigene Rolle                                                                 |
-| `tags`     | string[]          | nein    | `[]`    | Leistungen; erzeugen den Filter auf `/referenzen`                            |
-| `cover`    | string            | nein    | –       | Pfad unter `static/`, z. B. `/projects/keramik.jpg`. Ohne Bild: Initialen.   |
-| `coverAlt` | string            | nein    | `''`    | Alternativtext des Covers                                                    |
-| `url`      | URL               | nein    | –       | Live-Projekt (Button „Projekt ansehen“, öffnet in neuem Tab)                 |
-| `featured` | boolean           | nein    | `false` | Auf der Startseite zeigen                                                    |
-| `order`    | number            | nein    | `100`   | Sortierung (aufsteigend)                                                     |
-| `draft`    | boolean           | nein    | `false` | `true` = nirgends anzeigen, auch keine Seite erzeugen                        |
+| Feld       | Typ      | Pflicht | Default | Beschreibung                                                               |
+| ---------- | -------- | ------- | ------- | -------------------------------------------------------------------------- |
+| `title`    | string   | ja      | –       | Titel (Karte, `h1`, `<title>`, `og:title`)                                 |
+| `summary`  | string   | ja      | –       | Kurzbeschreibung für Karte, Teaser, Meta- und OG-Description               |
+| `client`   | string   | nein    | –       | Kunde (Karte und Faktenleiste)                                             |
+| `year`     | Ganzzahl | nein    | –       | Jahr (Karte, Faktenleiste, Sortierung)                                     |
+| `role`     | string   | nein    | –       | Eigene Rolle                                                               |
+| `tags`     | string[] | nein    | `[]`    | Leistungen; erzeugen den Filter auf `/referenzen`                          |
+| `cover`    | string   | nein    | –       | Pfad unter `static/`, z. B. `/projects/keramik.jpg`. Ohne Bild: Initialen. |
+| `coverAlt` | string   | nein    | `''`    | Alternativtext des Covers                                                  |
+| `url`      | URL      | nein    | –       | Live-Projekt (Button „Projekt ansehen“, öffnet in neuem Tab)               |
+| `featured` | boolean  | nein    | `false` | Auf der Startseite zeigen                                                  |
+| `order`    | number   | nein    | `100`   | Sortierung (aufsteigend)                                                   |
+| `draft`    | boolean  | nein    | `false` | `true` = nirgends anzeigen, auch keine Seite erzeugen                      |
 
 **Sortierung:** `order` ↑ → `year` ↓ → Titel alphabetisch.
 **Startseite:** zeigt `featured`-Projekte (begrenzt durch `limit` der Sektion). Ist keines `featured`, kommen die ersten nach Sortierung.
@@ -195,13 +195,13 @@ Ein falsches oder fehlendes Feld bricht `npm run build` ab (Exit-Code 1). Im Dev
 
 Häufige Ursachen:
 
-| Fehler                                | Lösung                                                   |
-| ------------------------------------- | -------------------------------------------------------- |
-| `expected number, received string`    | Zahl ohne Anführungszeichen schreiben: `order: 3`        |
-| `Invalid option: expected one of …`   | Erlaubten Wert verwenden, z. B. `tone: alt`              |
-| `Invalid URL`                         | `url` mit `https://` angeben                             |
-| Feld fehlt                            | Pflichtfelder aus den Tabellen oben ergänzen             |
-| YAML-Fehler bei `:` im Text           | Wert in Anführungszeichen setzen: `title: "Hallo: Welt"` |
+| Fehler                              | Lösung                                                   |
+| ----------------------------------- | -------------------------------------------------------- |
+| `expected number, received string`  | Zahl ohne Anführungszeichen schreiben: `order: 3`        |
+| `Invalid option: expected one of …` | Erlaubten Wert verwenden, z. B. `tone: alt`              |
+| `Invalid URL`                       | `url` mit `https://` angeben                             |
+| Feld fehlt                          | Pflichtfelder aus den Tabellen oben ergänzen             |
+| YAML-Fehler bei `:` im Text         | Wert in Anführungszeichen setzen: `title: "Hallo: Welt"` |
 
 ---
 
@@ -209,11 +209,11 @@ Häufige Ursachen:
 
 Einige Texte stehen nicht in Markdown:
 
-| Text                                        | Ort                                                       |
-| ------------------------------------------- | --------------------------------------------------------- |
-| Seitenname, Beschreibung, Logo, Navigation  | `src/lib/config/site.ts`                                  |
-| Titel/Intro der Referenzen-Übersicht        | `site.projects`                                           |
-| Impressum, Datenschutzerklärung             | Generiert aus `site.owner`, `site.legal`, Diensten        |
-| Kontaktseite (Einleitung, Labels, Meldungen) | `src/routes/kontakt/+page.svelte`, `+page.server.ts`     |
-| Cookie-Banner                               | `src/lib/components/consent/ConsentBanner.svelte`         |
-| Kategorie-Beschriftungen im Banner          | `registry.ts` → überschreibbar über `site.consent.categories` |
+| Text                                         | Ort                                                           |
+| -------------------------------------------- | ------------------------------------------------------------- |
+| Seitenname, Beschreibung, Logo, Navigation   | `src/lib/config/site.ts`                                      |
+| Titel/Intro der Referenzen-Übersicht         | `site.projects`                                               |
+| Impressum, Datenschutzerklärung              | Generiert aus `site.owner`, `site.legal`, Diensten            |
+| Kontaktseite (Einleitung, Labels, Meldungen) | `src/routes/kontakt/+page.svelte`, `+page.server.ts`          |
+| Cookie-Banner                                | `src/lib/components/consent/ConsentBanner.svelte`             |
+| Kategorie-Beschriftungen im Banner           | `registry.ts` → überschreibbar über `site.consent.categories` |

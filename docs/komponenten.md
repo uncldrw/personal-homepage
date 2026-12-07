@@ -32,14 +32,14 @@ Begrenzt die Inhaltsbreite (`max-w-5xl`, 64 rem) und setzt seitlichen Abstand (`
 
 Eine Sektion der Startseite mit optionaler Überschrift, Unterzeile und Hintergrundton.
 
-| Prop           | Typ                                  | Default     | Beschreibung                                                                 |
-| -------------- | ------------------------------------ | ----------- | ---------------------------------------------------------------------------- |
-| `id`           | `string`                             | –           | Anker (`/#about`). Daraus entsteht auch die ID der Überschrift `<id>-title`. |
-| `title`        | `string`                             | –           | Überschrift                                                                  |
-| `subtitle`     | `string`                             | –           | Unterzeile (`text-lg`, gedämpft)                                             |
-| `tone`         | `'default' \| 'alt' \| 'primary'`    | `'default'` | Weiß · Hellgrau · `primary-700` mit weißer Schrift                           |
-| `headingLevel` | `1 \| 2`                             | `2`         | Die erste Sektion der Startseite trägt das einzige `h1`.                     |
-| `children`     | `Snippet`                            | –           | Inhalt                                                                       |
+| Prop           | Typ                               | Default     | Beschreibung                                                                 |
+| -------------- | --------------------------------- | ----------- | ---------------------------------------------------------------------------- |
+| `id`           | `string`                          | –           | Anker (`/#about`). Daraus entsteht auch die ID der Überschrift `<id>-title`. |
+| `title`        | `string`                          | –           | Überschrift                                                                  |
+| `subtitle`     | `string`                          | –           | Unterzeile (`text-lg`, gedämpft)                                             |
+| `tone`         | `'default' \| 'alt' \| 'primary'` | `'default'` | Weiß · Hellgrau · `primary-700` mit weißer Schrift                           |
+| `headingLevel` | `1 \| 2`                          | `2`         | Die erste Sektion der Startseite trägt das einzige `h1`.                     |
+| `children`     | `Snippet`                         | –           | Inhalt                                                                       |
 
 ```svelte
 <Section id="about" title="Über mich" subtitle="Ein paar Worte." tone="alt">
@@ -76,11 +76,11 @@ Im Inhalt gelten die `prose`-Stile. Elemente, die nicht wie Fließtext aussehen 
 
 Überlagernder Header mit Text-Logo, optionalem Call-to-Action und Menü-Button, der ein Vollbild-Menü öffnet. Keine Props, alles kommt aus `site.ts`.
 
-| Quelle in `site.ts` | Wirkung                                                        |
-| ------------------- | -------------------------------------------------------------- |
-| `logo` (sonst `name`) | Text-Logo, verlinkt auf `/`                                  |
-| `headerCta`         | Hervorgehobener Link neben „Menü“, entfällt ohne Angabe        |
-| `nav`               | Links im Vollbild-Menü                                         |
+| Quelle in `site.ts`   | Wirkung                                                 |
+| --------------------- | ------------------------------------------------------- |
+| `logo` (sonst `name`) | Text-Logo, verlinkt auf `/`                             |
+| `headerCta`           | Hervorgehobener Link neben „Menü“, entfällt ohne Angabe |
+| `nav`                 | Links im Vollbild-Menü                                  |
 
 **Verhalten**
 
@@ -111,15 +111,15 @@ Copyright mit aktuellem Jahr, `site.footerLinks` und der Link „Cookie-Einstell
 
 Progressiver Blur: mehrere Ebenen mit steigendem `backdrop-filter` und versetzten Masken. Die Unschärfe baut sich von einer Kante zur anderen stufenlos ab. Füllt den nächsten positionierten Eltern-Container (`absolute inset-0`).
 
-| Prop     | Typ                                      | Default  | Beschreibung                                                          |
-| -------- | ---------------------------------------- | -------- | --------------------------------------------------------------------- |
-| `side`   | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'`  | Kante mit dem stärksten Blur                                          |
-| `layers` | `number`                                 | `6`      | Anzahl Ebenen: mehr wirkt weicher, kostet aber mehr Leistung          |
-| `blur`   | `number`                                 | `3`      | Maximaler Blur in px                                                  |
-| `fade`   | `string`                                 | `'100%'` | Länge der Übergangszone als CSS-Länge                                 |
-| `tint`   | `string \| false`                        | `false`  | Leichte Abdunklung zur Blur-Kante (CSS-Farbe)                         |
-| `active` | `boolean`                                | `true`   | Ein-/Ausblenden mit 300-ms-Transition                                 |
-| `class`  | `string`                                 | `''`     | Zusätzliche Klassen                                                   |
+| Prop     | Typ                                      | Default  | Beschreibung                                                 |
+| -------- | ---------------------------------------- | -------- | ------------------------------------------------------------ |
+| `side`   | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'`  | Kante mit dem stärksten Blur                                 |
+| `layers` | `number`                                 | `6`      | Anzahl Ebenen: mehr wirkt weicher, kostet aber mehr Leistung |
+| `blur`   | `number`                                 | `3`      | Maximaler Blur in px                                         |
+| `fade`   | `string`                                 | `'100%'` | Länge der Übergangszone als CSS-Länge                        |
+| `tint`   | `string \| false`                        | `false`  | Leichte Abdunklung zur Blur-Kante (CSS-Farbe)                |
+| `active` | `boolean`                                | `true`   | Ein-/Ausblenden mit 300-ms-Transition                        |
+| `class`  | `string`                                 | `''`     | Zusätzliche Klassen                                          |
 
 ```svelte
 <div class="pointer-events-none absolute inset-x-0 top-0 h-28">
@@ -137,15 +137,15 @@ Progressiver Blur: mehrere Ebenen mit steigendem `backdrop-filter` und versetzte
 
 Rendert `<a>`, wenn `href` gesetzt ist, sonst `<button>`. Alle weiteren Attribute werden durchgereicht.
 
-| Prop       | Typ                                  | Default     | Beschreibung                                 |
-| ---------- | ------------------------------------ | ----------- | -------------------------------------------- |
-| `href`     | `string`                             | –           | Macht den Button zum Link                    |
-| `variant`  | `'primary' \| 'secondary' \| 'ghost'` | `'primary'` | Gefüllt · weiß mit Ring · nur Text           |
-| `size`     | `'sm' \| 'md'`                       | `'md'`      | `px-3 py-2 text-sm` · `px-5 py-2.5`          |
-| `type`     | `'button' \| 'submit' \| 'reset'`    | `'button'`  | Nur für `<button>`                           |
-| `class`    | `ClassValue`                         | `''`        | Zusätzliche Klassen (auch Arrays/Objekte)    |
-| `children` | `Snippet`                            | –           | Beschriftung, Icons erlaubt (`gap-2`)        |
-| `...rest`  | Anchor- & Button-Attribute           | –           | `onclick`, `target`, `rel`, `aria-*`, …      |
+| Prop       | Typ                                   | Default     | Beschreibung                              |
+| ---------- | ------------------------------------- | ----------- | ----------------------------------------- |
+| `href`     | `string`                              | –           | Macht den Button zum Link                 |
+| `variant`  | `'primary' \| 'secondary' \| 'ghost'` | `'primary'` | Gefüllt · weiß mit Ring · nur Text        |
+| `size`     | `'sm' \| 'md'`                        | `'md'`      | `px-3 py-2 text-sm` · `px-5 py-2.5`       |
+| `type`     | `'button' \| 'submit' \| 'reset'`     | `'button'`  | Nur für `<button>`                        |
+| `class`    | `ClassValue`                          | `''`        | Zusätzliche Klassen (auch Arrays/Objekte) |
+| `children` | `Snippet`                             | –           | Beschriftung, Icons erlaubt (`gap-2`)     |
+| `...rest`  | Anchor- & Button-Attribute            | –           | `onclick`, `target`, `rel`, `aria-*`, …   |
 
 ```svelte
 <Button href="/kontakt">Kontakt <ArrowRight class="size-4" aria-hidden="true" /></Button>
@@ -207,14 +207,14 @@ Dialog, Bottom-Sheet oder Seitenleiste auf Basis von `<dialog>`. Import aus `#li
 
 `src/lib/components/overlay/overlay.svelte.ts`, ein Singleton mit Runes.
 
-| Member         | Beschreibung                                                     |
-| -------------- | ---------------------------------------------------------------- |
-| `open(id)`     | Benanntes Modal öffnen                                           |
-| `close(id?)`   | Schließen; ohne `id` das oberste                                 |
-| `toggle(id)`   | Umschalten                                                       |
-| `closeAll()`   | Alle benannten schließen                                         |
-| `isOpen(id)`   | Reaktiver Status                                                 |
-| `stack`, `top` | Liste/oberstes offenes Overlay (auch unbenannte)                 |
+| Member         | Beschreibung                                     |
+| -------------- | ------------------------------------------------ |
+| `open(id)`     | Benanntes Modal öffnen                           |
+| `close(id?)`   | Schließen; ohne `id` das oberste                 |
+| `toggle(id)`   | Umschalten                                       |
+| `closeAll()`   | Alle benannten schließen                         |
+| `isOpen(id)`   | Reaktiver Status                                 |
+| `stack`, `top` | Liste/oberstes offenes Overlay (auch unbenannte) |
 
 Solange `stack` nicht leer ist, ist `<html>` mit `overflow: hidden` gesperrt. Die Scrollbalken-Breite wird als `padding-right` ausgeglichen, damit nichts springt.
 
@@ -226,10 +226,10 @@ Solange `stack` nicht leer ist, ist `<html>` mit `overflow: hidden` gesperrt. Di
 
 Karte mit Cover (oder Initialen-Platzhalter), Kunde · Jahr, Titel, Kurzbeschreibung und Leistungs-Chips. Die ganze Karte ist klickbar.
 
-| Prop           | Typ       | Default | Beschreibung                       |
-| -------------- | --------- | ------- | ---------------------------------- |
-| `project`      | `Project` | –       | Eintrag aus `#lib/projects`        |
-| `headingLevel` | `2 \| 3`  | `3`     | `2` auf `/referenzen`, sonst `3`   |
+| Prop           | Typ       | Default | Beschreibung                     |
+| -------------- | --------- | ------- | -------------------------------- |
+| `project`      | `Project` | –       | Eintrag aus `#lib/projects`      |
+| `headingLevel` | `2 \| 3`  | `3`     | `2` auf `/referenzen`, sonst `3` |
 
 **Barrierefreiheit:** Nur der Titel ist ein echter Link. Ein `::after`-Pseudo-Element dehnt die Klickfläche auf die Karte aus (keine verschachtelten Links, Screenreader hören den Titel einmal). Der Fokus wird als Ring um die ganze Karte gezeigt (`focus-within`). Cover-Bilder laden `lazy`, der Zoom-Effekt entfällt bei `motion-reduce`.
 
@@ -237,10 +237,10 @@ Karte mit Cover (oder Initialen-Platzhalter), Kunde · Jahr, Titel, Kurzbeschrei
 
 Responsives Raster aus `ProjectCard`s (1 / 2 / 3 Spalten ab `sm` / `lg`) als `<ul>`.
 
-| Prop           | Typ         | Default | Beschreibung                 |
-| -------------- | ----------- | ------- | ---------------------------- |
-| `projects`     | `Project[]` | –       | Anzuzeigende Projekte        |
-| `headingLevel` | `2 \| 3`    | `3`     | Wird an die Karten gegeben   |
+| Prop           | Typ         | Default | Beschreibung               |
+| -------------- | ----------- | ------- | -------------------------- |
+| `projects`     | `Project[]` | –       | Anzuzeigende Projekte      |
+| `headingLevel` | `2 \| 3`    | `3`     | Wird an die Karten gegeben |
 
 ```svelte
 <ProjectGrid projects={featuredProjects(3)} />
@@ -250,14 +250,14 @@ Responsives Raster aus `ProjectCard`s (1 / 2 / 3 Spalten ab `sm` / `lg`) als `<u
 
 `src/lib/projects/index.ts`
 
-| Export                  | Beschreibung                                                                                     |
-| ----------------------- | ------------------------------------------------------------------------------------------------ |
-| `Project`               | Typ eines Projekts (aus Content Collections abgeleitet)                                          |
-| `projects`              | Alle Projekte ohne `draft`, sortiert nach `order` ↑, dann `year` ↓, dann Titel (deutsch)         |
-| `featuredProjects(n?)`  | `featured: true`-Projekte; gibt es keine, die ersten nach Sortierung. Optional auf `n` begrenzt. |
-| `findProject(slug)`     | `{ project, previous, next }` oder `undefined`                                                   |
-| `projectTags(list?)`    | Alle Tags, dedupliziert und alphabetisch                                                         |
-| `projectHref(project)`  | `/referenzen/<slug>`                                                                             |
+| Export                 | Beschreibung                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| `Project`              | Typ eines Projekts (aus Content Collections abgeleitet)                                          |
+| `projects`             | Alle Projekte ohne `draft`, sortiert nach `order` ↑, dann `year` ↓, dann Titel (deutsch)         |
+| `featuredProjects(n?)` | `featured: true`-Projekte; gibt es keine, die ersten nach Sortierung. Optional auf `n` begrenzt. |
+| `findProject(slug)`    | `{ project, previous, next }` oder `undefined`                                                   |
+| `projectTags(list?)`   | Alle Tags, dedupliziert und alphabetisch                                                         |
+| `projectHref(project)` | `/referenzen/<slug>`                                                                             |
 
 ---
 
@@ -294,19 +294,19 @@ Wird einmal im Layout eingebunden. Schreibt `preconnect`, Stylesheets und Skript
 
 `src/lib/consent/consent.svelte.ts`, ein Singleton.
 
-| Member                    | Beschreibung                                                                      |
-| ------------------------- | --------------------------------------------------------------------------------- |
-| `init()`                  | Liest localStorage, öffnet bei Bedarf das Banner (idempotent)                     |
-| `has(id)`                 | Darf der Dienst laden? (dauerhaft, nur diese Sitzung oder ohne Einwilligungspflicht) |
-| `hasCategory(cat)`        | Sind alle einwilligungspflichtigen Dienste der Kategorie erlaubt?                 |
-| `allowOnce(id)`           | Nur für diese Sitzung erlauben                                                    |
-| `allow(id)`               | Dauerhaft erlauben und speichern                                                  |
-| `allowCategory(cat)`      | Ganze Kategorie erlauben                                                          |
-| `acceptAll()` / `rejectAll()` | Alles erlauben / ablehnen und speichern                                      |
-| `save(services)`          | Auswahl `{ id: boolean }` speichern                                               |
-| `openSettings()`          | Banner öffnen (Footer-Link)                                                       |
-| `close()`                 | Banner schließen, nur möglich, wenn schon entschieden wurde                       |
-| `decisions`, `decided`, `ready`, `bannerOpen`, `needed` | Reaktiver Zustand                                   |
+| Member                                                  | Beschreibung                                                                         |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `init()`                                                | Liest localStorage, öffnet bei Bedarf das Banner (idempotent)                        |
+| `has(id)`                                               | Darf der Dienst laden? (dauerhaft, nur diese Sitzung oder ohne Einwilligungspflicht) |
+| `hasCategory(cat)`                                      | Sind alle einwilligungspflichtigen Dienste der Kategorie erlaubt?                    |
+| `allowOnce(id)`                                         | Nur für diese Sitzung erlauben                                                       |
+| `allow(id)`                                             | Dauerhaft erlauben und speichern                                                     |
+| `allowCategory(cat)`                                    | Ganze Kategorie erlauben                                                             |
+| `acceptAll()` / `rejectAll()`                           | Alles erlauben / ablehnen und speichern                                              |
+| `save(services)`                                        | Auswahl `{ id: boolean }` speichern                                                  |
+| `openSettings()`                                        | Banner öffnen (Footer-Link)                                                          |
+| `close()`                                               | Banner schließen, nur möglich, wenn schon entschieden wurde                          |
+| `decisions`, `decided`, `ready`, `bannerOpen`, `needed` | Reaktiver Zustand                                                                    |
 
 ---
 
@@ -318,39 +318,39 @@ Import aus `#lib/components/embeds`. Alle Embeds zeigen vor der Einwilligung ein
 
 Basis aller Embeds: rendert `children` erst, wenn `consent.has(service)` gilt.
 
-| Prop        | Typ       | Default            | Beschreibung                                              |
-| ----------- | --------- | ------------------ | --------------------------------------------------------- |
-| `service`   | `string`  | –                  | Dienst-ID aus der Registry                                |
-| `name`      | `string`  | Name aus Registry  | Anzeigename im Platzhalter                                |
-| `provider`  | `string`  | Anbieter aus Registry | Für den Hinweistext                                    |
-| `aspect`    | `string`  | `'16 / 9'`         | Seitenverhältnis (`aspect-ratio`)                         |
-| `loadLabel` | `string`  | `'Inhalt laden'`   | Beschriftung des Lade-Buttons                             |
-| `poster`    | `string`  | –                  | Hintergrundbild des Platzhalters (40 % Deckkraft)         |
-| `class`     | `string`  | `''`               | Klassen                                                   |
-| `children`  | `Snippet` | –                  | Der eigentliche Inhalt (meist ein `<iframe>`)             |
+| Prop        | Typ       | Default               | Beschreibung                                      |
+| ----------- | --------- | --------------------- | ------------------------------------------------- |
+| `service`   | `string`  | –                     | Dienst-ID aus der Registry                        |
+| `name`      | `string`  | Name aus Registry     | Anzeigename im Platzhalter                        |
+| `provider`  | `string`  | Anbieter aus Registry | Für den Hinweistext                               |
+| `aspect`    | `string`  | `'16 / 9'`            | Seitenverhältnis (`aspect-ratio`)                 |
+| `loadLabel` | `string`  | `'Inhalt laden'`      | Beschriftung des Lade-Buttons                     |
+| `poster`    | `string`  | –                     | Hintergrundbild des Platzhalters (40 % Deckkraft) |
+| `class`     | `string`  | `''`                  | Klassen                                           |
+| `children`  | `Snippet` | –                     | Der eigentliche Inhalt (meist ein `<iframe>`)     |
 
 Im Dev-Modus warnt die Konsole, wenn der Dienst unbekannt oder nicht aktiv ist.
 
 ### YouTube
 
-| Prop     | Typ      | Default    | Beschreibung              |
-| -------- | -------- | ---------- | ------------------------- |
-| `id`     | `string` | –          | Video-ID                  |
-| `title`  | `string` | –          | Pflicht (iFrame-Titel)    |
-| `start`  | `number` | –          | Startsekunde              |
-| `poster` | `string` | –          | Vorschaubild              |
-| `aspect` | `string` | `'16 / 9'` | Seitenverhältnis          |
+| Prop     | Typ      | Default    | Beschreibung           |
+| -------- | -------- | ---------- | ---------------------- |
+| `id`     | `string` | –          | Video-ID               |
+| `title`  | `string` | –          | Pflicht (iFrame-Titel) |
+| `start`  | `number` | –          | Startsekunde           |
+| `poster` | `string` | –          | Vorschaubild           |
+| `aspect` | `string` | `'16 / 9'` | Seitenverhältnis       |
 
 Lädt über `youtube-nocookie.com` mit `rel=0`.
 
 ### GoogleMap
 
-| Prop     | Typ      | Default           | Beschreibung        |
-| -------- | -------- | ----------------- | ------------------- |
-| `query`  | `string` | –                 | Adresse oder Ort    |
-| `title`  | `string` | `Karte: <query>`  | iFrame-Titel        |
-| `zoom`   | `number` | `15`              | Zoomstufe           |
-| `aspect` | `string` | `'4 / 3'`         | Seitenverhältnis    |
+| Prop     | Typ      | Default          | Beschreibung     |
+| -------- | -------- | ---------------- | ---------------- |
+| `query`  | `string` | –                | Adresse oder Ort |
+| `title`  | `string` | `Karte: <query>` | iFrame-Titel     |
+| `zoom`   | `number` | `15`             | Zoomstufe        |
+| `aspect` | `string` | `'4 / 3'`        | Seitenverhältnis |
 
 ### OsmMap
 
@@ -366,23 +366,23 @@ Lädt über `youtube-nocookie.com` mit `rel=0`.
 
 Universeller Ersatz für `<iframe>`. Erkennt den Dienst anhand der Adresse.
 
-| Prop        | Typ                     | Default                  | Beschreibung                                                 |
-| ----------- | ----------------------- | ------------------------ | ------------------------------------------------------------ |
-| `src`       | `string`                | –                        | Adresse                                                      |
-| `title`     | `string`                | `'Eingebetteter Inhalt'` | iFrame-Titel                                                 |
-| `service`   | `string`                | aus `src` erkannt        | Dienst erzwingen                                             |
-| `aspect`    | `string`                | aus `width`/`height`, sonst `16 / 9` | Seitenverhältnis                                 |
-| `poster`    | `string`                | –                        | Vorschaubild                                                 |
-| `loadLabel` | `string`                | –                        | Beschriftung                                                 |
-| `...rest`   | `HTMLIframeAttributes`  | –                        | `allow`, `allowfullscreen`, `sandbox`, …                     |
+| Prop        | Typ                    | Default                              | Beschreibung                             |
+| ----------- | ---------------------- | ------------------------------------ | ---------------------------------------- |
+| `src`       | `string`               | –                                    | Adresse                                  |
+| `title`     | `string`               | `'Eingebetteter Inhalt'`             | iFrame-Titel                             |
+| `service`   | `string`               | aus `src` erkannt                    | Dienst erzwingen                         |
+| `aspect`    | `string`               | aus `width`/`height`, sonst `16 / 9` | Seitenverhältnis                         |
+| `poster`    | `string`               | –                                    | Vorschaubild                             |
+| `loadLabel` | `string`               | –                                    | Beschriftung                             |
+| `...rest`   | `HTMLIframeAttributes` | –                                    | `allow`, `allowfullscreen`, `sandbox`, … |
 
 Je nach Adresse wird so gerendert:
 
-| Ergebnis von `resolveEmbed()` | Darstellung                                                            |
-| ----------------------------- | ---------------------------------------------------------------------- |
-| `internal` (eigene Domain/relativ) | Normales `<iframe>` ohne Gate                                     |
-| `service`                     | `EmbedGate` mit dem erkannten Dienst                                   |
-| `unknown`                     | `EmbedGate` mit `extern:<host>`, nur „einmal laden“, Build-Warnung     |
+| Ergebnis von `resolveEmbed()`      | Darstellung                                                        |
+| ---------------------------------- | ------------------------------------------------------------------ |
+| `internal` (eigene Domain/relativ) | Normales `<iframe>` ohne Gate                                      |
+| `service`                          | `EmbedGate` mit dem erkannten Dienst                               |
+| `unknown`                          | `EmbedGate` mit `extern:<host>`, nur „einmal laden“, Build-Warnung |
 
 ```svelte
 <IFrame src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Titel" />
@@ -406,11 +406,11 @@ Attachment für Container mit `{@html}`-Inhalt aus Markdown. Ersetzt die Platzha
 
 ## Recht
 
-| Komponente      | Props                         | Zweck                                                                                          |
-| --------------- | ----------------------------- | ---------------------------------------------------------------------------------------------- |
-| `Address`       | `name`, `company?`, `address` | Postanschrift als `<p>` mit Zeilenumbrüchen                                                    |
-| `DraftNotice`   | –                             | Hinweis „Entwurf: vor Veröffentlichung rechtlich prüfen“, solange `site.legal.draft` gilt       |
-| `Imprint`       | –                             | Impressum nach § 5 DDG aus `site.owner` / `site.legal` (Register, USt-ID, MStV nur wenn gesetzt) |
+| Komponente      | Props                         | Zweck                                                                                                                                                  |
+| --------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Address`       | `name`, `company?`, `address` | Postanschrift als `<p>` mit Zeilenumbrüchen                                                                                                            |
+| `DraftNotice`   | –                             | Hinweis „Entwurf: vor Veröffentlichung rechtlich prüfen“, solange `site.legal.draft` gilt                                                              |
+| `Imprint`       | –                             | Impressum nach § 5 DDG aus `site.owner` / `site.legal` (Register, USt-ID, MStV nur wenn gesetzt)                                                       |
 | `PrivacyPolicy` | –                             | Datenschutzerklärung: Verantwortlicher, Hosting & notwendige Dienste, Einwilligungsverwaltung, optionale Dienste je Kategorie, Kontaktformular, Rechte |
 
 Rendern innerhalb von `PageTemplate` (also in `prose`) und nutzen deshalb einfache HTML-Elemente ohne eigene Stile.
@@ -423,26 +423,26 @@ GSAP + ScrollTrigger als Svelte-Attachments. Alle Helfer räumen sich beim Entfe
 
 Gemeinsame Optionen (`AnimateOptions`):
 
-| Option                 | Typ       | Default | Beschreibung                                         |
-| ---------------------- | --------- | ------- | ---------------------------------------------------- |
-| `respectReducedMotion` | `boolean` | `true`  | `false` = auch bei reduzierter Bewegung animieren    |
+| Option                 | Typ       | Default | Beschreibung                                          |
+| ---------------------- | --------- | ------- | ----------------------------------------------------- |
+| `respectReducedMotion` | `boolean` | `true`  | `false` = auch bei reduzierter Bewegung animieren     |
 | `media`                | `string`  | –       | Zusätzliche Media Query, z. B. `'(min-width: 768px)'` |
 
 ### `reveal(options)`
 
 Einblenden beim Scrollen.
 
-| Option     | Default        | Beschreibung                                       |
-| ---------- | -------------- | -------------------------------------------------- |
-| `targets`  | –              | Selektor für Kinder (dann mit `stagger`)           |
-| `x` / `y`  | `0` / `32`     | Startversatz in px                                 |
-| `scale`    | `1`            | Startskalierung                                    |
-| `duration` | `0.8`          | Sekunden                                           |
-| `delay`    | `0`            | Sekunden                                           |
-| `stagger`  | `0.08`         | Versatz zwischen Kindern                           |
-| `ease`     | `'power2.out'` | GSAP-Easing                                        |
-| `start`    | `'top 85%'`    | ScrollTrigger-Start                                |
-| `once`     | `true`         | Nur einmal abspielen                               |
+| Option     | Default        | Beschreibung                             |
+| ---------- | -------------- | ---------------------------------------- |
+| `targets`  | –              | Selektor für Kinder (dann mit `stagger`) |
+| `x` / `y`  | `0` / `32`     | Startversatz in px                       |
+| `scale`    | `1`            | Startskalierung                          |
+| `duration` | `0.8`          | Sekunden                                 |
+| `delay`    | `0`            | Sekunden                                 |
+| `stagger`  | `0.08`         | Versatz zwischen Kindern                 |
+| `ease`     | `'power2.out'` | GSAP-Easing                              |
+| `start`    | `'top 85%'`    | ScrollTrigger-Start                      |
+| `once`     | `true`         | Nur einmal abspielen                     |
 
 ### `parallax({ speed = 0.2, axis = 'y' })`
 
@@ -497,9 +497,9 @@ Icons kommen aus [`@lucide/svelte`](https://lucide.dev/icons/). Jedes Icon ist e
 <Mail class="size-5 text-primary-600" strokeWidth={1.5} aria-hidden="true" />
 ```
 
-| Kontext                      | Größe     |
-| ---------------------------- | --------- |
-| In `Button size="sm"`, Text  | `size-4`  |
-| Header-Buttons, Karten-Pfeil | `size-5`  |
+| Kontext                      | Größe    |
+| ---------------------------- | -------- |
+| In `Button size="sm"`, Text  | `size-4` |
+| Header-Buttons, Karten-Pfeil | `size-5` |
 
 Dekorative Icons immer mit `aria-hidden="true"`. Steht ein Icon allein, braucht das Element ein `aria-label` oder einen `sr-only`-Text.

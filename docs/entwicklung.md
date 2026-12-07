@@ -127,19 +127,19 @@ Empfohlene VS-Code-Extensions stehen in `.vscode/extensions.json` (Svelte, Prett
 
 ## 4. Fehlerbehebung
 
-| Symptom                                                         | Ursache / Lösung                                                                                         |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `Validation failed on content/…`                                | Frontmatter passt nicht zum Schema → [Inhalte §8](inhalte.md#8-fehlermeldungen-verstehen)                |
-| `Ungültige Site-Konfiguration: …`                               | Feld in `site.ts` fehlt oder hat das falsche Format                                                      |
-| `Unbekannte Dienste in der Site-Konfiguration: x`               | ID in `services.always/enabled` existiert nicht in Registry/`custom`                                     |
-| `services.overrides: Unbekannter Dienst "x"`                    | Override für eine ID ohne Dienst                                                                         |
-| `[detect-services] … iFrame von … gehört zu keinem registrierten Dienst` | Dienst unter `services.custom` mit passendem `embeds`-Muster anlegen                            |
-| `[detect-services] … iFrame mit dynamischer src`                | `service="…"` angeben oder Dienst in `services.enabled` eintragen                                        |
-| Banner erscheint bei jedem Aufruf                               | Normal im Dev-Modus. Im Build nur bei neuer `consentVersion`                                             |
-| Banner erscheint im Build gar nicht                             | Kein aktiver Dienst braucht eine Einwilligung. Das ist so gewollt.                                       |
-| Kontaktformular sagt „Danke“, es kommt aber keine Mail an       | Umgebungsvariablen fehlen → Server-Log prüfen                                                            |
-| Kontaktformular zeigt den Versandfehler                         | Resend-Key ungültig oder Absender-Domain nicht verifiziert → Server-Log zeigt `Resend: …`               |
-| Schrift sieht nach Systemschrift aus                            | Satoshi wird nicht geladen → [Roadmap](roadmap.md#bekannte-probleme)                                     |
-| Typen von `#content-collections` fehlen                         | Dev-Server oder `npm run check` einmal laufen lassen (erzeugt `.content-collections/`)                   |
-| Prettier formatiert Dateien in `static/` nicht                  | Gewollt, `/static/` steht in `.prettierignore`                                                           |
-| Inhalt springt unter den Header                                 | Das erste Element in `<main>` setzt selbst ein `padding-top` und überschreibt damit den Header-Offset   |
+| Symptom                                                                  | Ursache / Lösung                                                                                      |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `Validation failed on content/…`                                         | Frontmatter passt nicht zum Schema → [Inhalte §8](inhalte.md#8-fehlermeldungen-verstehen)             |
+| `Ungültige Site-Konfiguration: …`                                        | Feld in `site.ts` fehlt oder hat das falsche Format                                                   |
+| `Unbekannte Dienste in der Site-Konfiguration: x`                        | ID in `services.always/enabled` existiert nicht in Registry/`custom`                                  |
+| `services.overrides: Unbekannter Dienst "x"`                             | Override für eine ID ohne Dienst                                                                      |
+| `[detect-services] … iFrame von … gehört zu keinem registrierten Dienst` | Dienst unter `services.custom` mit passendem `embeds`-Muster anlegen                                  |
+| `[detect-services] … iFrame mit dynamischer src`                         | `service="…"` angeben oder Dienst in `services.enabled` eintragen                                     |
+| Banner erscheint bei jedem Aufruf                                        | Normal im Dev-Modus. Im Build nur bei neuer `consentVersion`                                          |
+| Banner erscheint im Build gar nicht                                      | Kein aktiver Dienst braucht eine Einwilligung. Das ist so gewollt.                                    |
+| Kontaktformular sagt „Danke“, es kommt aber keine Mail an                | Umgebungsvariablen fehlen → Server-Log prüfen                                                         |
+| Kontaktformular zeigt den Versandfehler                                  | Resend-Key ungültig oder Absender-Domain nicht verifiziert → Server-Log zeigt `Resend: …`             |
+| Schrift sieht nach Systemschrift aus                                     | Satoshi wird nicht geladen → [Roadmap](roadmap.md#bekannte-probleme)                                  |
+| Typen von `#content-collections` fehlen                                  | Dev-Server oder `npm run check` einmal laufen lassen (erzeugt `.content-collections/`)                |
+| Prettier formatiert Dateien in `static/` nicht                           | Gewollt, `/static/` steht in `.prettierignore`                                                        |
+| Inhalt springt unter den Header                                          | Das erste Element in `<main>` setzt selbst ein `padding-top` und überschreibt damit den Header-Offset |

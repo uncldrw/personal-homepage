@@ -30,14 +30,14 @@ Das Repository hat **zwei Rollen**:
 
 ### Leitprinzipien
 
-| Prinzip                        | Was das konkret heißt                                                                                                                          |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **So einfach wie möglich**     | Kleine Komponenten, keine Abstraktion auf Vorrat. Jede Datei soll in unter einer Minute verständlich sein.                                     |
-| **Schnell**                    | Alle Seiten außer `/kontakt` werden beim Build als statisches HTML erzeugt. Kein Client-Framework-Overhead für Inhalte.                         |
-| **Barrierearm**                | Semantisches HTML, genau ein `h1` pro Seite, Skip-Link, native `<dialog>`-Elemente, sichtbarer Fokus, `prefers-reduced-motion` wird respektiert. |
-| **Datenschutz ab Werk**        | Externe Inhalte (YouTube, Karten, Fremd-Schriften) werden erst nach Einwilligung geladen. Ohne einwilligungspflichtige Dienste gibt es kein Banner. |
-| **Inhalte ohne Code**          | Neue Seite, Sektion oder Referenz = neue `.md`-Datei. Falsches Frontmatter bricht den Build ab, die Meldung nennt Datei und Feld.               |
-| **Eine Quelle der Wahrheit**   | Name, Navigation, Inhaber, Dienste und Rechtliches stehen ausschließlich in `src/lib/config/site.ts` und werden beim Build mit Zod geprüft.      |
+| Prinzip                      | Was das konkret heißt                                                                                                                               |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **So einfach wie möglich**   | Kleine Komponenten, keine Abstraktion auf Vorrat. Jede Datei soll in unter einer Minute verständlich sein.                                          |
+| **Schnell**                  | Alle Seiten außer `/kontakt` werden beim Build als statisches HTML erzeugt. Kein Client-Framework-Overhead für Inhalte.                             |
+| **Barrierearm**              | Semantisches HTML, genau ein `h1` pro Seite, Skip-Link, native `<dialog>`-Elemente, sichtbarer Fokus, `prefers-reduced-motion` wird respektiert.    |
+| **Datenschutz ab Werk**      | Externe Inhalte (YouTube, Karten, Fremd-Schriften) werden erst nach Einwilligung geladen. Ohne einwilligungspflichtige Dienste gibt es kein Banner. |
+| **Inhalte ohne Code**        | Neue Seite, Sektion oder Referenz = neue `.md`-Datei. Falsches Frontmatter bricht den Build ab, die Meldung nennt Datei und Feld.                   |
+| **Eine Quelle der Wahrheit** | Name, Navigation, Inhaber, Dienste und Rechtliches stehen ausschließlich in `src/lib/config/site.ts` und werden beim Build mit Zod geprüft.         |
 
 ---
 
@@ -75,18 +75,18 @@ Das Repository hat **zwei Rollen**:
 
 ## 3. Tech-Stack
 
-| Bereich         | Technologie                                          | Wofür                                                     |
-| --------------- | ---------------------------------------------------- | --------------------------------------------------------- |
-| Framework       | SvelteKit 3, Svelte 5 (Runes erzwungen)              | Routing, Prerendering, Form Actions                       |
-| Sprache         | TypeScript 6 (strict)                                | Typen für Komponenten, Config und Inhalte                 |
-| Styling         | Tailwind CSS 4 (`@theme` in `src/app.css`)           | Design-Tokens und Utility-Klassen                         |
-| Typografie      | `@tailwindcss/typography`                            | Gestaltung der Markdown-Inhalte (`prose`)                 |
-| Inhalte         | Content Collections + `@content-collections/markdown` | Markdown → typisierte Daten + HTML                        |
-| Validierung     | Zod 4                                                | Frontmatter, `site.ts`, Kontaktformular, Umgebungsvariablen |
-| Animation       | GSAP + ScrollTrigger                                 | Scroll- und Einblend-Animationen                          |
-| Icons           | `@lucide/svelte`                                     | Einzeln importierte SVG-Icons                             |
-| E-Mail          | Resend                                               | Versand des Kontaktformulars                              |
-| Hosting         | Vercel (`@sveltejs/adapter-vercel`, Region `fra1`)   | Statisches HTML + eine Serverless Function                |
+| Bereich     | Technologie                                           | Wofür                                                       |
+| ----------- | ----------------------------------------------------- | ----------------------------------------------------------- |
+| Framework   | SvelteKit 3, Svelte 5 (Runes erzwungen)               | Routing, Prerendering, Form Actions                         |
+| Sprache     | TypeScript 6 (strict)                                 | Typen für Komponenten, Config und Inhalte                   |
+| Styling     | Tailwind CSS 4 (`@theme` in `src/app.css`)            | Design-Tokens und Utility-Klassen                           |
+| Typografie  | `@tailwindcss/typography`                             | Gestaltung der Markdown-Inhalte (`prose`)                   |
+| Inhalte     | Content Collections + `@content-collections/markdown` | Markdown → typisierte Daten + HTML                          |
+| Validierung | Zod 4                                                 | Frontmatter, `site.ts`, Kontaktformular, Umgebungsvariablen |
+| Animation   | GSAP + ScrollTrigger                                  | Scroll- und Einblend-Animationen                            |
+| Icons       | `@lucide/svelte`                                      | Einzeln importierte SVG-Icons                               |
+| E-Mail      | Resend                                                | Versand des Kontaktformulars                                |
+| Hosting     | Vercel (`@sveltejs/adapter-vercel`, Region `fra1`)    | Statisches HTML + eine Serverless Function                  |
 
 ---
 
@@ -100,15 +100,15 @@ cp .env.example .env   # optional – ohne Werte wird das Kontaktformular nur ge
 npm run dev            # http://localhost:5173
 ```
 
-| Skript                | Was es tut                                                         |
-| --------------------- | ------------------------------------------------------------------ |
-| `npm run dev`         | Entwicklungsserver mit Hot Reload                                  |
-| `npm run build`       | Produktions-Build; prerendert alle Seiten außer `/kontakt`         |
-| `npm run preview`     | Den Build lokal ansehen                                            |
-| `npm run check`       | Typprüfung mit `svelte-check`                                      |
-| `npm run check:watch` | Typprüfung im Watch-Modus                                          |
-| `npm run lint`        | Prettier-Prüfung + ESLint                                          |
-| `npm run format`      | Alles mit Prettier formatieren                                     |
+| Skript                | Was es tut                                                 |
+| --------------------- | ---------------------------------------------------------- |
+| `npm run dev`         | Entwicklungsserver mit Hot Reload                          |
+| `npm run build`       | Produktions-Build; prerendert alle Seiten außer `/kontakt` |
+| `npm run preview`     | Den Build lokal ansehen                                    |
+| `npm run check`       | Typprüfung mit `svelte-check`                              |
+| `npm run check:watch` | Typprüfung im Watch-Modus                                  |
+| `npm run lint`        | Prettier-Prüfung + ESLint                                  |
+| `npm run format`      | Alles mit Prettier formatieren                             |
 
 > **Im Dev-Modus** erscheint das Cookie-Banner bei jedem Seitenaufruf, und YouTube, Google Maps und OpenStreetMap gelten als aktiv – damit sich Banner und Einstellungen testen lassen. Im Build ist das nicht so.
 
@@ -175,16 +175,16 @@ PROMPT.md                   Historisch: ursprüngliche Projekt-Spezifikation (te
 
 ## 7. Dokumentation
 
-| Dokument                                              | Inhalt                                                                                   |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Architektur](docs/architektur.md)                    | Schichten, Build-Pipeline, Routen, Datenflüsse (Markdown, Consent, Kontakt, Header)      |
-| [Komponenten](docs/komponenten.md)                    | Jede Komponente mit Props, Beispiel, Barrierefreiheit; APIs von Overlay, Consent, Motion |
-| [Design-System](docs/design-system.md)                | Farben inkl. Kontrastwerten, Typografie, Layout, Form, Bewegung, Zustände, Rebranding    |
-| [Inhalte pflegen](docs/inhalte.md)                    | Seiten, Sektionen, Referenzen, Frontmatter-Referenz, Bilder, Videos und Karten           |
-| [Konfiguration](docs/konfiguration.md)                | Jedes Feld von `site.ts`, Umgebungsvariablen, Vite-Plugins, Deployment                   |
-| [Consent & Recht](docs/consent-und-recht.md)          | Dienste-Registry, Erkennung, Banner, Speicherung, Events, generierte Rechtstexte         |
-| [Entwicklung](docs/entwicklung.md)                    | Konventionen, How-tos, Qualitätssicherung, Fehlerbehebung                                |
-| [Roadmap](docs/roadmap.md)                            | Historie, nächste Phasen, bekannte Probleme im Detail                                    |
+| Dokument                                     | Inhalt                                                                                   |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [Architektur](docs/architektur.md)           | Schichten, Build-Pipeline, Routen, Datenflüsse (Markdown, Consent, Kontakt, Header)      |
+| [Komponenten](docs/komponenten.md)           | Jede Komponente mit Props, Beispiel, Barrierefreiheit; APIs von Overlay, Consent, Motion |
+| [Design-System](docs/design-system.md)       | Farben inkl. Kontrastwerten, Typografie, Layout, Form, Bewegung, Zustände, Rebranding    |
+| [Inhalte pflegen](docs/inhalte.md)           | Seiten, Sektionen, Referenzen, Frontmatter-Referenz, Bilder, Videos und Karten           |
+| [Konfiguration](docs/konfiguration.md)       | Jedes Feld von `site.ts`, Umgebungsvariablen, Vite-Plugins, Deployment                   |
+| [Consent & Recht](docs/consent-und-recht.md) | Dienste-Registry, Erkennung, Banner, Speicherung, Events, generierte Rechtstexte         |
+| [Entwicklung](docs/entwicklung.md)           | Konventionen, How-tos, Qualitätssicherung, Fehlerbehebung                                |
+| [Roadmap](docs/roadmap.md)                   | Historie, nächste Phasen, bekannte Probleme im Detail                                    |
 
 ---
 

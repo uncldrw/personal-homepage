@@ -37,41 +37,41 @@ Registry (was es gibt)  +  site.ts (was gewollt ist)  +  Quelltext-Scan (was gen
 
 `src/lib/consent/registry.ts`
 
-| ID              | Name                      | Kategorie    | Einwilligung | Erkannt über                                        |
-| --------------- | ------------------------- | ------------ | ------------ | --------------------------------------------------- |
-| `vercel`        | Vercel (Hosting)          | `essential`  | nein         | `services.always`                                   |
-| `resend`        | Resend (E-Mail-Versand)   | `essential`  | nein         | `services.always`                                   |
-| `adobeFonts`    | Adobe Fonts               | `essential` → `functional` bei `requiresConsent` | konfigurierbar | `site.fonts.adobe` |
-| `youtube`       | YouTube                   | `functional` | ja           | `<YouTube>`, `youtube-nocookie.com/embed`, `youtube.com/embed`, `youtu.be/` |
-| `googleMaps`    | Google Maps               | `functional` | ja           | `<GoogleMap>`, `google.com/maps`, `maps.google.com/`, `google.de/maps` |
-| `openStreetMap` | OpenStreetMap             | `functional` | ja           | `<OsmMap>`, `openstreetmap.org/export/embed`        |
+| ID              | Name                    | Kategorie                                        | Einwilligung   | Erkannt über                                                                |
+| --------------- | ----------------------- | ------------------------------------------------ | -------------- | --------------------------------------------------------------------------- |
+| `vercel`        | Vercel (Hosting)        | `essential`                                      | nein           | `services.always`                                                           |
+| `resend`        | Resend (E-Mail-Versand) | `essential`                                      | nein           | `services.always`                                                           |
+| `adobeFonts`    | Adobe Fonts             | `essential` → `functional` bei `requiresConsent` | konfigurierbar | `site.fonts.adobe`                                                          |
+| `youtube`       | YouTube                 | `functional`                                     | ja             | `<YouTube>`, `youtube-nocookie.com/embed`, `youtube.com/embed`, `youtu.be/` |
+| `googleMaps`    | Google Maps             | `functional`                                     | ja             | `<GoogleMap>`, `google.com/maps`, `maps.google.com/`, `google.de/maps`      |
+| `openStreetMap` | OpenStreetMap           | `functional`                                     | ja             | `<OsmMap>`, `openstreetmap.org/export/embed`                                |
 
 Jeder Eintrag (`ServiceDefinition`) enthält:
 
-| Feld              | Pflicht | Inhalt                                                                |
-| ----------------- | ------- | --------------------------------------------------------------------- |
-| `id`              | ja      | Eindeutige ID                                                         |
-| `name`            | ja      | Anzeigename                                                           |
-| `category`        | ja      | `essential` · `functional` · `statistics` · `marketing`               |
-| `requiresConsent` | ja      | Braucht eine Einwilligung?                                            |
-| `provider`        | ja      | `{ name, address, privacyUrl }`                                       |
-| `purpose`         | ja      | Zweck (Banner-Details und Datenschutzerklärung)                       |
-| `data`            | ja      | Verarbeitete Daten                                                    |
-| `legalBasis`      | ja      | Rechtsgrundlage; `consentBasis` als fertiger Text für Einwilligungen  |
-| `cookies`         | nein    | Hinweis zu Cookies/Local Storage                                      |
-| `thirdCountry`    | nein    | Drittlandübermittlung; `usDpf` als fertiger Text für US-Anbieter      |
-| `components`      | nein    | Svelte-Komponentennamen, an denen der Dienst erkannt wird             |
-| `embeds`          | nein    | Adressmuster (ohne `https://`, ohne `www.`) für iFrames               |
-| `assets`          | nein    | `{ stylesheets?, scripts?, preconnect? }`, die `ServiceAssets` lädt   |
+| Feld              | Pflicht | Inhalt                                                               |
+| ----------------- | ------- | -------------------------------------------------------------------- |
+| `id`              | ja      | Eindeutige ID                                                        |
+| `name`            | ja      | Anzeigename                                                          |
+| `category`        | ja      | `essential` · `functional` · `statistics` · `marketing`              |
+| `requiresConsent` | ja      | Braucht eine Einwilligung?                                           |
+| `provider`        | ja      | `{ name, address, privacyUrl }`                                      |
+| `purpose`         | ja      | Zweck (Banner-Details und Datenschutzerklärung)                      |
+| `data`            | ja      | Verarbeitete Daten                                                   |
+| `legalBasis`      | ja      | Rechtsgrundlage; `consentBasis` als fertiger Text für Einwilligungen |
+| `cookies`         | nein    | Hinweis zu Cookies/Local Storage                                     |
+| `thirdCountry`    | nein    | Drittlandübermittlung; `usDpf` als fertiger Text für US-Anbieter     |
+| `components`      | nein    | Svelte-Komponentennamen, an denen der Dienst erkannt wird            |
+| `embeds`          | nein    | Adressmuster (ohne `https://`, ohne `www.`) für iFrames              |
+| `assets`          | nein    | `{ stylesheets?, scripts?, preconnect? }`, die `ServiceAssets` lädt  |
 
 **Kategorien** und ihre Standardtexte:
 
-| Kategorie    | Label           | Beschreibung (gekürzt)                                    |
-| ------------ | --------------- | --------------------------------------------------------- |
-| `essential`  | Notwendig       | Für den Betrieb erforderlich, nicht abwählbar             |
-| `functional` | Externe Medien  | Videos, Karten, Schriften von Drittanbietern              |
-| `statistics` | Statistik       | Nutzungsanalyse                                           |
-| `marketing`  | Marketing       | Anbieterübergreifende Personalisierung                    |
+| Kategorie    | Label          | Beschreibung (gekürzt)                        |
+| ------------ | -------------- | --------------------------------------------- |
+| `essential`  | Notwendig      | Für den Betrieb erforderlich, nicht abwählbar |
+| `functional` | Externe Medien | Videos, Karten, Schriften von Drittanbietern  |
+| `statistics` | Statistik      | Nutzungsanalyse                               |
+| `marketing`  | Marketing      | Anbieterübergreifende Personalisierung        |
 
 Überschreibbar über `site.consent.categories`.
 
@@ -96,10 +96,10 @@ Die Bedingungen 2 und 3 prüft das Vite-Plugin `vite/detect-services.ts`. iFrame
 
 ## 4. Das Banner
 
-| Einstellung                 | Wirkung                                                                                         |
-| --------------------------- | ----------------------------------------------------------------------------------------------- |
-| `consent.banner: 'bar'`     | Karte unten rechts, blockiert nichts. Escape schließt sie, sobald entschieden wurde.            |
-| `consent.banner: 'modal'`   | Blockierender Dialog. Lässt sich ohne Entscheidung nicht schließen.                             |
+| Einstellung               | Wirkung                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------ |
+| `consent.banner: 'bar'`   | Karte unten rechts, blockiert nichts. Escape schließt sie, sobald entschieden wurde. |
+| `consent.banner: 'modal'` | Blockierender Dialog. Lässt sich ohne Entscheidung nicht schließen.                  |
 
 Gestaltungsregeln, die rechtlich relevant sind:
 
@@ -159,11 +159,11 @@ assets: {
 
 Drei Wege, alle führen zum selben Platzhalter („Inhalt laden“ · „… immer erlauben“):
 
-| Weg                            | Beispiel                                                       | Mechanismus                                             |
-| ------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------- |
-| Fertige Komponente             | `<YouTube id="…" title="…" />`, `<GoogleMap query="…" />`, `<OsmMap lat={…} lon={…} />` | `EmbedGate`                       |
-| `<iframe>` in `.svelte`        | `<iframe src="https://www.youtube-nocookie.com/embed/…">`      | Preprocessor schreibt zu `IFrame` um                    |
-| `<iframe>` in Markdown         | dasselbe in `content/**/*.md`                                  | rehype-Platzhalter + `consentEmbeds()` im Browser       |
+| Weg                     | Beispiel                                                                                | Mechanismus                                       |
+| ----------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Fertige Komponente      | `<YouTube id="…" title="…" />`, `<GoogleMap query="…" />`, `<OsmMap lat={…} lon={…} />` | `EmbedGate`                                       |
+| `<iframe>` in `.svelte` | `<iframe src="https://www.youtube-nocookie.com/embed/…">`                               | Preprocessor schreibt zu `IFrame` um              |
+| `<iframe>` in Markdown  | dasselbe in `content/**/*.md`                                                           | rehype-Platzhalter + `consentEmbeds()` im Browser |
 
 - Ausnahme für eigene Inhalte: `data-consent="off"` (nur `.svelte`). Adressen der eigenen Domain (`site.url`) und relative Pfade sind ohnehin frei.
 - Dienst erzwingen: `service="vimeo"` (Svelte) bzw. `data-service="vimeo"` (Markdown).
@@ -205,9 +205,9 @@ Das Event wird beim Start (`init`), nach jedem Speichern und nach „einmal lade
 
 Beide Seiten werden **zur Build-Zeit** aus der Konfiguration erzeugt:
 
-| Seite          | Komponente      | Quellen                                                             |
-| -------------- | --------------- | ------------------------------------------------------------------- |
-| `/impressum`   | `Imprint`       | `site.owner`, `site.legal`                                          |
+| Seite          | Komponente      | Quellen                                                                            |
+| -------------- | --------------- | ---------------------------------------------------------------------------------- |
+| `/impressum`   | `Imprint`       | `site.owner`, `site.legal`                                                         |
 | `/datenschutz` | `PrivacyPolicy` | `site.owner`, `site.legal`, `site.features`, `activeCategories`, `consentServices` |
 
 Aufbau der Datenschutzerklärung:

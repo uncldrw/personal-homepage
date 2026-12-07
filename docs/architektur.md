@@ -46,10 +46,10 @@ flowchart TB
     FN -->|Resend API| MAIL["E-Mail an CONTACT_TO_EMAIL"]
 ```
 
-| Schicht        | Läuft wann          | Wichtigste Dateien                                                                       |
-| -------------- | ------------------- | ---------------------------------------------------------------------------------------- |
-| **Build-Zeit** | `npm run dev/build` | `vite.config.ts`, `content-collections.ts`, `vite/*.ts`, `src/lib/config/*`              |
-| **Server**     | Nur `POST /kontakt` | `src/routes/kontakt/+page.server.ts`, `src/lib/server/contact.ts`, `src/env.ts`          |
+| Schicht        | Läuft wann          | Wichtigste Dateien                                                                               |
+| -------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
+| **Build-Zeit** | `npm run dev/build` | `vite.config.ts`, `content-collections.ts`, `vite/*.ts`, `src/lib/config/*`                      |
+| **Server**     | Nur `POST /kontakt` | `src/routes/kontakt/+page.server.ts`, `src/lib/server/contact.ts`, `src/env.ts`                  |
 | **Browser**    | Nach dem Laden      | `src/lib/consent/consent.svelte.ts`, `src/lib/components/overlay/overlay.svelte.ts`, Komponenten |
 
 Alle anderen Seiten sind nach dem Build **reines HTML + CSS + ein wenig JS für die Hydration**. Es gibt keinen Server-Code, der bei Seitenaufrufen läuft.
@@ -60,15 +60,15 @@ Alle anderen Seiten sind nach dem Build **reines HTML + CSS + ein wenig JS für 
 
 `src/routes/+layout.ts` setzt `export const prerender = true` für alles. Nur `/kontakt` schaltet das ab.
 
-| URL                   | Dateien                                             | Datenquelle                                      | Prerender |
-| --------------------- | --------------------------------------------------- | ------------------------------------------------ | --------- |
-| `/`                   | `+page.svelte`, `+page.ts`                          | `allSections` + `featuredProjects()`             | ja        |
-| `/<slug>`             | `[slug]/+page.svelte`, `[slug]/+page.ts`            | `allPages` (`entries()` liefert alle Slugs)      | ja        |
-| `/referenzen`         | `referenzen/+page.svelte`, `+page.ts`               | `projects`, `projectTags()`                      | ja        |
-| `/referenzen/<slug>`  | `referenzen/[slug]/+page.svelte`, `+page.ts`        | `findProject()` → Projekt + Vorgänger/Nachfolger | ja        |
-| `/impressum`          | `impressum/+page.svelte`                            | `site.owner`, `site.legal`                       | ja        |
-| `/datenschutz`        | `datenschutz/+page.svelte`                          | `site` + aktive Dienste                          | ja        |
-| `/kontakt`            | `kontakt/+page.svelte`, `kontakt/+page.server.ts`   | Form Action `default`                            | **nein**  |
+| URL                  | Dateien                                           | Datenquelle                                      | Prerender |
+| -------------------- | ------------------------------------------------- | ------------------------------------------------ | --------- |
+| `/`                  | `+page.svelte`, `+page.ts`                        | `allSections` + `featuredProjects()`             | ja        |
+| `/<slug>`            | `[slug]/+page.svelte`, `[slug]/+page.ts`          | `allPages` (`entries()` liefert alle Slugs)      | ja        |
+| `/referenzen`        | `referenzen/+page.svelte`, `+page.ts`             | `projects`, `projectTags()`                      | ja        |
+| `/referenzen/<slug>` | `referenzen/[slug]/+page.svelte`, `+page.ts`      | `findProject()` → Projekt + Vorgänger/Nachfolger | ja        |
+| `/impressum`         | `impressum/+page.svelte`                          | `site.owner`, `site.legal`                       | ja        |
+| `/datenschutz`       | `datenschutz/+page.svelte`                        | `site` + aktive Dienste                          | ja        |
+| `/kontakt`           | `kontakt/+page.svelte`, `kontakt/+page.server.ts` | Form Action `default`                            | **nein**  |
 
 **Wichtig:** Statische Routen gewinnen gegen `[slug]`. Eine Datei `content/pages/impressum.md` würde also nie angezeigt. `impressum`, `datenschutz`, `kontakt` und `referenzen` sind als Slugs daher tabu.
 
@@ -270,26 +270,26 @@ Regeln, die sich daraus ergeben:
 
 ## 8. SvelteKit-3-Besonderheiten
 
-| Thema               | Umsetzung in diesem Projekt                                                                                                  |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Konfiguration       | Es gibt **keine `svelte.config.js`**. Adapter, Preprocessor und Compiler-Optionen stehen in `vite.config.ts` → `sveltekit({…})`. |
-| Runes-Modus         | Für alle eigenen Dateien erzwungen (`compilerOptions.runes`), `node_modules` bleiben unberührt.                                 |
-| Imports             | Subpath-Imports aus `package.json`: `#lib`, `#lib/*`, `#content-collections`. `$lib` wird nicht verwendet.                    |
-| Umgebungsvariablen  | `defineEnvVars` in `src/env.ts` (mit Zod), Zugriff über `$app/env/private`.                                                  |
-| Browser-Check       | `import { browser } from '$app/env'`.                                                                                        |
-| Seitenzustand       | `page` aus `$app/state` (nicht mehr `$app/stores`).                                                                          |
-| Attachments         | `{@attach …}` statt `use:` für eigene DOM-Helfer (`consentEmbeds`, GSAP-Helfer). `use:enhance` bleibt eine Action.            |
+| Thema              | Umsetzung in diesem Projekt                                                                                                      |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Konfiguration      | Es gibt **keine `svelte.config.js`**. Adapter, Preprocessor und Compiler-Optionen stehen in `vite.config.ts` → `sveltekit({…})`. |
+| Runes-Modus        | Für alle eigenen Dateien erzwungen (`compilerOptions.runes`), `node_modules` bleiben unberührt.                                  |
+| Imports            | Subpath-Imports aus `package.json`: `#lib`, `#lib/*`, `#content-collections`. `$lib` wird nicht verwendet.                       |
+| Umgebungsvariablen | `defineEnvVars` in `src/env.ts` (mit Zod), Zugriff über `$app/env/private`.                                                      |
+| Browser-Check      | `import { browser } from '$app/env'`.                                                                                            |
+| Seitenzustand      | `page` aus `$app/state` (nicht mehr `$app/stores`).                                                                              |
+| Attachments        | `{@attach …}` statt `use:` für eigene DOM-Helfer (`consentEmbeds`, GSAP-Helfer). `use:enhance` bleibt eine Action.               |
 
 ---
 
 ## 9. Designentscheidungen
 
-| Entscheidung                                  | Begründung                                                                                                   |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Prerendering für alles außer Kontakt          | Maximale Geschwindigkeit, kein Server bei Seitenaufrufen, günstiges Hosting.                                 |
-| Markdown statt CMS                            | Versioniert im Git, keine Datenbank, keine Kosten. Zod schützt vor Tippfehlern im Frontmatter.               |
-| Rechtstexte aus Config generiert              | Impressum und Datenschutz passen immer zu den tatsächlich genutzten Diensten. Ein vergessener YouTube-Abschnitt ist ausgeschlossen. |
-| Diensterkennung per Quelltext-Scan            | Wer ein `<iframe>` oder `<YouTube>` einbaut, muss an nichts denken. Banner und Datenschutzerklärung passen sich an. |
-| Natives `<dialog>` für Menü und Modals (auch Banner im Modus `modal`) | Fokusfalle, Escape, inaktiver Hintergrund und Fokus-Rückgabe kommen kostenlos vom Browser.                    |
-| localStorage statt Cookie für die Einwilligung | Es wird nichts an den Server übertragen. Für eine statische Seite reicht das.                                |
-| Ein Singleton pro Zustand (`consent`, `overlay`) | Kein Store-Framework nötig, Runes-Klassen sind typisiert und reaktiv.                                     |
+| Entscheidung                                                          | Begründung                                                                                                                          |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Prerendering für alles außer Kontakt                                  | Maximale Geschwindigkeit, kein Server bei Seitenaufrufen, günstiges Hosting.                                                        |
+| Markdown statt CMS                                                    | Versioniert im Git, keine Datenbank, keine Kosten. Zod schützt vor Tippfehlern im Frontmatter.                                      |
+| Rechtstexte aus Config generiert                                      | Impressum und Datenschutz passen immer zu den tatsächlich genutzten Diensten. Ein vergessener YouTube-Abschnitt ist ausgeschlossen. |
+| Diensterkennung per Quelltext-Scan                                    | Wer ein `<iframe>` oder `<YouTube>` einbaut, muss an nichts denken. Banner und Datenschutzerklärung passen sich an.                 |
+| Natives `<dialog>` für Menü und Modals (auch Banner im Modus `modal`) | Fokusfalle, Escape, inaktiver Hintergrund und Fokus-Rückgabe kommen kostenlos vom Browser.                                          |
+| localStorage statt Cookie für die Einwilligung                        | Es wird nichts an den Server übertragen. Für eine statische Seite reicht das.                                                       |
+| Ein Singleton pro Zustand (`consent`, `overlay`)                      | Kein Store-Framework nötig, Runes-Klassen sind typisiert und reaktiv.                                                               |

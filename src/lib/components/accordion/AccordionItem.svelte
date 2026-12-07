@@ -28,7 +28,7 @@
 		open?: boolean;
 		disabled?: boolean;
 		/** Überschriftenebene des Kopfes – passend zur Gliederung der Seite wählen. */
-		level?: 2 | 3 | 4 | 5 | 6;
+		headingLevel?: 2 | 3 | 4 | 5 | 6;
 		class?: string;
 		/** Zusätzliche Klassen für den Inhaltsbereich (z. B. anderes Padding). */
 		contentClass?: string;
@@ -40,7 +40,7 @@
 		header,
 		open = $bindable(false),
 		disabled = false,
-		level = 3,
+		headingLevel = 3,
 		class: className = '',
 		contentClass = '',
 		children
@@ -69,7 +69,7 @@
 </script>
 
 <div class={['group/accordion', className]} data-state={open ? 'open' : 'closed'}>
-	<svelte:element this={`h${level}`} class="m-0">
+	<svelte:element this={`h${headingLevel}`} class="m-0">
 		<button
 			type="button"
 			id="{id}-trigger"
