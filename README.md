@@ -36,7 +36,7 @@ Das Repository hat **zwei Rollen**:
 | **Schnell**                    | Alle Seiten außer `/kontakt` werden beim Build als statisches HTML erzeugt. Kein Client-Framework-Overhead für Inhalte.                         |
 | **Barrierearm**                | Semantisches HTML, genau ein `h1` pro Seite, Skip-Link, native `<dialog>`-Elemente, sichtbarer Fokus, `prefers-reduced-motion` wird respektiert. |
 | **Datenschutz ab Werk**        | Externe Inhalte (YouTube, Karten, Fremd-Schriften) werden erst nach Einwilligung geladen. Ohne einwilligungspflichtige Dienste gibt es kein Banner. |
-| **Inhalte ohne Code**          | Neue Seite, Sektion oder Referenz = neue `.md`-Datei. Falsches Frontmatter bricht den Build mit verständlicher Fehlermeldung ab.                |
+| **Inhalte ohne Code**          | Neue Seite, Sektion oder Referenz = neue `.md`-Datei. Falsches Frontmatter bricht den Build ab, die Meldung nennt Datei und Feld.               |
 | **Eine Quelle der Wahrheit**   | Name, Navigation, Inhaber, Dienste und Rechtliches stehen ausschließlich in `src/lib/config/site.ts` und werden beim Build mit Zod geprüft.      |
 
 ---
