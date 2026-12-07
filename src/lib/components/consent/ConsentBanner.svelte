@@ -4,6 +4,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import Button from '#lib/components/Button.svelte';
 	import Modal from '#lib/components/overlay/Modal.svelte';
+	import { Tabs, TabList, Tab, TabPanel } from '#lib/components/tabs/index.ts';
 	import { site } from '#lib/config/site.ts';
 	import { activeCategories } from '#lib/consent/active.ts';
 	import { consent, type ConsentTab } from '#lib/consent/consent.svelte.ts';
@@ -29,32 +30,9 @@
 		.filter((g) => g.services.some((s) => s.requiresConsent))
 		.map((g) => g.label);
 
-	const tabs: { id: ConsentTab; label: string }[] = [
-		{ id: 'overview', label: 'Übersicht' },
-		{ id: 'settings', label: 'Einstellungen' }
-	];
-
 	const uid = $props.id();
-	const tabButtons: Record<string, HTMLButtonElement> = {};
+	let tabs = $state<ReturnType<typeof Tabs<ConsentTab>>>();
 	let actions = $state<HTMLDivElement>();
-
-	function select(tab: ConsentTab, focus = false) {
-		consent.tab = tab;
-		if (focus) tabButtons[tab]?.focus();
-	}
-
-	function onTabKeydown(event: KeyboardEvent) {
-		const index = tabs.findIndex((t) => t.id === consent.tab);
-		const next = {
-			ArrowRight: (index + 1) % tabs.length,
-			ArrowLeft: (index - 1 + tabs.length) % tabs.length,
-			Home: 0,
-			End: tabs.length - 1
-		}[event.key];
-		if (next === undefined) return;
-		event.preventDefault();
-		select(tabs[next].id, true);
-	}
 
 	const isBar = site.consent.banner !== 'modal';
 
@@ -66,7 +44,7 @@
 	$effect(() => {
 		if (!consent.focusRequest) return;
 		void tick().then(() => {
-			if (showTabs) tabButtons[consent.tab]?.focus();
+			if (showTabs) tabs?.focus();
 			else actions?.querySelector('button')?.focus();
 		});
 	});
@@ -96,37 +74,15 @@
 
 {#snippet panel()}
 	{#if showTabs}
-		<div class="border-b border-primary-100">
-			<div role="tablist" aria-labelledby={isBar ? `${uid}-title` : undefined} class="flex gap-1">
-				{#each tabs as tab (tab.id)}
-					{@const selected = consent.tab === tab.id}
-					<button
-						bind:this={tabButtons[tab.id]}
-						type="button"
-						role="tab"
-						id="{uid}-tab-{tab.id}"
-						aria-selected={selected}
-						aria-controls="{uid}-panel"
-						tabindex={selected ? 0 : -1}
-						class="-mb-px border-b-2 px-3 py-2 text-sm font-medium {selected
-							? 'border-primary-600 text-ink'
-							: 'border-transparent text-ink-muted hover:text-ink'}"
-						onclick={() => select(tab.id)}
-						onkeydown={onTabKeydown}
-					>
-						{tab.label}
-					</button>
-				{/each}
-			</div>
-		</div>
-
-		<div id="{uid}-panel" role="tabpanel" aria-labelledby="{uid}-tab-{consent.tab}" class="pt-4">
-			{#if consent.tab === 'overview'}
-				{@render overview()}
-			{:else}
-				<ConsentSettings />
-			{/if}
-		</div>
+		<Tabs bind:this={tabs} bind:value={consent.tab}>
+			<TabList aria-labelledby={isBar ? `${uid}-title` : undefined}>
+				<Tab value="overview">Übersicht</Tab>
+				<Tab value="settings">Einstellungen</Tab>
+			</TabList>
+			<TabPanel value="overview" class="pt-4">{@render overview()}</TabPanel>
+			<!-- Ohne keepMounted: ConsentSettings wird beim Öffnen frisch mit der Auswahl vorbelegt. -->
+			<TabPanel value="settings" class="pt-4"><ConsentSettings /></TabPanel>
+		</Tabs>
 	{:else}
 		{@render overview()}
 	{/if}

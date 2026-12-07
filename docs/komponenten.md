@@ -2,13 +2,13 @@
 
 Alle Komponenten liegen in `src/lib/components/` und werden über `#lib/components/...` importiert. Jeder Eintrag ist gleich aufgebaut: **Zweck · Props · Beispiel · Barrierefreiheit · Abhängigkeiten**. Die Props entsprechen 1:1 den `Props`-Typen im Code.
 
-**Layout:** [Container](#container) · [Section](#section) · [PageTemplate](#pagetemplate) · [Header](#header) · [Footer](#footer) · [GradientBlur](#gradientblur)
-**UI:** [Button](#button) · [Modal + overlay](#modal)
-**Referenzen:** [ProjectCard](#projectcard) · [ProjectGrid](#projectgrid) · [`#lib/projects`](#libprojects)
-**Consent:** [ConsentBanner](#consentbanner) · [ConsentSettings](#consentsettings) · [ConsentSettingsLink](#consentsettingslink) · [ServiceAssets](#serviceassets) · [`consent`-Store](#consent-store)
-**Embeds:** [EmbedGate](#embedgate) · [YouTube](#youtube) · [GoogleMap](#googlemap) · [OsmMap](#osmmap) · [IFrame](#iframe) · [consentEmbeds()](#consentembeds)
-**Recht:** [Address](#address) · [DraftNotice](#draftnotice) · [Imprint](#imprint) · [PrivacyPolicy](#privacypolicy)
-**Sonstiges:** [Motion-Helfer](#motion-helfer-libmotion) · [Icons](#icons)
+- **Layout:** [Container](#container) · [Section](#section) · [PageTemplate](#pagetemplate) · [Header](#header) · [Footer](#footer) · [GradientBlur](#gradientblur)
+- **UI:** [Button](#button) · [Modal + overlay](#modal)
+- **Referenzen:** [ProjectCard](#projectcard) · [ProjectGrid](#projectgrid) · [`#lib/projects`](#libprojects)
+- **Consent:** [ConsentBanner](#consentbanner) · [ConsentSettings](#consentsettings) · [ConsentSettingsLink](#consentsettingslink) · [ServiceAssets](#serviceassets) · [`consent`-Store](#consent-store)
+- **Embeds:** [EmbedGate](#embedgate) · [YouTube](#youtube) · [GoogleMap](#googlemap) · [OsmMap](#osmmap) · [IFrame](#iframe) · [consentEmbeds()](#consentembeds)
+- **Recht:** [Address, DraftNotice, Imprint, PrivacyPolicy](#recht)
+- **Sonstiges:** [Motion-Helfer](#motion-helfer-libmotion) · [Icons](#icons)
 
 ---
 

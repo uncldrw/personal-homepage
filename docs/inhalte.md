@@ -135,10 +135,10 @@ draft: false
 | `order`    | number   | nein    | `100`   | Sortierung (aufsteigend)                                                   |
 | `draft`    | boolean  | nein    | `false` | `true` = nirgends anzeigen, auch keine Seite erzeugen                      |
 
-**Sortierung:** `order` ↑ → `year` ↓ → Titel alphabetisch.
-**Startseite:** zeigt `featured`-Projekte (begrenzt durch `limit` der Sektion). Ist keines `featured`, kommen die ersten nach Sortierung.
-**Filter:** erscheint auf `/referenzen`, sobald es mehr als einen Tag gibt.
-**Projektseite:** Faktenleiste (Kunde, Jahr, Rolle, Leistungen), Cover, Inhalt, Vor/Zurück-Navigation in Sortierreihenfolge.
+- **Sortierung:** `order` ↑ → `year` ↓ → Titel alphabetisch.
+- **Startseite:** zeigt `featured`-Projekte (begrenzt durch `limit` der Sektion). Ist keines `featured`, kommen die ersten nach Sortierung.
+- **Filter:** erscheint auf `/referenzen`, sobald es mehr als einen Tag gibt.
+- **Projektseite:** Faktenleiste (Kunde, Jahr, Rolle, Leistungen), Cover, Inhalt, Vor/Zurück-Navigation in Sortierreihenfolge.
 
 ---
 
