@@ -1,6 +1,6 @@
 <!-- Ein Reiter. Der Inhalt (children) ist die Beschriftung – Text, Icons oder Markup. -->
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { untrack, type Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { getTabs, tabStyles } from './tabs.ts';
 
@@ -15,7 +15,10 @@
 	const tabs = getTabs();
 
 	// Ohne vorgegebenen Wert wird der erste aktivierbare Reiter aktiv – auf Server und Client gleich.
-	if (tabs.value === undefined && !disabled) tabs.select(value);
+	// Bewusst nur einmal beim Initialisieren, nicht reaktiv.
+	untrack(() => {
+		if (tabs.value === undefined && !disabled) tabs.select(value);
+	});
 
 	const selected = $derived(tabs.value === value);
 </script>

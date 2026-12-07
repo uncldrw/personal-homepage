@@ -36,6 +36,8 @@
 			return value;
 		},
 		select(next) {
+			// Tab-Werte kommen aus <Tab value>; dort ist der Typ nicht bekannt.
+			// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
 			value = next as T;
 		},
 		tabId: (v) => `${uid}-tab-${v}`,

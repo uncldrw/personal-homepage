@@ -105,7 +105,7 @@ sequenceDiagram
     CC->>Z: Frontmatter prüfen
     Z-->>CC: Fehler → Build bricht mit Datei + Feld ab
     CC->>R: compileMarkdown(allowDangerousHtml)
-    R-->>CC: <iframe> ersetzt durch <div data-consent-embed …>
+    R-->>CC: iframe ersetzt durch Platzhalter-div (data-consent-embed)
     CC->>G: allSections / allPages / allProjects
     L->>G: import from '#content-collections'
     L->>P: sections (sortiert nach order, mit projects)

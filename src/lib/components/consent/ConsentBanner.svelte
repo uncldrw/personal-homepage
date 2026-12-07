@@ -7,7 +7,7 @@
 	import { Tabs, TabList, Tab, TabPanel } from '#lib/components/tabs/index.ts';
 	import { site } from '#lib/config/site.ts';
 	import { activeCategories } from '#lib/consent/active.ts';
-	import { consent, type ConsentTab } from '#lib/consent/consent.svelte.ts';
+	import { consent } from '#lib/consent/consent.svelte.ts';
 	import ConsentSettings from './ConsentSettings.svelte';
 
 	/**
@@ -31,7 +31,7 @@
 		.map((g) => g.label);
 
 	const uid = $props.id();
-	let tabs = $state<ReturnType<typeof Tabs<ConsentTab>>>();
+	let tabs = $state<{ focus(): void }>();
 	let actions = $state<HTMLDivElement>();
 
 	const isBar = site.consent.banner !== 'modal';
