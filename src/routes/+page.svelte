@@ -17,9 +17,7 @@
 </svelte:head>
 
 <Section padded={false}>
-	<div>
-		<h1 class="text-2xl">HALLO</h1>
-	</div>
+	<div class="m-3 h-[calc(100vh-6rem)] bg-red-500"><h1 class="text-2xl">HALLO</h1></div>
 </Section>
 
 {#each data.sections as section, i (section.id)}
