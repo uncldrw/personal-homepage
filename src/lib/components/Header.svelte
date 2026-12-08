@@ -4,6 +4,7 @@
 	import { site } from '#lib/config/site.ts';
 	import { Menu, ArrowUpRight, X } from '@lucide/svelte';
 	import GradientBlur from '#lib/components/GradientBlur.svelte';
+	import Button from '#lib/components/Button.svelte';
 
 	const logo = site.logo ?? site.name;
 
@@ -47,7 +48,7 @@
 		(page.url.pathname === href || (href !== '/' && page.url.pathname.startsWith(`${href}/`)));
 
 	const buttonClass =
-		'flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-lg font-medium text-on-brand uppercase transition-colors hover:bg-brand-hover';
+		'flex items-center gap-2 rounded-md bg-black text-white px-2 py-2 text-sm font-medium text-on-brand  transition-colors hover:bg-brand-hover';
 
 	$effect(() => {
 		if (open && !dialog.open) dialog.showModal();
@@ -78,13 +79,12 @@
 				<a class="p-3" href="/">{logo}</a>
 			</span>
 
-			<div class="flex gap-2">
-				{#if site.headerCta}
-					<a href={site.headerCta.href} class={buttonClass}>
-						{site.headerCta.label}
-						<ArrowUpRight class="size-5" aria-hidden="true" />
-					</a>
-				{/if}
+			<div class="flex items-center gap-2">
+				<!-- {#if site.headerCta}
+					hi
+					<Button>Hi</Button>
+				{/if} -->
+				<Button size="sm" iconEnd={ArrowUpRight}>Hi</Button>
 				<button
 					type="button"
 					class={buttonClass}
@@ -93,7 +93,7 @@
 					aria-controls="site-menu"
 					onclick={() => (open = true)}
 				>
-					Menü <Menu class="size-5" aria-hidden="true" />
+					Termin buchen <Menu class="size-5" aria-hidden="true" />
 				</button>
 			</div>
 		</div>

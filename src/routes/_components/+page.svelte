@@ -7,6 +7,7 @@
 -->
 <script lang="ts">
 	import { Accordion, AccordionItem } from '#lib/components/accordion/index.ts';
+	import { ArrowLeft, ArrowRight } from '@lucide/svelte';
 	import Button from '#lib/components/Button.svelte';
 	import ConsentSettings from '#lib/components/consent/ConsentSettings.svelte';
 	import ConsentSettingsLink from '#lib/components/consent/ConsentSettingsLink.svelte';
@@ -23,6 +24,13 @@
 	import { PriceCard, PricingTable } from '#lib/components/pricing/index.ts';
 	import { ProjectCard, ProjectGrid } from '#lib/components/projects/index.ts';
 	import Section from '#lib/components/Section.svelte';
+
+	// Inline-SVG als Demo-Hintergrund, damit keine Bilddatei nötig ist.
+	const demoBackground =
+		'data:image/svg+xml,' +
+		encodeURIComponent(
+			'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs><rect width="800" height="400" fill="url(#g)"/><circle cx="620" cy="90" r="140" fill="#fff" opacity=".25"/></svg>'
+		);
 	import { Tab, TabList, TabPanel, Tabs } from '#lib/components/tabs/index.ts';
 	import { site } from '#lib/config/site.ts';
 	import { consentServices } from '#lib/consent/active.ts';
@@ -192,12 +200,18 @@
 				file="Container.svelte"
 				expect={[
 					'Inhalt ist auf max. 64 rem begrenzt und zentriert.',
-					'Seitlicher Abstand von 1 rem.'
+					'Seitlicher Abstand von 1 rem.',
+					'Mit padded={false} entfällt der seitliche Abstand.'
 				]}
 			>
-				<div class="rounded-lg bg-surface-alt py-4">
+				<div class="space-y-3 rounded-lg bg-surface-alt py-4">
 					<Container>
 						<div class="rounded-md bg-primary-100 p-4 text-center text-sm">Inhalt im Container</div>
+					</Container>
+					<Container padded={false}>
+						<div class="rounded-md bg-primary-100 p-4 text-center text-sm">
+							Inhalt im Container ohne Padding
+						</div>
 					</Container>
 				</div>
 			</Demo>
@@ -210,7 +224,9 @@
 				expect={[
 					'Drei Hintergrundtöne: default, alt, primary.',
 					'Unterzeile in primary ist hell und gut lesbar.',
-					'Der Header wird über „primary“ hell (data-header-theme="dark").'
+					'Der Header wird über „primary“ hell (data-header-theme="dark").',
+					'Mit padded={false} entfällt der Innenabstand komplett.',
+					'Mit background (Bild oder Video) liegt das Medium abgedunkelt hinter dem Inhalt, Text und Header werden hell.'
 				]}
 			>
 				<Section id="demo-default" title="Ton „default“" subtitle="Unterzeile">
@@ -219,7 +235,24 @@
 				<Section id="demo-alt" title="Ton „alt“" subtitle="Unterzeile" tone="alt">
 					<p>Inhalt</p>
 				</Section>
+				<Section
+					id="demo-unpadded"
+					title="Ohne Padding"
+					subtitle="Ohne Innenabstand"
+					tone="alt"
+					padded={false}
+				>
+					<p>Inhalt ohne Innenabstand.</p>
+				</Section>
 				<Section id="demo-primary" title="Ton „primary“" subtitle="Unterzeile" tone="primary">
+					<p>Inhalt</p>
+				</Section>
+				<Section
+					id="demo-background"
+					title="Mit Hintergrundbild"
+					subtitle="Abgedunkelt, Text hell"
+					background={{ type: 'image', src: demoBackground }}
+				>
 					<p>Inhalt</p>
 				</Section>
 			</Demo>
@@ -284,7 +317,8 @@
 				expect={[
 					'Alle Varianten und Größen haben einen Hover-Zustand.',
 					'Klicks erhöhen den Zähler, „disabled“ nicht.',
-					'Mit href wird ein Link gerendert.'
+					'Mit href wird ein Link gerendert.',
+					'Mit iconStart/iconEnd ist der Innenabstand auf der Icon-Seite 4 px kleiner – Text und Icon wirken mittig.'
 				]}
 			>
 				{#snippet controls()}
@@ -301,6 +335,13 @@
 					{/each}
 					<span class="font-mono text-xs text-ink-muted">href</span>
 					<div><Button href="#button" variant="secondary">Als Link</Button></div>
+					<span class="font-mono text-xs text-ink-muted">icon</span>
+					<div class="flex flex-wrap items-center gap-3">
+						<Button iconEnd={ArrowRight}>Weiter</Button>
+						<Button size="sm" iconEnd={ArrowRight}>Weiter</Button>
+						<Button variant="secondary" iconStart={ArrowLeft}>Zurück</Button>
+						<Button variant="secondary" size="sm" iconStart={ArrowLeft}>Zurück</Button>
+					</div>
 				</div>
 			</Demo>
 
