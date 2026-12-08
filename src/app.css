@@ -60,6 +60,17 @@
 	}
 
 	/*
+	 * Fluide Basis-Schriftgröße: bis 1440px (90rem) Breite normale 16px, danach wächst sie
+	 * linear bis 19,2px (1.2rem) bei 2560px (160rem). Formel: min + (max − min) ×
+	 * (100vw − minBreite) / (maxBreite − minBreite) → 0.2 / 70. Da Tailwind fast alles in rem
+	 * angibt (Schrift, Abstände, Header-Höhe), skaliert das ganze Layout proportional mit.
+	 * Breakpoints bleiben unberührt: rem in Media Queries bezieht sich auf die Browser-Vorgabe.
+	 */
+	html {
+		font-size: clamp(1rem, 1rem + (100vw - 90rem) * (0.2 / 70), 1.2rem);
+	}
+
+	/*
 	 * Offenes Menü: Die Seite wird gesperrt, das Menü selbst ist ein Scroll-Container mit
 	 * `overflow-y: scroll`. Sein Scrollbalken sitzt genau dort, wo vorher der der Seite war –
 	 * so springt nichts, ganz ohne JavaScript.
