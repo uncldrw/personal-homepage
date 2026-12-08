@@ -58,7 +58,12 @@
 
 			{#if project.url}
 				<div class="mt-8">
-					<Button href={project.url} target="_blank" rel="noopener noreferrer" iconEnd={ArrowUpRight}>
+					<Button
+						href={project.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						iconEnd={ArrowUpRight}
+					>
 						Projekt ansehen
 					</Button>
 				</div>

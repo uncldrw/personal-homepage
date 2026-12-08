@@ -79,22 +79,13 @@
 				<a class="p-3" href="/">{logo}</a>
 			</span>
 
-			<div class="flex items-center gap-2">
+			<div class="flex items-center gap-1.5">
 				<!-- {#if site.headerCta}
 					hi
 					<Button>Hi</Button>
 				{/if} -->
-				<Button size="sm" iconEnd={ArrowUpRight}>Hi</Button>
-				<button
-					type="button"
-					class={buttonClass}
-					aria-haspopup="dialog"
-					aria-expanded={open}
-					aria-controls="site-menu"
-					onclick={() => (open = true)}
-				>
-					Termin buchen <Menu class="size-5" aria-hidden="true" />
-				</button>
+				<Button size="sm" iconEnd={ArrowUpRight}>Demo</Button>
+				<Button size="sm">Termin buchen</Button>
 			</div>
 		</div>
 	</div>
@@ -108,7 +99,7 @@
 	onclose={() => (open = false)}
 >
 	<div class="flex min-h-full flex-col px-2">
-		<div class="flex h-18 shrink-0 items-center justify-between">
+		<div class="flex h-header shrink-0 items-center justify-between">
 			<span class="px-4 text-2xl font-bold">
 				<a href="/">{logo}</a>
 			</span>

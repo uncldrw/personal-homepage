@@ -138,23 +138,49 @@ Progressiver Blur: mehrere Ebenen mit steigendem `backdrop-filter` und versetzte
 
 Rendert `<a>`, wenn `href` gesetzt ist, sonst `<button>`. Alle weiteren Attribute werden durchgereicht.
 
-| Prop       | Typ                                   | Default     | Beschreibung                              |
-| ---------- | ------------------------------------- | ----------- | ----------------------------------------- |
-| `href`     | `string`                              | –           | Macht den Button zum Link                 |
-| `variant`  | `'primary' \| 'secondary' \| 'ghost'` | `'primary'` | Gefüllt · weiß mit Ring · nur Text        |
-| `size`     | `'sm' \| 'md'`                        | `'md'`      | `px-3 py-2 text-sm` · `px-5 py-2.5`       |
-| `type`     | `'button' \| 'submit' \| 'reset'`     | `'button'`  | Nur für `<button>`                        |
-| `class`    | `ClassValue`                          | `''`        | Zusätzliche Klassen (auch Arrays/Objekte) |
-| `children` | `Snippet`                             | –           | Beschriftung, Icons erlaubt (`gap-2`)     |
-| `...rest`  | Anchor- & Button-Attribute            | –           | `onclick`, `target`, `rel`, `aria-*`, …   |
+| Prop        | Typ                                   | Default     | Beschreibung                                           |
+| ----------- | ------------------------------------- | ----------- | ------------------------------------------------------ |
+| `href`      | `string`                              | –           | Macht den Button zum Link                              |
+| `variant`   | `'primary' \| 'secondary' \| 'ghost'` | `'primary'` | Gefüllt · weiß mit Ring · nur Text                     |
+| `size`      | `'sm' \| 'md' \| 'lg'`                | `'md'`      | Schrift 14 · 16 · 18 px, Abstände passend              |
+| `scale`     | `number`                              | `1`         | Stufenloser Faktor, alles skaliert mit (z. B. `1.25`)  |
+| `iconStart` | Svelte-Komponente (z. B. Lucide)      | –           | Icon vor der Beschriftung, Icon-Seite weniger Padding  |
+| `iconEnd`   | Svelte-Komponente (z. B. Lucide)      | –           | Icon nach der Beschriftung, Icon-Seite weniger Padding |
+| `type`      | `'button' \| 'submit' \| 'reset'`     | `'button'`  | Nur für `<button>`                                     |
+| `class`     | `ClassValue`                          | `''`        | Zusätzliche Klassen (auch Arrays/Objekte)              |
+| `children`  | `Snippet`                             | –           | Beschriftung (Icons über `iconStart`/`iconEnd`)        |
+| `...rest`   | Anchor- & Button-Attribute            | –           | `onclick`, `target`, `rel`, `aria-*`, `style`, …       |
 
 ```svelte
-<Button href="/kontakt">Kontakt <ArrowRight class="size-4" aria-hidden="true" /></Button>
-<Button variant="secondary" size="sm" onclick={save}>Speichern</Button>
-<Button type="submit">Senden</Button>
+<Button href="/kontakt" iconEnd={ArrowRight}>Kontakt</Button>
+<Button variant="secondary" iconStart={ArrowLeft}>Zurück</Button>
+<Button size="lg" scale={1.2}>Hero-CTA</Button>
+<Button class="w-full">Volle Breite</Button>
+<Button class="[--btn-px:2em]">Breiteres Padding</Button>
 ```
 
+**Skalierung**
+
+Alle Maße kommen aus CSS-Variablen im `<style>`-Block und sind in `em` angegeben. Sie hängen also an der Schriftgröße. Die Schriftgröße ist `--btn-font × --btn-scale`. Ändert sich eine der beiden, wachsen Padding, Abstand, Icon, Radius und optischer Ausgleich mit. Weil `--btn-font` in `rem` angegeben ist, folgt der Button auch der fluiden Grundschrift.
+
+| Variable        | `sm`     | `md`  | `lg`     | Wirkung                            |
+| --------------- | -------- | ----- | -------- | ---------------------------------- |
+| `--btn-font`    | 0.875rem | 1rem  | 1.125rem | Schriftgröße (Basis für alle `em`) |
+| `--btn-scale`   | 1        | 1     | 1        | Faktor, per Prop `scale`           |
+| `--btn-px`      | 12 px    | 20 px | 28 px    | Innenabstand links/rechts          |
+| `--btn-py`      | 8 px     | 10 px | 14 px    | Innenabstand oben/unten            |
+| `--btn-gap`     | 8 px     | 8 px  | 10 px    | Abstand Text ↔ Icon                |
+| `--btn-icon`    | 18 px    | 16 px | 20 px    | Icon-Größe                         |
+| `--btn-radius`  | 8 px     | 8 px  | 10 px    | Eckenradius                        |
+| `--btn-optical` | 4 px     | 4 px  | 6 px     | Abzug auf der Icon-Seite (§ 5.1)   |
+
+Die Komponente setzt die öffentlichen `--btn-*`-Variablen nie selbst, sie hat nur Fallbacks (intern `--_*`). Deshalb gewinnt eine Überschreibung von außen immer, auch gegen die Voreinstellung von `size`. Die px-Werte gelten bei `scale` 1 und 16 px Grundschrift. Im Code stehen sie als `calc(Xem / Y)`, also X px bei Y px Schrift.
+
+- **Breite:** frei über Klassen (`w-full`, `w-64`, `min-w-40`). Der Inhalt bleibt mittig, der optische Ausgleich bleibt erhalten.
+- **Einzelne Werte überschreiben:** per Tailwind-Arbitrary-Property (`class="[--btn-px:2em]"`) oder `style="--btn-radius: 999px"`. Padding-, Gap- und Radius-Utilities wie `px-8` oder `rounded-full` greifen nicht, weil die Werte aus den Variablen kommen.
+
 - **Regel:** Auf dunklem Grund (`tone="primary"`) `variant="secondary"` verwenden. Die Startseite macht das automatisch.
+- **Regel – Icons:** Icons immer über `iconStart`/`iconEnd` übergeben, nicht als Kind. Nur so verkleinert der Button den Innenabstand auf der Icon-Seite und wirkt optisch mittig. Das Icon bekommt automatisch `--btn-icon` als Größe und `aria-hidden`. Details: [Design-System § 5.1](design-system.md#51-optischer-ausgleich-bei-buttons-mit-icon).
 - **Barrierefreiheit:** Externe Links mit `target="_blank"` immer mit `rel="noopener noreferrer"` versehen. Reine Icon-Buttons brauchen ein `aria-label`.
 
 ---
@@ -672,7 +698,8 @@ Icons kommen aus [`@lucide/svelte`](https://lucide.dev/icons/). Jedes Icon ist e
 	import { ArrowRight, Mail } from '@lucide/svelte';
 </script>
 
-<Button href="/kontakt">Kontakt <ArrowRight class="size-4" aria-hidden="true" /></Button>
+<Button href="/kontakt" iconEnd={ArrowRight}>Kontakt</Button>
+<Button variant="secondary" iconStart={ArrowLeft}>Zurück</Button>
 <Mail class="size-5 text-primary-600" strokeWidth={1.5} aria-hidden="true" />
 ```
 

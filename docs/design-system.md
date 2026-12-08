@@ -164,6 +164,32 @@ Das Raster der Abstände folgt der 4-px-Skala von Tailwind. Verwendet werden vor
 
 **Regel:** Rahmen werden als `ring` gezeichnet, nicht als `border`. Das verändert das Layout nicht und lässt sich mit dem Fokusring kombinieren. Trennlinien zwischen Bereichen sind `border-t/border-y border-ink/10`.
 
+### 5.1 Optischer Ausgleich bei Buttons mit Icon
+
+**Regel:** Hat ein Button Text und Icon, ist der Innenabstand auf der **Icon-Seite 4 px kleiner** als auf der Text-Seite.
+
+| Größe | Nur Text      | Icon hinten (`iconEnd`) | Icon vorn (`iconStart`) | Abstand Text ↔ Icon |
+| ----- | ------------- | ----------------------- | ----------------------- | ------------------- |
+| `sm`  | 12 px / 12 px | 12 px / **8 px**        | **8 px** / 12 px        | 8 px                |
+| `md`  | 20 px / 20 px | 20 px / **16 px**       | **16 px** / 20 px       | 8 px                |
+| `lg`  | 28 px / 28 px | 28 px / **22 px**       | **22 px** / 28 px       | 10 px               |
+
+Der Abzug (`--btn-optical`) ist in `em` angegeben und skaliert mit `scale`. Bei `scale={1.5}` sind es auf `md` also 6 px.
+
+**Warum:** Ein Icon füllt seinen Rahmen nicht aus, um die Glyphe herum bleibt Leerraum (bei Lucide 24er-Raster etwa 2 px je Seite, Pfeile noch mehr). Text dagegen reicht bis an seine Box. Bei gleichem Padding sieht die Icon-Seite deshalb breiter aus und der Button wirkt schief. Weniger Padding auf der Icon-Seite gleicht das aus, gemessen wird nach Optik, nicht nach Box.
+
+**Umsetzung:** `Button` erledigt das automatisch, wenn das Icon über `iconStart`/`iconEnd` kommt. Icons nicht als Kind in die Beschriftung schreiben, sonst greift der Ausgleich nicht. Die Regel gilt auch für eigene Elemente mit Icon und Text (Header-Buttons, Chips, Links mit Pfeil).
+
+**Prüfen:** Augen zusammenkneifen oder den Button unscharf ansehen. Beide Seiten sollen gleich viel Luft haben. Reine Icon-Buttons sind quadratisch und brauchen ein `aria-label`.
+
+**Quellen:**
+
+- [Practical UI](https://www.practical-ui.com/) (Adham Dannaway): Beispiel 16/16 px → 12/12 px mit 4 px Luft um Text und Icon. Im Ergebnis hat die Icon-Seite weniger Abstand.
+- [Atlassian Design System – Evolving button and links (2025)](https://atlassian.design/whats-new/evolving-button-and-links): Neuer Button mit 12 px auf der Text-Seite und 8 px auf der Icon-Seite, 4 px Gap. Nur-Text-Buttons bleiben bei 12/12 px.
+- [Material 3 / Jetpack Compose – `ButtonWithIconContentPadding`](https://kotlinlang.org/api/compose-multiplatform/material3/androidx.compose.material3/-button-defaults/-button-with-icon-content-padding.html): Eigenes, asymmetrisches Padding für Buttons mit Icon (Icon-Seite 16 dp statt 24 dp).
+- [Jakub Krehel – Optical Alignment](https://jakub.kr/components/optical-alignment): Kleinere Polsterung auf der Icon-Seite, sonst wirkt der Inhalt verschoben.
+- [Design Bridges – Optical effects](https://medium.com/design-bridges/optical-effects-9fca82b4cd9a): Unschärfe-Test zum Prüfen visueller Balance.
+
 ---
 
 ## 6. Bewegung
@@ -237,6 +263,7 @@ Für eine Kundenseite:
 | ----------------------------------------------------------- | ----------------------------------------------------------- |
 | `text-ink-muted`, `bg-surface-alt`, `ring-ink/10`           | `text-gray-600`, `bg-[#f5f7fa]`, `border-slate-200`         |
 | `Button` für alle Aktionen, `variant` statt eigener Klassen | Eigene Button-Stile pro Seite                               |
+| Icons über `iconStart`/`iconEnd`                            | Icon als Kind im Button (gleiches Padding links und rechts) |
 | Abstände aus der Skala (`py-16 sm:py-24`, `mt-8`)           | Beliebige Werte (`mt-[37px]`)                               |
 | `ring` für Rahmen                                           | `border` auf interaktiven Elementen (verschiebt das Layout) |
 | Zustände über ARIA stylen                                   | Zustände nur über eigene CSS-Klassen                        |

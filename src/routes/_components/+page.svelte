@@ -318,7 +318,9 @@
 					'Alle Varianten und Größen haben einen Hover-Zustand.',
 					'Klicks erhöhen den Zähler, „disabled“ nicht.',
 					'Mit href wird ein Link gerendert.',
-					'Mit iconStart/iconEnd ist der Innenabstand auf der Icon-Seite 4 px kleiner – Text und Icon wirken mittig.'
+					'Mit iconStart/iconEnd ist der Innenabstand auf der Icon-Seite 4 px kleiner – Text und Icon wirken mittig.',
+					'scale skaliert Schrift, Abstände, Icon und Radius gemeinsam; die Proportionen bleiben gleich.',
+					'Breite per Klasse (w-full, w-64) frei wählbar, Inhalt bleibt mittig.'
 				]}
 			>
 				{#snippet controls()}
@@ -341,6 +343,25 @@
 						<Button size="sm" iconEnd={ArrowRight}>Weiter</Button>
 						<Button variant="secondary" iconStart={ArrowLeft}>Zurück</Button>
 						<Button variant="secondary" size="sm" iconStart={ArrowLeft}>Zurück</Button>
+					</div>
+					<span class="font-mono text-xs text-ink-muted">lg</span>
+					<div class="flex flex-wrap items-center gap-3">
+						<Button size="lg" iconEnd={ArrowRight}>Groß</Button>
+						<Button size="lg" variant="secondary">Groß</Button>
+					</div>
+					<span class="font-mono text-xs text-ink-muted">scale</span>
+					<div class="flex flex-wrap items-center gap-3">
+						{#each [0.75, 1, 1.25, 1.5] as scale (scale)}
+							<Button {scale} iconEnd={ArrowRight}>× {scale}</Button>
+						{/each}
+					</div>
+					<span class="font-mono text-xs text-ink-muted">width</span>
+					<div class="grid gap-3">
+						<Button class="w-full" iconEnd={ArrowRight}>w-full</Button>
+						<Button class="w-64" variant="secondary">w-64</Button>
+						<Button class="[--btn-px:3em]" variant="secondary" iconEnd={ArrowRight}>
+							--btn-px: 3em
+						</Button>
 					</div>
 				</div>
 			</Demo>
