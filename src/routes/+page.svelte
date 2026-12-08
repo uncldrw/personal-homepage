@@ -17,7 +17,16 @@
 </svelte:head>
 
 <Section padded={false}>
-	<div class="m-3 h-[calc(100vh-6rem)] bg-red-500"><h1 class="text-2xl">HALLO</h1></div>
+	<!-- Bento-Grid: links eine hohe Kachel (2 Zeilen), rechts zwei übereinander. -->
+	<div
+		class="m-3 grid auto-rows-[16rem] grid-cols-2 gap-3 md:h-[calc(100vh-6rem)] md:auto-rows-auto md:grid-rows-2"
+	>
+		<div
+			class="col-span-2 rounded-2xl border border-ink bg-blue-500 md:col-span-1 md:row-span-2"
+		></div>
+		<div class="rounded-2xl border border-ink bg-emerald-500"></div>
+		<div class="rounded-2xl border border-ink bg-yellow-200"></div>
+	</div>
 </Section>
 
 {#each data.sections as section, i (section.id)}
