@@ -33,7 +33,7 @@
 </script>
 
 <!-- Bei vielen Diensten scrollt nur die Liste, die Buttons bleiben sichtbar. -->
-<div class="-mx-1 max-h-[min(50vh,28rem)] overflow-y-auto px-1">
+<div class="-mx-1 max-h-[min(50vh,28rem)] overflow-y-auto px-1" data-lenis-prevent>
 	{#each activeCategories as group (group.category)}
 		{@const required = consentIds(group.category).length === 0}
 		<fieldset class="mt-4 rounded-xl bg-surface-alt p-4 first:mt-0">

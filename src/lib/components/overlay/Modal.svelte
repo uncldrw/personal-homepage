@@ -118,6 +118,7 @@
 </script>
 
 <dialog
+	data-lenis-prevent
 	bind:this={dialog}
 	data-placement={placement}
 	aria-labelledby={title ? titleId : undefined}

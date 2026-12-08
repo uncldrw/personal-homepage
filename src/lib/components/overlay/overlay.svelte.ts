@@ -1,4 +1,5 @@
 import { browser } from '$app/env';
+import { getLenis } from '#lib/motion/smooth-scroll.ts';
 
 class OverlayManager {
 	#named = $state<Record<string, boolean>>({});
@@ -46,9 +47,11 @@ class OverlayManager {
 			const gap = window.innerWidth - root.clientWidth;
 			root.style.overflow = 'hidden';
 			if (gap > 0) root.style.paddingRight = `${gap}px`;
+			getLenis()?.stop();
 		} else {
 			root.style.overflow = '';
 			root.style.paddingRight = '';
+			getLenis()?.start();
 		}
 	}
 }

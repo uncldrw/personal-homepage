@@ -148,6 +148,7 @@
 		<nav
 			aria-label="Komponenten"
 			class="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto"
+			data-lenis-prevent
 		>
 			<ul class="flex flex-wrap gap-2 lg:block lg:space-y-6">
 				{#each nav as group (group.id)}
@@ -722,7 +723,7 @@
 				class="max-h-[32rem] overflow-y-auto p-5"
 				expect={['Vollständiges Impressum aus der Site-Konfiguration.']}
 			>
-				<div class="prose max-w-3xl"><Imprint /></div>
+				<div class="prose max-w-3xl" data-lenis-prevent><Imprint /></div>
 			</Demo>
 
 			<Demo
@@ -735,7 +736,7 @@
 					'Der Link zu den Cookie-Einstellungen öffnet das Banner.'
 				]}
 			>
-				<div class="prose max-w-3xl"><PrivacyPolicy /></div>
+				<div class="prose max-w-3xl" data-lenis-prevent><PrivacyPolicy /></div>
 			</Demo>
 		</section>
 	</div>

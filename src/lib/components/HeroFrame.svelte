@@ -61,8 +61,12 @@
 	];
 </script>
 
+<!--
+	overflow-clip statt overflow-hidden: hidden macht die Sektion zum Scroll-Container, und
+	mit dem globalen `overscroll-behavior: none` (app.css) bliebe das Mausrad darüber stecken.
+-->
 <section
-	class="relative isolate h-svh overflow-hidden pt-0 [--frame-bottom:--spacing(3)] [--frame-color:var(--color-surface)] [--frame-gap:--spacing(3)] [--frame-radius:var(--radius-2xl)] [--frame-top:var(--spacing-header)] [--frame-x:--spacing(3)]"
+	class="relative isolate h-svh overflow-clip pt-0 [--frame-bottom:--spacing(3)] [--frame-color:var(--color-surface)] [--frame-gap:--spacing(3)] [--frame-radius:var(--radius-2xl)] [--frame-top:var(--spacing-header)] [--frame-x:--spacing(3)]"
 	data-hero-frame
 >
 	<!-- Panels: randlos, ohne Abstand. Platzhalterfarben. -->

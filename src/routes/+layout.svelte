@@ -1,6 +1,9 @@
 <script lang="ts">
+	import 'lenis/dist/lenis.css';
 	import '../app.css';
+	import { onMount } from 'svelte';
 	import favicon from '#lib/assets/favicon.svg';
+	import { initSmoothScroll } from '#lib/motion/smooth-scroll.ts';
 	import Header from '#lib/components/Header.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import ConsentBanner from '#lib/components/consent/ConsentBanner.svelte';
@@ -8,6 +11,8 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	onMount(initSmoothScroll);
 </script>
 
 <svelte:head>

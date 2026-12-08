@@ -92,6 +92,7 @@
 </header>
 
 <dialog
+	data-lenis-prevent
 	bind:this={dialog}
 	id="site-menu"
 	aria-label="Hauptmenü"
