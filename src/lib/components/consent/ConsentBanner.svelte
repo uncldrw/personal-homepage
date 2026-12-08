@@ -103,7 +103,7 @@
 {:else if visible}
 	<section
 		aria-labelledby="{uid}-title"
-		class="fixed right-4 bottom-4 z-50 w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-surface p-5 text-ink shadow-2xl ring-1 ring-primary-100"
+		class="fixed right-6 bottom-6 z-50 w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-surface p-5 text-ink shadow-2xl ring-1 ring-primary-100"
 	>
 		{@render panel()}
 	</section>

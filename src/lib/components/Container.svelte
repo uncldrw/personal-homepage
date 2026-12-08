@@ -4,6 +4,6 @@
 	let { children }: { children: Snippet } = $props();
 </script>
 
-<div class="mx-auto max-w-5xl px-4">
+<div class="mx-auto px-3">
 	{@render children()}
 </div>

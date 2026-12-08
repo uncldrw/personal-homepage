@@ -1,7 +1,9 @@
 <!--
-	Testseite zum Durchklicken aller Komponenten (nur `npm run dev`).
+	Testseite zum Durchklicken aller Komponenten (nur `npm run dev`, Produktion: 404).
 	Der Ordner ist in vite/detect-services.ts ausgenommen, damit die Test-Embeds
 	nicht in Banner und Datenschutzerklärung der Live-Seite landen.
+
+	Neue Komponente: Eintrag in `nav` anlegen und eine <Demo> mit derselben id ergänzen.
 -->
 <script lang="ts">
 	import { Accordion, AccordionItem } from '#lib/components/accordion/index.ts';
@@ -9,7 +11,7 @@
 	import ConsentSettings from '#lib/components/consent/ConsentSettings.svelte';
 	import ConsentSettingsLink from '#lib/components/consent/ConsentSettingsLink.svelte';
 	import Container from '#lib/components/Container.svelte';
-	import { GoogleMap, IFrame, OsmMap, YouTube, EmbedGate } from '#lib/components/embeds/index.ts';
+	import { EmbedGate, GoogleMap, IFrame, OsmMap, YouTube } from '#lib/components/embeds/index.ts';
 	import Faq from '#lib/components/Faq.svelte';
 	import GradientBlur from '#lib/components/GradientBlur.svelte';
 	import Address from '#lib/components/legal/Address.svelte';
@@ -26,17 +28,70 @@
 	import { consentServices } from '#lib/consent/active.ts';
 	import { consent } from '#lib/consent/consent.svelte.ts';
 	import type { BillingInterval } from '#lib/pricing/index.ts';
+	import Demo from './Demo.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
-	const groups = [
-		['layout', 'Layout'],
-		['ui', 'UI'],
-		['inhalte', 'Inhalte'],
-		['consent', 'Consent & Embeds'],
-		['recht', 'Recht']
-	];
+	const nav = [
+		{
+			id: 'layout',
+			label: 'Layout',
+			items: [
+				['container', 'Container'],
+				['section', 'Section'],
+				['page-template', 'PageTemplate'],
+				['gradient-blur', 'GradientBlur']
+			]
+		},
+		{
+			id: 'ui',
+			label: 'UI',
+			items: [
+				['button', 'Button'],
+				['modal', 'Modal'],
+				['accordion', 'Accordion'],
+				['tabs', 'Tabs']
+			]
+		},
+		{
+			id: 'inhalte',
+			label: 'Inhalte',
+			items: [
+				['project-card', 'ProjectCard'],
+				['project-grid', 'ProjectGrid'],
+				['price-card', 'PriceCard'],
+				['pricing-table', 'PricingTable'],
+				['faq', 'Faq']
+			]
+		},
+		{
+			id: 'consent',
+			label: 'Consent & Embeds',
+			items: [
+				['consent-status', 'Consent-Status'],
+				['consent-settings', 'ConsentSettings'],
+				['youtube', 'YouTube'],
+				['google-map', 'GoogleMap'],
+				['osm-map', 'OsmMap'],
+				['iframe', 'IFrame'],
+				['embed-gate', 'EmbedGate']
+			]
+		},
+		{
+			id: 'recht',
+			label: 'Recht',
+			items: [
+				['address', 'Address'],
+				['draft-notice', 'DraftNotice'],
+				['imprint', 'Imprint'],
+				['privacy-policy', 'PrivacyPolicy']
+			]
+		}
+	] as const;
+
+	type Group = (typeof nav)[number]['id'];
+	const groupOf = (id: Group) => nav.find((g) => g.id === id)!;
 
 	let clicks = $state(0);
 	let modalOpen = $state(false);
@@ -47,218 +102,579 @@
 	let tab = $state('eins');
 	let billing = $state<BillingInterval>('monthly');
 	let blurActive = $state(true);
+	let blurSide = $state<'top' | 'bottom' | 'left' | 'right'>('bottom');
+
+	// Hebt in der Navigation die Karte hervor, die gerade im oberen Bildschirmdrittel steht.
+	let active = $state('');
+	$effect(() => {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) if (entry.isIntersecting) active = entry.target.id;
+			},
+			{ rootMargin: '-20% 0px -70% 0px' }
+		);
+		for (const el of document.querySelectorAll('[data-demo]')) observer.observe(el);
+		return () => observer.disconnect();
+	});
+
+	const select = 'rounded-md border border-ink/20 bg-surface px-2 py-1';
 </script>
 
-{#snippet expect(text: string)}
-	<p class="mt-10 mb-4 text-sm text-ink-muted first:mt-0"><strong>Erwartet:</strong> {text}</p>
+<svelte:head>
+	<title>Komponenten · {site.name}</title>
+	<meta name="robots" content="noindex" />
+</svelte:head>
+
+{#snippet groupHeading(id: Group)}
+	{@const group = groupOf(id)}
+	<div class="flex items-baseline justify-between border-b border-ink/10 pb-2">
+		<h2 class="text-2xl font-bold tracking-tight">{group.label}</h2>
+		<span class="text-sm text-ink-muted">{group.items.length} Komponenten</span>
+	</div>
 {/snippet}
 
-<PageTemplate title="Testseite" description="Alle Komponenten zum Ausprobieren (nur lokal).">
-	<p>Header, Footer, ConsentBanner und ServiceAssets kommen aus dem Layout und laufen hier mit.</p>
-	<ul>
-		{#each groups as [id, label] (id)}
-			<li><a href="#{id}">{label}</a></li>
-		{/each}
-	</ul>
-</PageTemplate>
+<div
+	class="mx-auto max-w-7xl px-4 pt-28 pb-24 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12"
+>
+	<aside class="mb-10 lg:mb-0">
+		<nav
+			aria-label="Komponenten"
+			class="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto"
+		>
+			<ul class="flex flex-wrap gap-2 lg:block lg:space-y-6">
+				{#each nav as group (group.id)}
+					<li>
+						<a
+							href="#{group.id}"
+							class="block rounded-full bg-surface-alt px-3 py-1 text-sm font-semibold lg:rounded-none lg:bg-transparent lg:p-0 lg:text-xs lg:tracking-wider lg:text-ink-muted lg:uppercase"
+						>
+							{group.label}
+						</a>
+						<ul class="mt-2 hidden space-y-0.5 border-l border-ink/10 lg:block">
+							{#each group.items as [id, label] (id)}
+								<li>
+									<a
+										href="#{id}"
+										aria-current={active === id ? 'location' : undefined}
+										class="-ml-px block border-l-2 py-0.5 pl-3 font-mono text-sm transition-colors {active ===
+										id
+											? 'border-primary-600 text-primary-700'
+											: 'border-transparent text-ink-muted hover:text-ink'}"
+									>
+										{label}
+									</a>
+								</li>
+							{/each}
+						</ul>
+					</li>
+				{/each}
+			</ul>
+		</nav>
+	</aside>
 
-<Section id="layout" title="Layout" subtitle="Section im Ton „default“" tone="default">
-	{@render expect('Container begrenzt die Breite und zentriert den Inhalt.')}
-	<Container><div class="rounded-lg bg-primary-50 p-4">Inhalt im Container</div></Container>
+	<div class="min-w-0 space-y-16">
+		<header>
+			<p class="text-sm font-semibold text-primary-600">Nur lokal sichtbar</p>
+			<h1 class="mt-1 text-4xl font-bold tracking-tight">Komponenten</h1>
+			<p class="mt-3 max-w-2xl text-ink-muted">
+				Jede Karte zeigt eine Komponente mit dem erwarteten Verhalten zum Abhaken. Header, Footer,
+				ConsentBanner und ServiceAssets kommen aus dem Layout und laufen auf dieser Seite mit.
+			</p>
+		</header>
 
-	{@render expect('Der Button blendet den Blur weich ein und aus; unten ist er am stärksten.')}
-	<Button size="sm" onclick={() => (blurActive = !blurActive)}>
-		Blur {blurActive ? 'aus' : 'ein'}
-	</Button>
-	<div class="relative mt-4 h-48 overflow-hidden rounded-lg bg-surface-alt p-4 text-xl">
-		{#each { length: 8 }, i (i)}
-			<p>Zeile {i + 1}: Dieser Text wird unscharf.</p>
-		{/each}
-		<GradientBlur side="bottom" blur={8} active={blurActive} />
+		<!-- Layout -->
+		<section id="layout" class="scroll-mt-24 space-y-6">
+			{@render groupHeading('layout')}
+
+			<Demo
+				id="container"
+				name="Container"
+				file="Container.svelte"
+				expect={[
+					'Inhalt ist auf max. 64 rem begrenzt und zentriert.',
+					'Seitlicher Abstand von 1 rem.'
+				]}
+			>
+				<div class="rounded-lg bg-surface-alt py-4">
+					<Container>
+						<div class="rounded-md bg-primary-100 p-4 text-center text-sm">Inhalt im Container</div>
+					</Container>
+				</div>
+			</Demo>
+
+			<Demo
+				id="section"
+				name="Section"
+				file="Section.svelte"
+				class="p-0"
+				expect={[
+					'Drei Hintergrundtöne: default, alt, primary.',
+					'Unterzeile in primary ist hell und gut lesbar.',
+					'Der Header wird über „primary“ hell (data-header-theme="dark").'
+				]}
+			>
+				<Section id="demo-default" title="Ton „default“" subtitle="Unterzeile">
+					<p>Inhalt</p>
+				</Section>
+				<Section id="demo-alt" title="Ton „alt“" subtitle="Unterzeile" tone="alt">
+					<p>Inhalt</p>
+				</Section>
+				<Section id="demo-primary" title="Ton „primary“" subtitle="Unterzeile" tone="primary">
+					<p>Inhalt</p>
+				</Section>
+			</Demo>
+
+			<Demo
+				id="page-template"
+				name="PageTemplate"
+				file="PageTemplate.svelte"
+				class="p-0"
+				expect={[
+					'Überschrift (h1) und Fließtext im Prose-Stil.',
+					'Setzt <title> und Meta-Beschreibung (hier überschrieben vom Seitentitel).'
+				]}
+			>
+				<PageTemplate title="Beispielseite" description="Beschreibung">
+					<p>Ein Absatz mit <a href="#page-template">Link</a> und <strong>fettem Text</strong>.</p>
+					<h2>Zwischenüberschrift</h2>
+					<ul>
+						<li>Listenpunkt</li>
+						<li>Listenpunkt</li>
+					</ul>
+				</PageTemplate>
+			</Demo>
+
+			<Demo
+				id="gradient-blur"
+				name="GradientBlur"
+				file="GradientBlur.svelte"
+				expect={[
+					'Unschärfe ist an der gewählten Kante am stärksten und läuft weich aus.',
+					'Ein-/Ausblenden ist animiert (ohne Animation bei „Bewegung reduzieren“).'
+				]}
+			>
+				{#snippet controls()}
+					<Button size="sm" onclick={() => (blurActive = !blurActive)}>
+						{blurActive ? 'Ausblenden' : 'Einblenden'}
+					</Button>
+					<label>
+						Kante
+						<select bind:value={blurSide} class={select}>
+							{#each ['top', 'bottom', 'left', 'right'] as s (s)}<option>{s}</option>{/each}
+						</select>
+					</label>
+				{/snippet}
+				<div class="relative h-48 overflow-hidden rounded-lg bg-surface-alt p-4 text-lg">
+					{#each { length: 8 }, i (i)}
+						<p>Zeile {i + 1}: Dieser Text wird unscharf, wenn der Blur aktiv ist.</p>
+					{/each}
+					<GradientBlur side={blurSide} blur={8} active={blurActive} />
+				</div>
+			</Demo>
+		</section>
+
+		<!-- UI -->
+		<section id="ui" class="scroll-mt-24 space-y-6">
+			{@render groupHeading('ui')}
+
+			<Demo
+				id="button"
+				name="Button"
+				file="Button.svelte"
+				expect={[
+					'Alle Varianten und Größen haben einen Hover-Zustand.',
+					'Klicks erhöhen den Zähler, „disabled“ nicht.',
+					'Mit href wird ein Link gerendert.'
+				]}
+			>
+				{#snippet controls()}
+					<span>Klicks: <strong>{clicks}</strong></span>
+				{/snippet}
+				<div class="grid gap-3 sm:grid-cols-[6rem_1fr] sm:items-center">
+					{#each ['primary', 'secondary', 'ghost'] as const as variant (variant)}
+						<span class="font-mono text-xs text-ink-muted">{variant}</span>
+						<div class="flex flex-wrap items-center gap-3">
+							<Button {variant} onclick={() => clicks++}>Mittel</Button>
+							<Button {variant} size="sm" onclick={() => clicks++}>Klein</Button>
+							<Button {variant} disabled onclick={() => clicks++}>disabled</Button>
+						</div>
+					{/each}
+					<span class="font-mono text-xs text-ink-muted">href</span>
+					<div><Button href="#button" variant="secondary">Als Link</Button></div>
+				</div>
+			</Demo>
+
+			<Demo
+				id="modal"
+				name="Modal"
+				file="overlay/Modal.svelte"
+				expect={[
+					'Öffnet und schließt animiert in jeder Größe und Position.',
+					'Schließen per X, Esc, Klick daneben und Footer-Button.',
+					'Ist „schließbar“ aus, geht es nur über den Footer-Button.',
+					'Danach liegt der Fokus wieder auf dem auslösenden Button.',
+					'Öffnen per overlay.open("test-modal") funktioniert ebenso.'
+				]}
+			>
+				{#snippet controls()}
+					<label>
+						Größe
+						<select bind:value={modalSize} class={select}>
+							{#each ['sm', 'md', 'lg', 'xl', 'full'] as s (s)}<option>{s}</option>{/each}
+						</select>
+					</label>
+					<label>
+						Position
+						<select bind:value={placement} class={select}>
+							{#each ['center', 'bottom', 'left', 'right'] as p (p)}<option>{p}</option>{/each}
+						</select>
+					</label>
+					<label class="flex items-center gap-1.5">
+						<input type="checkbox" bind:checked={dismissible} /> schließbar
+					</label>
+				{/snippet}
+				<div class="flex flex-wrap gap-3">
+					<Button onclick={() => (modalOpen = true)}>Öffnen (bind:open)</Button>
+					<Button variant="secondary" onclick={() => overlay.open('test-modal')}>
+						Öffnen (overlay)
+					</Button>
+				</div>
+				<Modal
+					bind:open={modalOpen}
+					size={modalSize}
+					{placement}
+					{dismissible}
+					title="Test-Modal"
+					description="Größe: {modalSize}, Position: {placement}"
+				>
+					<p>Inhalt des Modals.</p>
+					{#snippet footer({ close })}
+						<Button onclick={close}>Schließen</Button>
+					{/snippet}
+				</Modal>
+				<Modal id="test-modal" title="Modal über overlay">
+					<p>Geöffnet über die ID.</p>
+				</Modal>
+			</Demo>
+
+			<Demo
+				id="accordion"
+				name="Accordion"
+				file="accordion/"
+				expect={[
+					'Einzelmodus: Öffnen eines Eintrags schließt den anderen.',
+					'Mehrfachmodus: mehrere Einträge gleichzeitig offen.',
+					'Der Button steuert Eintrag A von außen (bind:open).',
+					'Eingabe in Eintrag A bleibt nach Zu- und Aufklappen erhalten.',
+					'„Deaktiviert“ lässt sich nicht öffnen.'
+				]}
+			>
+				{#snippet controls()}
+					<Button size="sm" variant="secondary" onclick={() => (accordionOpen = !accordionOpen)}>
+						Eintrag A {accordionOpen ? 'schließen' : 'öffnen'}
+					</Button>
+				{/snippet}
+				<div class="grid gap-8 md:grid-cols-2">
+					<div>
+						<p class="mb-2 font-mono text-xs text-ink-muted">einzeln</p>
+						<Accordion>
+							<AccordionItem title="Eintrag A" bind:open={accordionOpen}>
+								<input class="rounded-md border border-ink/20 p-1" placeholder="Eingabe bleibt" />
+							</AccordionItem>
+							<AccordionItem title="Eintrag B">Inhalt B</AccordionItem>
+							<AccordionItem title="Deaktiviert" disabled>Nicht erreichbar</AccordionItem>
+						</Accordion>
+					</div>
+					<div>
+						<p class="mb-2 font-mono text-xs text-ink-muted">multiple</p>
+						<Accordion multiple>
+							<AccordionItem title="Mehrfach 1">Inhalt 1</AccordionItem>
+							<AccordionItem title="Mehrfach 2">Inhalt 2</AccordionItem>
+							<AccordionItem title="Mehrfach 3">Inhalt 3</AccordionItem>
+						</Accordion>
+					</div>
+				</div>
+			</Demo>
+
+			<Demo
+				id="tabs"
+				name="Tabs"
+				file="tabs/"
+				expect={[
+					'Wechsel per Klick, ←/→ und Pos1/Ende; „Deaktiviert“ wird übersprungen.',
+					'Beide Varianten sind gekoppelt (bind:value).',
+					'Eingabe in Tab 1 geht beim Wechsel verloren, in Tab 2 bleibt sie (keepMounted).'
+				]}
+			>
+				{#snippet controls()}
+					<span>Aktiver Wert: <code>{tab}</code></span>
+				{/snippet}
+				<div class="grid gap-8 md:grid-cols-2">
+					{#each ['underline', 'pill'] as const as variant (variant)}
+						<div>
+							<p class="mb-2 font-mono text-xs text-ink-muted">{variant}</p>
+							<Tabs {variant} bind:value={tab}>
+								<TabList aria-label="Test-Tabs {variant}">
+									<Tab value="eins">Tab 1</Tab>
+									<Tab value="zwei">Tab 2</Tab>
+									<Tab value="drei" disabled>Deaktiviert</Tab>
+								</TabList>
+								<TabPanel value="eins">
+									<input
+										class="mt-3 rounded-md border border-ink/20 p-1"
+										placeholder="neu gemountet"
+									/>
+								</TabPanel>
+								<TabPanel value="zwei" keepMounted>
+									<input
+										class="mt-3 rounded-md border border-ink/20 p-1"
+										placeholder="keepMounted"
+									/>
+								</TabPanel>
+							</Tabs>
+						</div>
+					{/each}
+				</div>
+			</Demo>
+		</section>
+
+		<!-- Inhalte -->
+		<section id="inhalte" class="scroll-mt-24 space-y-6">
+			{@render groupHeading('inhalte')}
+
+			<Demo
+				id="project-card"
+				name="ProjectCard"
+				file="projects/ProjectCard.svelte"
+				expect={['Titel, Kunde · Jahr und Bild bzw. Initialen.', 'Klick führt zur Detailseite.']}
+			>
+				{#if data.projects.length > 0}
+					<div class="max-w-sm"><ProjectCard project={data.projects[0]} /></div>
+				{:else}
+					<p class="text-ink-muted">Keine Referenzen in content/projects.</p>
+				{/if}
+			</Demo>
+
+			<Demo
+				id="project-grid"
+				name="ProjectGrid"
+				file="projects/ProjectGrid.svelte"
+				expect={['Alle veröffentlichten Referenzen, responsiv im Raster.']}
+			>
+				<ProjectGrid projects={data.projects} />
+			</Demo>
+
+			<Demo
+				id="price-card"
+				name="PriceCard"
+				file="pricing/PriceCard.svelte"
+				expect={[
+					'Hervorgehobene Karte mit Ring, Badge und gefülltem Button.',
+					'Preis „24,5 €“ korrekt formatiert, Merkmale mit Häkchen.'
+				]}
+			>
+				<div class="grid gap-6 sm:grid-cols-2">
+					<PriceCard
+						name="Normal"
+						description="Ohne Hervorhebung"
+						price={19}
+						interval="month"
+						features={['Merkmal 1', 'Merkmal 2']}
+						cta={{ label: 'Zum Kontakt', href: '/kontakt' }}
+					/>
+					<PriceCard
+						name="Hervorgehoben"
+						description="Mit Badge"
+						price={24.5}
+						interval="month"
+						note="Hinweiszeile"
+						features={['Merkmal 1', 'Merkmal 2']}
+						badge="Beliebt"
+						highlighted
+						cta={{ label: 'Zum Kontakt', href: '/kontakt' }}
+					/>
+				</div>
+			</Demo>
+
+			<Demo
+				id="pricing-table"
+				name="PricingTable"
+				file="pricing/PricingTable.svelte"
+				expect={[
+					'Umschalter wechselt zwischen Monats- und Jahrespreisen.',
+					'Jährlich-Reiter zeigt die maximale Ersparnis.',
+					'Der Wert über bind:billing folgt dem Umschalter.'
+				]}
+			>
+				{#snippet controls()}
+					<span>billing: <code>{billing}</code></span>
+				{/snippet}
+				<PricingTable plans={data.plans} bind:billing />
+			</Demo>
+
+			<Demo
+				id="faq"
+				name="Faq"
+				file="Faq.svelte"
+				expect={[
+					'Fragen aus content/faqs, immer nur eine offen.',
+					'Einträge mit block: projects zeigen Referenzkarten.'
+				]}
+			>
+				<Faq faqs={data.faqs} />
+			</Demo>
+		</section>
+
+		<!-- Consent & Embeds -->
+		<section id="consent" class="scroll-mt-24 space-y-6">
+			{@render groupHeading('consent')}
+
+			<Demo
+				id="consent-status"
+				name="Consent-Status"
+				file="#lib/consent/consent.svelte.ts"
+				expect={[
+					'Die Buttons ändern den Status sofort, die Embeds unten reagieren.',
+					'„Cookie-Einstellungen“ öffnet das Banner in der Übersicht.',
+					'Nach Neuladen bleibt die Auswahl erhalten (localStorage).'
+				]}
+			>
+				{#snippet controls()}
+					<Button size="sm" onclick={() => consent.acceptAll()}>Alle akzeptieren</Button>
+					<Button size="sm" variant="secondary" onclick={() => consent.rejectAll()}>
+						Alle ablehnen
+					</Button>
+					<ConsentSettingsLink />
+				{/snippet}
+				<ul class="grid gap-2 sm:grid-cols-2">
+					{#each consentServices as service (service.id)}
+						{@const allowed = consent.has(service.id)}
+						<li
+							class="flex items-center justify-between rounded-lg border border-ink/10 px-3 py-2 text-sm"
+						>
+							<span>{service.name}</span>
+							<span
+								class="rounded-full px-2 py-0.5 text-xs font-medium {allowed
+									? 'bg-green-100 text-green-800'
+									: 'bg-red-100 text-red-800'}"
+							>
+								{allowed ? 'erlaubt' : 'gesperrt'}
+							</span>
+						</li>
+					{/each}
+				</ul>
+			</Demo>
+
+			<Demo
+				id="consent-settings"
+				name="ConsentSettings"
+				file="consent/ConsentSettings.svelte"
+				expect={[
+					'Kategorie-Schalter setzen alle Dienste darin, gemischt wird angezeigt.',
+					'Speichern übernimmt die Auswahl in den Status oben.'
+				]}
+			>
+				<ConsentSettings />
+			</Demo>
+
+			<p class="text-sm text-ink-muted">
+				Für alle Embeds gilt: Ohne Zustimmung nur Platzhalter und keine Anfrage an Dritte (im
+				Netzwerk-Tab prüfen). „Einmal laden“ gilt nur bis zum Neuladen.
+			</p>
+
+			<div class="grid gap-6 xl:grid-cols-2">
+				<Demo
+					id="youtube"
+					name="YouTube"
+					file="embeds/YouTube.svelte"
+					expect={['Lädt über youtube-nocookie.com.']}
+				>
+					<YouTube id="aqz-KE-bpKQ" title="Big Buck Bunny" />
+				</Demo>
+				<Demo
+					id="google-map"
+					name="GoogleMap"
+					file="embeds/GoogleMap.svelte"
+					expect={['Zeigt das Brandenburger Tor.']}
+				>
+					<GoogleMap query="Brandenburger Tor, Berlin" />
+				</Demo>
+				<Demo
+					id="osm-map"
+					name="OsmMap"
+					file="embeds/OsmMap.svelte"
+					expect={['Karte mit Marker am Brandenburger Tor.']}
+				>
+					<OsmMap lat={52.5163} lon={13.3777} />
+				</Demo>
+				<Demo
+					id="iframe"
+					name="IFrame"
+					file="embeds/IFrame.svelte"
+					expect={['Unbekannter Anbieter: Platzhalter nennt den Host, nur „einmal laden“.']}
+				>
+					<IFrame src="https://example.org" title="example.org" />
+				</Demo>
+				<Demo
+					id="embed-gate"
+					name="EmbedGate"
+					file="embeds/EmbedGate.svelte"
+					expect={['Eigener Inhalt erscheint, sobald YouTube erlaubt ist.']}
+				>
+					<EmbedGate service="youtube" name="Testinhalt">
+						<div class="grid h-full place-items-center bg-primary-50 p-4">
+							Freigeschaltet (hängt an der YouTube-Zustimmung).
+						</div>
+					</EmbedGate>
+				</Demo>
+			</div>
+		</section>
+
+		<!-- Recht -->
+		<section id="recht" class="scroll-mt-24 space-y-6">
+			{@render groupHeading('recht')}
+
+			<div class="grid gap-6 md:grid-cols-2">
+				<Demo
+					id="address"
+					name="Address"
+					file="legal/Address.svelte"
+					expect={['Anschrift aus site.owner.']}
+				>
+					<Address name={site.owner.name} address={site.owner.address} />
+				</Demo>
+				<Demo
+					id="draft-notice"
+					name="DraftNotice"
+					file="legal/DraftNotice.svelte"
+					expect={['Nur sichtbar, solange legal.draft gesetzt ist.']}
+				>
+					<DraftNotice />
+				</Demo>
+			</div>
+
+			<Demo
+				id="imprint"
+				name="Imprint"
+				file="legal/Imprint.svelte"
+				class="max-h-[32rem] overflow-y-auto p-5"
+				expect={['Vollständiges Impressum aus der Site-Konfiguration.']}
+			>
+				<div class="prose max-w-3xl"><Imprint /></div>
+			</Demo>
+
+			<Demo
+				id="privacy-policy"
+				name="PrivacyPolicy"
+				file="legal/PrivacyPolicy.svelte"
+				class="max-h-[32rem] overflow-y-auto p-5"
+				expect={[
+					'Listet nur die aktiven Dienste (im Dev-Modus inkl. YouTube und Karten).',
+					'Der Link zu den Cookie-Einstellungen öffnet das Banner.'
+				]}
+			>
+				<div class="prose max-w-3xl"><PrivacyPolicy /></div>
+			</Demo>
+		</section>
 	</div>
-</Section>
-
-<Section id="ton-alt" title="Section „alt“" tone="alt">
-	{@render expect('Abgesetzter Hintergrund.')}
-</Section>
-<Section id="ton-primary" title="Section „primary“" tone="primary">
-	<p>Erwartet: dunkler Hintergrund; der Header passt sich beim Darüberscrollen an.</p>
-</Section>
-
-<Section id="ui" title="UI">
-	{@render expect('Alle Varianten haben Hover-Zustände, der Zähler steigt, „disabled“ nicht.')}
-	<div class="flex flex-wrap items-center gap-3">
-		{#each ['primary', 'secondary', 'ghost'] as const as variant (variant)}
-			<Button {variant} onclick={() => clicks++}>{variant}</Button>
-			<Button {variant} size="sm" onclick={() => clicks++}>{variant} sm</Button>
-		{/each}
-		<Button disabled onclick={() => clicks++}>disabled</Button>
-		<Button href="#layout" variant="ghost">Als Link</Button>
-	</div>
-	<p class="mt-3">Klicks: {clicks}</p>
-
-	{@render expect(
-		'Öffnet mit Animation. Schließen per X, Esc, Klick daneben, Button – außer „schließbar“ ist aus, dann nur per Button. Der Fokus kehrt danach zurück.'
-	)}
-	<div class="flex flex-wrap items-center gap-4">
-		<label>
-			Größe
-			<select bind:value={modalSize} class="rounded border p-1">
-				{#each ['sm', 'md', 'lg', 'xl', 'full'] as s (s)}<option>{s}</option>{/each}
-			</select>
-		</label>
-		<label>
-			Position
-			<select bind:value={placement} class="rounded border p-1">
-				{#each ['center', 'bottom', 'left', 'right'] as p (p)}<option>{p}</option>{/each}
-			</select>
-		</label>
-		<label><input type="checkbox" bind:checked={dismissible} /> schließbar</label>
-		<Button onclick={() => (modalOpen = true)}>Modal öffnen (bind:open)</Button>
-		<Button variant="secondary" onclick={() => overlay.open('test-modal')}>
-			Per overlay.open()
-		</Button>
-	</div>
-	<Modal
-		bind:open={modalOpen}
-		size={modalSize}
-		{placement}
-		{dismissible}
-		title="Test-Modal"
-		description="Beschreibung des Dialogs"
-	>
-		<p>Inhalt des Modals.</p>
-		{#snippet footer({ close })}
-			<Button onclick={close}>Schließen</Button>
-		{/snippet}
-	</Modal>
-	<Modal id="test-modal" title="Modal über overlay">
-		<p>Geöffnet über die ID.</p>
-	</Modal>
-
-	{@render expect(
-		'Im ersten Accordion ist immer nur ein Eintrag offen, im zweiten mehrere. Der Button steuert Eintrag A.'
-	)}
-	<Button size="sm" onclick={() => (accordionOpen = !accordionOpen)}>
-		Eintrag A {accordionOpen ? 'schließen' : 'öffnen'}
-	</Button>
-	<Accordion class="mt-4">
-		<AccordionItem title="Eintrag A" bind:open={accordionOpen}>
-			<input class="rounded border p-1" placeholder="Eingabe bleibt erhalten" />
-		</AccordionItem>
-		<AccordionItem title="Eintrag B">Inhalt B</AccordionItem>
-		<AccordionItem title="Deaktiviert" disabled>Nicht erreichbar</AccordionItem>
-	</Accordion>
-	<Accordion multiple class="mt-6">
-		<AccordionItem title="Mehrfach 1">Inhalt 1</AccordionItem>
-		<AccordionItem title="Mehrfach 2">Inhalt 2</AccordionItem>
-	</Accordion>
-
-	{@render expect(
-		'Wechsel per Klick, ←/→, Pos1/Ende. Eingabe in Tab 1 geht beim Wechsel verloren, in Tab 2 bleibt sie.'
-	)}
-	{#each ['underline', 'pill'] as const as variant (variant)}
-		<Tabs {variant} bind:value={tab} class="mb-6">
-			<TabList aria-label="Test-Tabs {variant}">
-				<Tab value="eins">Tab 1</Tab>
-				<Tab value="zwei">Tab 2</Tab>
-				<Tab value="drei" disabled>Deaktiviert</Tab>
-			</TabList>
-			<TabPanel value="eins">
-				<input class="mt-3 rounded border p-1" placeholder="wird neu gemountet" />
-			</TabPanel>
-			<TabPanel value="zwei" keepMounted>
-				<input class="mt-3 rounded border p-1" placeholder="keepMounted" />
-			</TabPanel>
-		</Tabs>
-	{/each}
-	<p>Aktiver Wert: {tab}</p>
-</Section>
-
-<Section id="inhalte" title="Inhalte" tone="alt">
-	{@render expect('Einzelne Karte und Raster; Klick führt zur Referenz.')}
-	{#if data.projects.length > 0}
-		<div class="mb-6 max-w-sm"><ProjectCard project={data.projects[0]} /></div>
-	{/if}
-	<ProjectGrid projects={data.projects} />
-
-	{@render expect('Preiskarte mit Badge und Hervorhebung.')}
-	<div class="max-w-sm">
-		<PriceCard
-			name="Testpaket"
-			description="Nur zum Testen"
-			price={24.5}
-			interval="month"
-			note="Hinweiszeile"
-			features={['Merkmal 1', 'Merkmal 2']}
-			badge="Beliebt"
-			highlighted
-			cta={{ label: 'Zum Kontakt', href: '/kontakt' }}
-		/>
-	</div>
-
-	{@render expect('Der Umschalter ändert die Preise; der angezeigte Wert folgt.')}
-	<PricingTable plans={data.plans} bind:billing />
-	<p class="mt-3">billing: {billing}</p>
-
-	{@render expect('Fragen klappen einzeln auf; Einträge mit Referenzen zeigen Karten.')}
-	<Faq faqs={data.faqs} />
-</Section>
-
-<Section id="consent" title="Consent & Embeds">
-	{@render expect(
-		'Ohne Zustimmung nur Platzhalter, keine Anfrage an Dritte (Netzwerk-Tab). Nach Zustimmung lädt der Inhalt; die Liste aktualisiert sich.'
-	)}
-	<ul class="mb-4">
-		{#each consentServices as service (service.id)}
-			<li>{service.name}: {consent.has(service.id) ? '✅ erlaubt' : '⛔ gesperrt'}</li>
-		{/each}
-	</ul>
-	<div class="flex flex-wrap items-center gap-3">
-		<Button size="sm" onclick={() => consent.acceptAll()}>Alle akzeptieren</Button>
-		<Button size="sm" variant="secondary" onclick={() => consent.rejectAll()}>Alle ablehnen</Button>
-		<ConsentSettingsLink />
-	</div>
-
-	{@render expect('ConsentSettings einzeln: Auswahl ändern und speichern wirkt auf die Liste.')}
-	<ConsentSettings />
-
-	<div class="mt-10 grid gap-6 md:grid-cols-2">
-		<div>
-			<h3 class="mb-2 font-semibold">YouTube</h3>
-			<YouTube id="aqz-KE-bpKQ" title="Big Buck Bunny" />
-		</div>
-		<div>
-			<h3 class="mb-2 font-semibold">GoogleMap</h3>
-			<GoogleMap query="Brandenburger Tor, Berlin" />
-		</div>
-		<div>
-			<h3 class="mb-2 font-semibold">OsmMap</h3>
-			<OsmMap lat={52.5163} lon={13.3777} />
-		</div>
-		<div>
-			<h3 class="mb-2 font-semibold">IFrame (unbekannter Anbieter)</h3>
-			<IFrame src="https://example.org" title="example.org" />
-		</div>
-		<div>
-			<h3 class="mb-2 font-semibold">EmbedGate (eigener Inhalt)</h3>
-			<EmbedGate service="youtube" name="Testinhalt">
-				<p class="p-4">Freigeschaltet (hängt an der YouTube-Zustimmung).</p>
-			</EmbedGate>
-		</div>
-	</div>
-</Section>
-
-<Section id="recht" title="Recht" tone="alt">
-	{@render expect('Adresse und Entwurfshinweis (nur bei legal.draft); Texte klappen auf.')}
-	<Address name={site.owner.name} address={site.owner.address} />
-	<DraftNotice />
-	<Accordion class="mt-6">
-		<AccordionItem title="Imprint">
-			<div class="prose max-w-3xl"><Imprint /></div>
-		</AccordionItem>
-		<AccordionItem title="PrivacyPolicy">
-			<div class="prose max-w-3xl"><PrivacyPolicy /></div>
-		</AccordionItem>
-	</Accordion>
-</Section>
+</div>

@@ -68,14 +68,14 @@
 		<GradientBlur side="top" layers={6} blur={4} fade="60%" active={scrolled} />
 	</div>
 
-	<div class="px-2">
+	<div class="px-3">
 		<div class="flex h-header items-center justify-between">
 			<span
-				class="px-4 text-2xl font-bold {themeReady ? 'transition-colors duration-300' : ''} {onDark
+				class=" text-2xl font-bold {themeReady ? 'transition-colors duration-300' : ''} {onDark
 					? 'text-surface'
 					: 'text-ink'}"
 			>
-				<a href="/">{logo}</a>
+				<a class="p-3" href="/">{logo}</a>
 			</span>
 
 			<div class="flex gap-2">

@@ -16,6 +16,13 @@
 	<meta name="description" content={site.description} />
 </svelte:head>
 
+<Section>
+	<div class="min-h-screen">
+		<h1 class="mb-8 text-9xl">Performantes Design, <br /> vom <span>Fach</span></h1>
+		<div class="aspect-video w-full bg-red-400"></div>
+	</div>
+</Section>
+
 {#each data.sections as section, i (section.id)}
 	<Section
 		id={section.id}
