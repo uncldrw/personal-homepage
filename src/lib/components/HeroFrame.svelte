@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Button from '#lib/components/Button.svelte';
+
 	/*
 	 * Hero mit simuliertem Rahmen.
 	 *
@@ -71,17 +73,40 @@
 >
 	<!-- Panels: randlos, ohne Abstand. Platzhalterfarben. -->
 	<div class="absolute inset-0" aria-hidden="true">
-		<div class="absolute inset-y-0 right-1/2 left-0 bg-blue-500" data-hero-panel></div>
 		<div
-			class="absolute top-0 right-0 left-1/2 bg-emerald-500"
+			class="absolute inset-y-0 right-1/2 left-0 bg-blue-500 pt-header pr-2 pb-3 pl-3"
+			data-hero-panel
+		>
+			<div class="flex h-full flex-1 flex-col justify-between px-16 pt-16 pb-8">
+				<h1 class="text-5xl font-medium">
+					Kreative Lösungen <br /> mit AI
+				</h1>
+				<div>
+					<p>
+						Resolve and understand who people are, <br /> and reveal the connections that matter.
+					</p>
+					<Button size="sm">Contact us</Button>
+				</div>
+			</div>
+		</div>
+		<div
+			class="absolute top-0 right-0 left-1/2 bg-emerald-500 pt-header pr-2 pb-3 pl-3"
 			style="bottom: calc(100% - {midY});"
 			data-hero-panel
-		></div>
+		>
+			<div class="flex h-full flex-1 flex-col justify-between px-16 pt-16 pb-8">
+				<h1 class="text-5xl font-medium">Erfahrung</h1>
+			</div>
+		</div>
 		<div
-			class="absolute right-0 bottom-0 left-1/2 bg-yellow-200"
+			class="absolute right-0 bottom-0 left-1/2 bg-yellow-200 pr-2 pb-3 pl-3"
 			style="top: {midY};"
 			data-hero-panel
-		></div>
+		>
+			<div class="flex h-full flex-1 flex-col justify-between px-16 pt-16 pb-8">
+				<h1 class="text-5xl font-medium">Projekte</h1>
+			</div>
+		</div>
 	</div>
 
 	<!-- Rahmen: Balken und runde Innenecken. -->
