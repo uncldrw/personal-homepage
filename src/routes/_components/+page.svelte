@@ -23,6 +23,8 @@
 	import PageTemplate from '#lib/components/PageTemplate.svelte';
 	import { PriceCard, PricingTable } from '#lib/components/pricing/index.ts';
 	import { ProjectCard, ProjectGrid } from '#lib/components/projects/index.ts';
+	import ScrollScene from '#lib/components/ScrollScene.svelte';
+	import type { SceneTimeline } from '#lib/motion/index.ts';
 	import Section from '#lib/components/Section.svelte';
 
 	// Inline-SVG als Demo-Hintergrund, damit keine Bilddatei nötig ist.
@@ -49,7 +51,8 @@
 				['container', 'Container'],
 				['section', 'Section'],
 				['page-template', 'PageTemplate'],
-				['gradient-blur', 'GradientBlur']
+				['gradient-blur', 'GradientBlur'],
+				['scroll-scene', 'ScrollScene']
 			]
 		},
 		{
@@ -111,6 +114,11 @@
 	let billing = $state<BillingInterval>('monthly');
 	let blurActive = $state(true);
 	let blurSide = $state<'top' | 'bottom' | 'left' | 'right'>('bottom');
+	let sceneLength = $state(2);
+	let sceneProgress = $state(0);
+	const sceneTimeline: SceneTimeline = (tl, { q }) => {
+		tl.to(q('[data-scene-title]'), { scale: 0.85, autoAlpha: 0.3, ease: 'none' });
+	};
 
 	// Hebt in der Navigation die Karte hervor, die gerade im oberen Bildschirmdrittel steht.
 	let active = $state('');
@@ -304,6 +312,52 @@
 					{/each}
 					<GradientBlur side={blurSide} blur={8} active={blurActive} />
 				</div>
+			</Demo>
+
+			<Demo
+				id="scroll-scene"
+				name="ScrollScene"
+				file="ScrollScene.svelte"
+				class="p-0"
+				expect={[
+					'Beim Scrollen bleibt die Bühne stehen, bis die Strecke durchgescrollt ist.',
+					'Die Karte fährt per CSS (--progress) von unten über den Text.',
+					'Die Überschrift wird per GSAP-Timeline kleiner und blasser.',
+					'Fortschritt läuft von 0 bis 1 und passt zur Bewegung; „Strecke“ ändert die Dauer.',
+					'Bei „Bewegung reduzieren“: nur eine Bildschirmhöhe, Endzustand sichtbar.'
+				]}
+			>
+				{#snippet controls()}
+					<label>
+						Strecke
+						<select bind:value={sceneLength} class={select}>
+							{#each [1, 2, 3] as n (n)}<option value={n}>{n} Bildschirme</option>{/each}
+						</select>
+					</label>
+					<span class="font-mono tabular-nums">progress: {sceneProgress.toFixed(2)}</span>
+					<a href="/_components/scroll-scene" class="ml-auto text-primary-600 hover:underline">
+						Ausführliche Demo →
+					</a>
+				{/snippet}
+				<ScrollScene
+					length={sceneLength}
+					bind:progress={sceneProgress}
+					stageClass="bg-surface-alt"
+					timeline={sceneTimeline}
+				>
+					<div class="grid place-items-center p-8">
+						<h3 data-scene-title class="text-center text-5xl font-bold tracking-tight">
+							Inhalt unten
+						</h3>
+					</div>
+					<div
+						class="z-10 m-6 self-end rounded-2xl bg-linear-to-br from-amber-400 to-sky-500 p-8 text-white shadow-xl will-change-transform sm:m-12"
+						style="height: 70%; translate: 0 calc((1 - var(--progress)) * 110%);"
+					>
+						<p class="text-2xl font-semibold">Ebene oben</p>
+						<p class="mt-2 max-w-sm">Fährt mit <code>--progress</code> über den Inhalt.</p>
+					</div>
+				</ScrollScene>
 			</Demo>
 		</section>
 

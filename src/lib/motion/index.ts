@@ -103,3 +103,9 @@ export function timeline(
 		build(tl, element);
 	}, options);
 }
+
+/** Baut eine Timeline, die eine ScrollScene über ihre Strecke scrubbt. `q` sucht nur in der Stage. */
+export type SceneTimeline = (
+	tl: gsap.core.Timeline,
+	ctx: { stage: HTMLElement; q: (selector: string) => HTMLElement[] }
+) => void;

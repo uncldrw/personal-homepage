@@ -19,10 +19,11 @@
 	let { id, name, file, expect, class: className = 'p-5', controls, children }: Props = $props();
 </script>
 
+<!-- overflow-clip statt overflow-hidden, damit sticky Inhalte (ScrollScene) funktionieren. -->
 <article
 	{id}
 	data-demo
-	class="scroll-mt-24 overflow-hidden rounded-xl border border-ink/10 bg-surface shadow-sm"
+	class="scroll-mt-24 overflow-clip rounded-xl border border-ink/10 bg-surface shadow-sm"
 >
 	<header
 		class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-ink/10 bg-surface-alt px-5 py-3"
