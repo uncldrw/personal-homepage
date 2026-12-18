@@ -71,12 +71,19 @@
 	class="relative isolate h-svh overflow-clip pt-0 [--frame-bottom:--spacing(3)] [--frame-color:var(--color-surface)] [--frame-gap:--spacing(3)] [--frame-radius:var(--radius-2xl)] [--frame-top:var(--spacing-header)] [--frame-x:--spacing(3)]"
 	data-hero-frame
 >
-	<!-- Panels: randlos, ohne Abstand. Platzhalterfarben. -->
-	<div class="absolute inset-0" aria-hidden="true">
-		<div
-			class="absolute inset-y-0 right-1/2 left-0 bg-blue-500 pt-header pr-2 pb-3 pl-3"
-			data-hero-panel
-		>
+	<!--
+		Ebenen von unten nach oben: 1. durchgehender Verlauf, 2. Inhalt der Karten, 3. Rahmen.
+		Der Verlauf liegt einmal unter allen Karten – so läuft er ohne Bruch über alle hinweg.
+	-->
+	<div
+		class="absolute inset-0 bg-linear-to-t from-[#eef9ff] via-[#4aa8f7] via-55% to-[#0d5bea]"
+		aria-hidden="true"
+		data-hero-background
+	></div>
+
+	<!-- Panels: randlos, ohne Abstand, transparent – nur Inhalt. -->
+	<div class="absolute inset-0">
+		<div class="absolute inset-y-0 right-1/2 left-0 pt-header pr-2 pb-3 pl-3" data-hero-panel>
 			<div class="flex h-full flex-1 flex-col justify-between px-16 pt-16 pb-8">
 				<h1 class="text-5xl font-medium">
 					Kreative Lösungen <br /> mit AI
@@ -90,21 +97,21 @@
 			</div>
 		</div>
 		<div
-			class="absolute top-0 right-0 left-1/2 bg-emerald-500 pt-header pr-2 pb-3 pl-3"
+			class="absolute top-0 right-0 left-1/2 pt-header pr-2 pb-3 pl-3"
 			style="bottom: calc(100% - {midY});"
 			data-hero-panel
 		>
 			<div class="flex h-full flex-1 flex-col justify-between px-16 pt-16 pb-8">
-				<h1 class="text-5xl font-medium">Erfahrung</h1>
+				<h2 class="text-4xl font-medium">Erfahrung</h2>
 			</div>
 		</div>
 		<div
-			class="absolute right-0 bottom-0 left-1/2 bg-yellow-200 pr-2 pb-3 pl-3"
+			class="absolute right-0 bottom-0 left-1/2 bg-neutral-950 pr-2 pb-3 pl-3"
 			style="top: {midY};"
 			data-hero-panel
 		>
 			<div class="flex h-full flex-1 flex-col justify-between px-16 pt-16 pb-8">
-				<h1 class="text-5xl font-medium">Projekte</h1>
+				<h2 class="text-4xl font-medium text-neutral-50">Projekte</h2>
 			</div>
 		</div>
 	</div>
